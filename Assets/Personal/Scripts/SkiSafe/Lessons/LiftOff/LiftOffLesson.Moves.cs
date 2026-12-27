@@ -299,7 +299,7 @@ namespace SkiSafe
         }
 
         /// <summary>How far down the bar still is (0..1) when the hands let go of it: about level, in front of the shoulders.</summary>
-        const float ReleaseDown = 0.55f;
+        const float ReleaseDown = 0.62f;
 
         IEnumerator RaiseBar()
         {

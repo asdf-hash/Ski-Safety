@@ -12,7 +12,7 @@ namespace SkiSafe
     /// field of view every frame, so Pip is lit from the same direction as the scene and sized by the same lens.
     /// Pip stands at the card's top centre, sized by <see cref="Fit"/> to the room above the card (portrait and landscape): the whole body incl. the highest jump stays on screen.
     /// Finds the card by name once it is active ("Results Card", or "Card" under "Results" in Gear Up). Title screens use it too
-    /// (<see cref="LessonBase"/>.PipOnTitle: "Title Card"; not Gear Up, whose tall tips card leaves no room), so Pip fits above the card on any screen shape.
+    /// (<see cref="LessonBase"/>.PipOnTitle: "Title Card"; not Gear Up, whose tall tips card leaves no room), there he stands <see cref="beside"/> the card, on its right, sized to the room there.
     /// <see cref="Release"/> (LessonBase.PlacePip) hands Pip back to the world. Cost: one more camera pass of ~2000 triangles.
     /// </summary>
     [DefaultExecutionOrder(ExecOrder.Camera + 50)]

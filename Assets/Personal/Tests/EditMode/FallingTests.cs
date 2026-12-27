@@ -229,7 +229,7 @@ namespace SkiSafe.Tests
                 Assert.Greater(p.hipsTilt.z, 0f, "fall leans to the left side");
                 Assert.LessOrEqual(p.hips.z, 0f);
             }
-            var mid = SkierPose.Lerp(FallPoses.Ski, FallPoses.Sit, 0.5f);
+            var mid = SkierPose.Lerp(default, FallPoses.Sit, 0.5f);   // from hands that reach for nothing
             Assert.AreEqual(FallPoses.Sit.handL, mid.handL, "a hand starts reaching from its target, not from zero");
             Assert.AreEqual(0.5f, mid.handLWeight, 1e-5f);
         }

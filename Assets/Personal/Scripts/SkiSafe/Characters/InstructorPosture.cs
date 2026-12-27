@@ -27,6 +27,9 @@ namespace SkiSafe
         /// <summary>Degrees the upper body (spine) twists around world up, feet staying put (<see cref="Instructor.lockFeet"/>).</summary>
         public float Twist;
 
+        /// <summary>Degrees the upper body leans to his right (negative: left), e.g. aside for the safety bar's side arm.</summary>
+        public float Lean;
+
         Transform hips, spine, body;
         Vector3 hipsRestPos;
         Quaternion hipsRestRot, spineRestRot;
@@ -130,6 +133,7 @@ namespace SkiSafe
             if (seat01 > 0f) hips.position = Vector3.Lerp(hips.position, SeatHipsWorld(), seat01);
             spine.localRotation = spineRestRot;
             spine.rotation = Quaternion.AngleAxis(-Straighten, body.right) * spine.rotation;
+            if (Lean != 0f) spine.rotation = Quaternion.AngleAxis(-Lean, body.forward) * spine.rotation;
             if (Twist != 0f) spine.rotation = Quaternion.AngleAxis(Twist, body.up) * spine.rotation;
             Place(legL);
             Place(legR);
@@ -163,6 +167,12 @@ namespace SkiSafe
             }
             wrist = BodyShape.Out(wrist, spine, spineFrame, s, shape.OutOfTorso);
             return head != null ? BodyShape.Out(wrist, head, headFrame, s, shape.OutOfHead) : wrist;
+        }
+        /// <summary>How far (world) a point inside a forearm, <paramref name="thick"/> thick (scale 1), has to move to be out of the jacket.</summary>
+        public Vector3 SleevePush(Vector3 p, float thick)
+        {
+            if (shape == null) return Vector3.zero;
+            return BodyShape.Out(p, spine, spineFrame, body.lossyScale.y, q => shape.OutOfTorso(q, thick)) - p;
         }
         static readonly bool[] Sides = { true, false };
     }

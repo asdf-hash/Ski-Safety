@@ -185,7 +185,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -570,7 +570,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -4313,7 +4313,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -4489,7 +4489,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -4579,7 +4579,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -4969,7 +4969,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -5145,7 +5145,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -5665,7 +5665,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -6259,7 +6259,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -6467,7 +6467,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -7896,7 +7896,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -9356,7 +9356,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -10206,7 +10206,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -10382,7 +10382,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -16776,7 +16776,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -17630,7 +17630,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -18514,185 +18514,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6311318194155290568, guid: 8340382716602c5b0a54108b0c19db45, type: 3}
   m_PrefabInstance: {fileID: 963117483}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &971418128
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 971418129}
-  - component: {fileID: 971418130}
-  m_Layer: 0
-  m_Name: Light Probes
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &971418129
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 971418128}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1685505395}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!220 &971418130
-LightProbeGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 971418128}
-  m_Enabled: 1
-  m_SourcePositions:
-  - {x: -6, y: 5.9999995, z: -8}
-  - {x: -6, y: 6.425131, z: 8}
-  - {x: -6, y: 8.975807, z: 20}
-  - {x: -6, y: 11.5264845, z: 32}
-  - {x: -6, y: 7.626936, z: 40}
-  - {x: -6, y: 9.226936, z: 40}
-  - {x: -6, y: 13.226936, z: 40}
-  - {x: -2, y: 0.40000144, z: -24}
-  - {x: -2, y: 2.0000014, z: -24}
-  - {x: -2, y: 6.0000014, z: -24}
-  - {x: -2, y: 0.40000096, z: -20}
-  - {x: -2, y: 2.000001, z: -20}
-  - {x: -2, y: 6.000001, z: -20}
-  - {x: -2, y: 0.40000048, z: -16}
-  - {x: -2, y: 2.0000005, z: -16}
-  - {x: -2, y: 6.0000005, z: -16}
-  - {x: -2, y: 0.4, z: -12}
-  - {x: -2, y: 2, z: -12}
-  - {x: -2, y: 6, z: -12}
-  - {x: -2, y: 5.9999995, z: -8}
-  - {x: -2, y: 0.39999905, z: -4}
-  - {x: -2, y: 1.999999, z: -4}
-  - {x: -2, y: 5.999999, z: -4}
-  - {x: -2, y: 0.39999858, z: 0}
-  - {x: -2, y: 1.9999986, z: 0}
-  - {x: -2, y: 5.9999986, z: 0}
-  - {x: -2, y: 0.3999981, z: 4}
-  - {x: -2, y: 1.9999981, z: 4}
-  - {x: -2, y: 5.999998, z: 4}
-  - {x: -2, y: 0.8251309, z: 8}
-  - {x: -2, y: 2.4251308, z: 8}
-  - {x: -2, y: 6.425131, z: 8}
-  - {x: -2, y: 7.2753563, z: 12}
-  - {x: -2, y: 2.525582, z: 16}
-  - {x: -2, y: 4.1255817, z: 16}
-  - {x: -2, y: 8.125582, z: 16}
-  - {x: -2, y: 3.3758078, z: 20}
-  - {x: -2, y: 4.9758077, z: 20}
-  - {x: -2, y: 8.975807, z: 20}
-  - {x: -2, y: 4.226033, z: 24}
-  - {x: -2, y: 5.8260336, z: 24}
-  - {x: -2, y: 9.826034, z: 24}
-  - {x: -2, y: 5.076259, z: 28}
-  - {x: -2, y: 6.676259, z: 28}
-  - {x: -2, y: 10.676259, z: 28}
-  - {x: -2, y: 5.9264846, z: 32}
-  - {x: -2, y: 7.5264845, z: 32}
-  - {x: -2, y: 11.5264845, z: 32}
-  - {x: -2, y: 6.77671, z: 36}
-  - {x: -2, y: 8.37671, z: 36}
-  - {x: -2, y: 12.37671, z: 36}
-  - {x: -2, y: 7.626936, z: 40}
-  - {x: -2, y: 9.226936, z: 40}
-  - {x: -2, y: 13.226936, z: 40}
-  - {x: -2, y: 8.47716, z: 44}
-  - {x: -2, y: 10.077161, z: 44}
-  - {x: -2, y: 14.077161, z: 44}
-  - {x: -2, y: 9.327387, z: 48}
-  - {x: -2, y: 10.927387, z: 48}
-  - {x: -2, y: 14.927387, z: 48}
-  - {x: -2, y: 10.177612, z: 52}
-  - {x: -2, y: 11.777613, z: 52}
-  - {x: -2, y: 15.777613, z: 52}
-  - {x: -2, y: 11.027838, z: 56}
-  - {x: -2, y: 12.627838, z: 56}
-  - {x: -2, y: 16.627838, z: 56}
-  - {x: -2, y: 11.878063, z: 60}
-  - {x: -2, y: 13.478064, z: 60}
-  - {x: -2, y: 17.478064, z: 60}
-  - {x: 2, y: 0.40000144, z: -24}
-  - {x: 2, y: 2.0000014, z: -24}
-  - {x: 2, y: 6.0000014, z: -24}
-  - {x: 2, y: 0.40000096, z: -20}
-  - {x: 2, y: 2.000001, z: -20}
-  - {x: 2, y: 6.000001, z: -20}
-  - {x: 2, y: 0.40000048, z: -16}
-  - {x: 2, y: 2.0000005, z: -16}
-  - {x: 2, y: 6.0000005, z: -16}
-  - {x: 2, y: 0.4, z: -12}
-  - {x: 2, y: 2, z: -12}
-  - {x: 2, y: 6, z: -12}
-  - {x: 2, y: 0.39999953, z: -8}
-  - {x: 2, y: 1.9999995, z: -8}
-  - {x: 2, y: 5.9999995, z: -8}
-  - {x: 2, y: 0.39999905, z: -4}
-  - {x: 2, y: 1.999999, z: -4}
-  - {x: 2, y: 5.999999, z: -4}
-  - {x: 2, y: 0.39999858, z: 0}
-  - {x: 2, y: 1.9999986, z: 0}
-  - {x: 2, y: 5.9999986, z: 0}
-  - {x: 2, y: 0.3999981, z: 4}
-  - {x: 2, y: 1.9999981, z: 4}
-  - {x: 2, y: 5.999998, z: 4}
-  - {x: 2, y: 0.8251309, z: 8}
-  - {x: 2, y: 2.4251308, z: 8}
-  - {x: 2, y: 6.425131, z: 8}
-  - {x: 2, y: 1.6753565, z: 12}
-  - {x: 2, y: 3.2753565, z: 12}
-  - {x: 2, y: 7.2753563, z: 12}
-  - {x: 2, y: 2.525582, z: 16}
-  - {x: 2, y: 4.1255817, z: 16}
-  - {x: 2, y: 8.125582, z: 16}
-  - {x: 2, y: 3.3758078, z: 20}
-  - {x: 2, y: 4.9758077, z: 20}
-  - {x: 2, y: 8.975807, z: 20}
-  - {x: 2, y: 4.226033, z: 24}
-  - {x: 2, y: 5.8260336, z: 24}
-  - {x: 2, y: 9.826034, z: 24}
-  - {x: 2, y: 5.076259, z: 28}
-  - {x: 2, y: 6.676259, z: 28}
-  - {x: 2, y: 10.676259, z: 28}
-  - {x: 2, y: 5.9264846, z: 32}
-  - {x: 2, y: 7.5264845, z: 32}
-  - {x: 2, y: 11.5264845, z: 32}
-  - {x: 2, y: 6.77671, z: 36}
-  - {x: 2, y: 8.37671, z: 36}
-  - {x: 2, y: 12.37671, z: 36}
-  - {x: 2, y: 7.626936, z: 40}
-  - {x: 2, y: 9.226936, z: 40}
-  - {x: 2, y: 13.226936, z: 40}
-  - {x: 2, y: 8.47716, z: 44}
-  - {x: 2, y: 10.077161, z: 44}
-  - {x: 2, y: 14.077161, z: 44}
-  - {x: 2, y: 9.327387, z: 48}
-  - {x: 2, y: 10.927387, z: 48}
-  - {x: 2, y: 14.927387, z: 48}
-  - {x: 2, y: 10.177612, z: 52}
-  - {x: 2, y: 11.777613, z: 52}
-  - {x: 2, y: 15.777613, z: 52}
-  - {x: 2, y: 11.027838, z: 56}
-  - {x: 2, y: 12.627838, z: 56}
-  - {x: 2, y: 16.627838, z: 56}
-  - {x: 2, y: 11.878063, z: 60}
-  - {x: 2, y: 13.478064, z: 60}
-  - {x: 2, y: 17.478064, z: 60}
-  - {x: 6, y: 16.627838, z: 56}
-  - {x: 6, y: 17.478064, z: 60}
-  m_Dering: 1
 --- !u!1001 &972712771
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19376,7 +19197,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -21098,7 +20919,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -21274,7 +21095,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -22207,7 +22028,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -22849,7 +22670,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -24585,7 +24406,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -24969,7 +24790,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -26824,7 +26645,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -27090,7 +26911,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -27266,7 +27087,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -27560,7 +27381,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -27771,7 +27592,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -29548,7 +29369,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -30839,7 +30660,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -31745,7 +31566,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -32071,7 +31892,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -32161,7 +31982,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -32600,7 +32421,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -33413,7 +33234,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -33880,7 +33701,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -34664,7 +34485,7 @@ Transform:
   - {fileID: 1760810404}
   - {fileID: 2138223580}
   - {fileID: 73831098}
-  - {fileID: 971418129}
+  - {fileID: 1843526276}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1688082148
@@ -36859,7 +36680,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -37040,7 +36861,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -37446,6 +37267,185 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4910634167238397922, guid: 0aaee9148938289de959da834b097566, type: 3}
   m_PrefabInstance: {fileID: 1827961950}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1843526275
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1843526276}
+  - component: {fileID: 1843526277}
+  m_Layer: 0
+  m_Name: Light Probes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1843526276
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843526275}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1685505395}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &1843526277
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843526275}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -6, y: 5.9999995, z: -8}
+  - {x: -6, y: 6.425131, z: 8}
+  - {x: -6, y: 8.975807, z: 20}
+  - {x: -6, y: 11.5264845, z: 32}
+  - {x: -6, y: 7.626936, z: 40}
+  - {x: -6, y: 9.226936, z: 40}
+  - {x: -6, y: 13.226936, z: 40}
+  - {x: -2, y: 0.40000144, z: -24}
+  - {x: -2, y: 2.0000014, z: -24}
+  - {x: -2, y: 6.0000014, z: -24}
+  - {x: -2, y: 0.40000096, z: -20}
+  - {x: -2, y: 2.000001, z: -20}
+  - {x: -2, y: 6.000001, z: -20}
+  - {x: -2, y: 0.40000048, z: -16}
+  - {x: -2, y: 2.0000005, z: -16}
+  - {x: -2, y: 6.0000005, z: -16}
+  - {x: -2, y: 0.4, z: -12}
+  - {x: -2, y: 2, z: -12}
+  - {x: -2, y: 6, z: -12}
+  - {x: -2, y: 5.9999995, z: -8}
+  - {x: -2, y: 0.39999905, z: -4}
+  - {x: -2, y: 1.999999, z: -4}
+  - {x: -2, y: 5.999999, z: -4}
+  - {x: -2, y: 0.39999858, z: 0}
+  - {x: -2, y: 1.9999986, z: 0}
+  - {x: -2, y: 5.9999986, z: 0}
+  - {x: -2, y: 0.3999981, z: 4}
+  - {x: -2, y: 1.9999981, z: 4}
+  - {x: -2, y: 5.999998, z: 4}
+  - {x: -2, y: 0.8251309, z: 8}
+  - {x: -2, y: 2.4251308, z: 8}
+  - {x: -2, y: 6.425131, z: 8}
+  - {x: -2, y: 7.2753563, z: 12}
+  - {x: -2, y: 2.525582, z: 16}
+  - {x: -2, y: 4.1255817, z: 16}
+  - {x: -2, y: 8.125582, z: 16}
+  - {x: -2, y: 3.3758078, z: 20}
+  - {x: -2, y: 4.9758077, z: 20}
+  - {x: -2, y: 8.975807, z: 20}
+  - {x: -2, y: 4.226033, z: 24}
+  - {x: -2, y: 5.8260336, z: 24}
+  - {x: -2, y: 9.826034, z: 24}
+  - {x: -2, y: 5.076259, z: 28}
+  - {x: -2, y: 6.676259, z: 28}
+  - {x: -2, y: 10.676259, z: 28}
+  - {x: -2, y: 5.9264846, z: 32}
+  - {x: -2, y: 7.5264845, z: 32}
+  - {x: -2, y: 11.5264845, z: 32}
+  - {x: -2, y: 6.77671, z: 36}
+  - {x: -2, y: 8.37671, z: 36}
+  - {x: -2, y: 12.37671, z: 36}
+  - {x: -2, y: 7.626936, z: 40}
+  - {x: -2, y: 9.226936, z: 40}
+  - {x: -2, y: 13.226936, z: 40}
+  - {x: -2, y: 8.47716, z: 44}
+  - {x: -2, y: 10.077161, z: 44}
+  - {x: -2, y: 14.077161, z: 44}
+  - {x: -2, y: 9.327387, z: 48}
+  - {x: -2, y: 10.927387, z: 48}
+  - {x: -2, y: 14.927387, z: 48}
+  - {x: -2, y: 10.177612, z: 52}
+  - {x: -2, y: 11.777613, z: 52}
+  - {x: -2, y: 15.777613, z: 52}
+  - {x: -2, y: 11.027838, z: 56}
+  - {x: -2, y: 12.627838, z: 56}
+  - {x: -2, y: 16.627838, z: 56}
+  - {x: -2, y: 11.878063, z: 60}
+  - {x: -2, y: 13.478064, z: 60}
+  - {x: -2, y: 17.478064, z: 60}
+  - {x: 2, y: 0.40000144, z: -24}
+  - {x: 2, y: 2.0000014, z: -24}
+  - {x: 2, y: 6.0000014, z: -24}
+  - {x: 2, y: 0.40000096, z: -20}
+  - {x: 2, y: 2.000001, z: -20}
+  - {x: 2, y: 6.000001, z: -20}
+  - {x: 2, y: 0.40000048, z: -16}
+  - {x: 2, y: 2.0000005, z: -16}
+  - {x: 2, y: 6.0000005, z: -16}
+  - {x: 2, y: 0.4, z: -12}
+  - {x: 2, y: 2, z: -12}
+  - {x: 2, y: 6, z: -12}
+  - {x: 2, y: 0.39999953, z: -8}
+  - {x: 2, y: 1.9999995, z: -8}
+  - {x: 2, y: 5.9999995, z: -8}
+  - {x: 2, y: 0.39999905, z: -4}
+  - {x: 2, y: 1.999999, z: -4}
+  - {x: 2, y: 5.999999, z: -4}
+  - {x: 2, y: 0.39999858, z: 0}
+  - {x: 2, y: 1.9999986, z: 0}
+  - {x: 2, y: 5.9999986, z: 0}
+  - {x: 2, y: 0.3999981, z: 4}
+  - {x: 2, y: 1.9999981, z: 4}
+  - {x: 2, y: 5.999998, z: 4}
+  - {x: 2, y: 0.8251309, z: 8}
+  - {x: 2, y: 2.4251308, z: 8}
+  - {x: 2, y: 6.425131, z: 8}
+  - {x: 2, y: 1.6753565, z: 12}
+  - {x: 2, y: 3.2753565, z: 12}
+  - {x: 2, y: 7.2753563, z: 12}
+  - {x: 2, y: 2.525582, z: 16}
+  - {x: 2, y: 4.1255817, z: 16}
+  - {x: 2, y: 8.125582, z: 16}
+  - {x: 2, y: 3.3758078, z: 20}
+  - {x: 2, y: 4.9758077, z: 20}
+  - {x: 2, y: 8.975807, z: 20}
+  - {x: 2, y: 4.226033, z: 24}
+  - {x: 2, y: 5.8260336, z: 24}
+  - {x: 2, y: 9.826034, z: 24}
+  - {x: 2, y: 5.076259, z: 28}
+  - {x: 2, y: 6.676259, z: 28}
+  - {x: 2, y: 10.676259, z: 28}
+  - {x: 2, y: 5.9264846, z: 32}
+  - {x: 2, y: 7.5264845, z: 32}
+  - {x: 2, y: 11.5264845, z: 32}
+  - {x: 2, y: 6.77671, z: 36}
+  - {x: 2, y: 8.37671, z: 36}
+  - {x: 2, y: 12.37671, z: 36}
+  - {x: 2, y: 7.626936, z: 40}
+  - {x: 2, y: 9.226936, z: 40}
+  - {x: 2, y: 13.226936, z: 40}
+  - {x: 2, y: 8.47716, z: 44}
+  - {x: 2, y: 10.077161, z: 44}
+  - {x: 2, y: 14.077161, z: 44}
+  - {x: 2, y: 9.327387, z: 48}
+  - {x: 2, y: 10.927387, z: 48}
+  - {x: 2, y: 14.927387, z: 48}
+  - {x: 2, y: 10.177612, z: 52}
+  - {x: 2, y: 11.777613, z: 52}
+  - {x: 2, y: 15.777613, z: 52}
+  - {x: 2, y: 11.027838, z: 56}
+  - {x: 2, y: 12.627838, z: 56}
+  - {x: 2, y: 16.627838, z: 56}
+  - {x: 2, y: 11.878063, z: 60}
+  - {x: 2, y: 13.478064, z: 60}
+  - {x: 2, y: 17.478064, z: 60}
+  - {x: 6, y: 16.627838, z: 56}
+  - {x: 6, y: 17.478064, z: 60}
+  m_Dering: 1
 --- !u!1 &1866742806
 GameObject:
   m_ObjectHideFlags: 0
@@ -37748,7 +37748,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -38952,7 +38952,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -39476,7 +39476,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -40521,7 +40521,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -42416,7 +42416,7 @@ MeshRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
-  m_ReceiveGI: 2
+  m_ReceiveGI: 1
   m_PreserveUVs: 1
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0

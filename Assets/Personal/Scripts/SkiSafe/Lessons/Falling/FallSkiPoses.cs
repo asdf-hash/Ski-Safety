@@ -72,6 +72,29 @@ namespace SkiSafe
             };
         }
 
+        /// <summary>
+        /// Steps the boots from where they stand in <paramref name="from"/> to where they stand in <paramref name="to"/>,
+        /// one after the other, each lifted off the snow on the way (moved flat, they slid over it).
+        /// </summary>
+        public static System.Collections.Generic.IEnumerable<SkierPose.Key> StepAside(SkierPose from, SkierPose to)
+        {
+            var lift = new Vector3(0, 0.07f, 0);
+            var p = from;
+            if (from.footL != to.footL)
+            {
+                p.footL = Vector3.Lerp(from.footL, to.footL, 0.5f) + lift;
+                yield return new SkierPose.Key(p, 0.22f);
+                p.footL = to.footL;
+                yield return new SkierPose.Key(p, 0.2f);
+            }
+            if (from.footR != to.footR)
+            {
+                p.footR = Vector3.Lerp(from.footR, to.footR, 0.5f) + lift;
+                yield return new SkierPose.Key(p, 0.22f);
+            }
+            yield return new SkierPose.Key(to, 0.2f);
+        }
+
         /// <summary>Where a free boot waits (character space, around the ankle of that foot's ski spot).</summary>
         public static Vector3 BootSpot(bool rightFoot)
         {

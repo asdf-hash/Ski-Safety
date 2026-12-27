@@ -284,6 +284,8 @@ namespace SkiSafe
         /// <summary>How far down the bar is (0..1) where the hands take it: just under level, in front of the chest (higher, the pole grips brush the helmet).</summary>
         const float GrabDown = 0.62f;
 
+        const float CoachReadySeconds = 0.4f;
+
         IEnumerator LowerBar()
         {
             if (lift == null) yield break;
@@ -291,6 +293,9 @@ namespace SkiSafe
             // seat beside him, clear of the bar, his mitts and his legs (hanging / forward they ran through all three).
             // Little's are already in the instructor's hand.
             if (Tier == AgeTier.Big && poles != null) poles.TipDir = LiftPoles.BarTip;
+            // the instructor's hands are up and he leans back before the bar comes down past them, then they join the kid's on the bar (and stay there riding away)
+            coachOnBar = true;
+            if (Coach != null) yield return GameClock.Wait(CoachReadySeconds);
             var from = pose != null ? pose.Current : default;
             for (float t = 0; t < 1f; t += GameClock.DeltaTime / BarSeconds)
             {
@@ -301,7 +306,6 @@ namespace SkiSafe
                 // about shoulder height (GrabDown): high up the arms folded overhead and twisted (joint probe).
                 if (seated && pose != null)
                     pose.Set(SkierPose.Lerp(from, LiftPoses.HoldBar(seatHips, seatTop, BarHandsPoint(Mathf.Max(down, GrabDown))), Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.3f, 0.75f, t))));
-                if (t > 0.1f) coachOnBar = true;   // his hands are up before the bar comes down past them, then join the kid's on the bar (and stays there riding away)
                 yield return null;
             }
             lift.SetBar(chair, 1f);

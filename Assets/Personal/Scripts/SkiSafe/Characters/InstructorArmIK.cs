@@ -177,8 +177,11 @@ namespace SkiSafe
             if (active != null) { active.driven = false; active.want = 1; }
         }
 
-        /// <summary>Limits a pointing direction to within maxYaw of the body's facing (keeps its height).</summary>
-        Vector3 ClampToFront(Vector3 dir, float maxYaw)
+        /// <summary>Most a pointing arm turns in across the chest: the arms are short, any further and the forearm goes through the jacket (the other hand may be busy, so the arm is not always the one on the target's side).</summary>
+        const float MaxInward = 14f;
+
+        /// <summary>Limits a pointing direction to within maxYaw of the body's facing on the arm's own side (<paramref name="side"/> 1 right, -1 left) and <see cref="MaxInward"/> across the chest (keeps its height).</summary>
+        Vector3 ClampToFront(Vector3 dir, float maxYaw, float side)
         {
             // from the chest (the spine twists with lockFeet / seated), with a soft edge: no kink as a target crosses it
             float twist = Posture != null ? Posture.Twist : 0f;
@@ -187,8 +190,9 @@ namespace SkiSafe
             if (flat.sqrMagnitude < 1e-6f || fwd.sqrMagnitude < 1e-6f) return dir;
             float yaw = Vector3.SignedAngle(fwd, flat, Vector3.up);
             float knee = maxYaw - 20f, a = Mathf.Abs(yaw);
-            if (a <= knee) return dir;
-            float soft = knee + 20f * (1f - Mathf.Exp(-(a - knee) / 20f));
+            bool inward = yaw * side < 0f;
+            if (!inward && a <= knee) return dir;
+            float soft = inward ? MaxInward * (1f - Mathf.Exp(-a / MaxInward)) : knee + 20f * (1f - Mathf.Exp(-(a - knee) / 20f));
             float h = flat.magnitude;
             Vector3 clamped = Quaternion.AngleAxis(Mathf.Sign(yaw) * soft, Vector3.up) * fwd * h;
             return (clamped + Vector3.up * dir.y).normalized;
@@ -275,8 +279,8 @@ namespace SkiSafe
                 Vector3 fwd = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
                 Vector3 o = Vector3.ProjectOnPlane(sh - transform.position, Vector3.up);
                 o = (o - Vector3.Project(o, fwd)).normalized;
-                a.goalPos = sh + o * (0.4f * L) - Vector3.up * (0.82f * L) + fwd * (0.16f * L);   // beside the jacket, not in it
-                a.goalHint = sh + o * (0.4f * L) - Vector3.up * (0.45f * L) - fwd * (0.3f * L);
+                a.goalPos = sh + o * (0.46f * L) - Vector3.up * (0.8f * L) + fwd * (0.16f * L);   // beside the jacket, not in it
+                a.goalHint = sh + o * (0.6f * L) - Vector3.up * (0.4f * L) - fwd * (0.2f * L);
                 a.orient = true;
                 a.goalAlong = (-Vector3.up + fwd * 0.15f).normalized;
                 a.goalFace = fwd;
@@ -302,7 +306,7 @@ namespace SkiSafe
             {
                 // point: reach along the shoulder→target line, elbow out and down
                 Vector3 sh = a.root.position;
-                Vector3 dir = ClampToFront((pointAt - sh).normalized, 75f);
+                Vector3 dir = ClampToFront((pointAt - sh).normalized, 75f, a == right ? 1f : -1f);
                 float L = a.length * transform.lossyScale.y / a.lengthScale;
                 a.goalPos = sh + dir * L * Reach;
                 Vector3 o = Vector3.ProjectOnPlane(a.root.position - transform.position, Vector3.up).normalized;
@@ -371,8 +375,43 @@ namespace SkiSafe
                 handW = Posture.ClearOfBody(a.root.position + Vector3.ClampMagnitude(handW - a.root.position, reach), body.rotation * a.curRot * a.alongLocal);
             }
             a.target.SetPositionAndRotation(handW, body.rotation * a.curRot);
-            a.hint.position = HintOffLine(a, a.root.position, handW, body.TransformPoint(a.curHint));
+            Vector3 hintW = HintOffLine(a, a.root.position, handW, body.TransformPoint(a.curHint));
+            if (Posture != null) ClearSleeve(a, ref handW, ref hintW);
+            a.target.position = handW;
+            a.hint.position = hintW;
             a.ik.data.targetRotationWeight = a.rotWeight;
+        }
+
+        /// <summary>
+        /// The wrist being outside the body does not keep the forearm out of it: finds where the elbow will be and moves
+        /// hand and elbow aside until the forearm passes beside the jacket.
+        /// </summary>
+        void ClearSleeve(Arm a, ref Vector3 hand, ref Vector3 hint)
+        {
+            float s = transform.lossyScale.y;
+            float upper = Vector3.Distance(a.root.position, a.mid.position), fore = Vector3.Distance(a.mid.position, a.tip.position);
+            for (int pass = 0; pass < 4; pass++)
+            {
+                Vector3 sh = a.root.position, elbow = Elbow(sh, hand, hint, upper, fore), push = Vector3.zero;
+                for (int i = 0; i <= 3; i++)
+                {
+                    float t = i * 0.3f;
+                    Vector3 d = Posture.SleevePush(Vector3.Lerp(elbow, hand, t), Mathf.Lerp(0.07f, 0.08f, t));
+                    if (d.sqrMagnitude > push.sqrMagnitude) push = d;
+                }
+                if (push.magnitude < 0.002f * s) return;
+                hand = sh + Vector3.ClampMagnitude(hand + push * 0.6f - sh, 0.98f * (upper + fore));
+                hint += push * 2.5f;
+            }
+        }
+
+        /// <summary>Where the two-bone solver puts the elbow.</summary>
+        static Vector3 Elbow(Vector3 shoulder, Vector3 hand, Vector3 hint, float upper, float fore)
+        {
+            float d = Mathf.Clamp(Vector3.Distance(shoulder, hand), Mathf.Abs(upper - fore) + 1e-4f, upper + fore - 1e-4f);
+            Vector3 line = (hand - shoulder).normalized;
+            float along = (upper * upper - fore * fore + d * d) / (2f * d);
+            return shoulder + line * along + Vector3.ProjectOnPlane(hint - shoulder, line).normalized * Mathf.Sqrt(Mathf.Max(0f, upper * upper - along * along));
         }
 
         /// <summary>

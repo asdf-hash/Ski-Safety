@@ -114,12 +114,12 @@ namespace SkiSafe
             return FallTarget.Disc(id, p, kid.rotation, 0.42f, c => FlatMat(c, 0.3f));
         }
 
-        /// <summary>The push-up for this tier: ends standing on the downhill ski (Little) or in boots (Big).</summary>
+        /// <summary>The push-up for this tier, then a small step for each boot without a ski: ends standing on the downhill ski (Little) or in boots (Big).</summary>
         SkierPose.Key[] PushUpKeys()
         {
-            var keys = (SkierPose.Key[])FallPoses.PushUp.Clone();
-            keys[keys.Length - 1].pose = FallSkiPoses.AfterPushUp(Tier);
-            return keys;
+            var keys = new System.Collections.Generic.List<SkierPose.Key>(FallPoses.PushUp);
+            keys.AddRange(FallSkiPoses.StepAside(FallPoses.Stand, FallSkiPoses.AfterPushUp(Tier)));
+            return keys.ToArray();
         }
     }
 }

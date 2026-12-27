@@ -306,7 +306,8 @@ namespace SkiSafe
             Vector3 goal = body.TransformPoint(PropTarget(l, target));
             // where the short arm really ends up on its way there, then out of the body: a far target (the snow under a
             // half-raised kid) is outside, the hand stretched toward it need not be
-            if (shape != null) goal = Clear(shoulder + Vector3.ClampMagnitude(goal - shoulder, l.length * 0.98f * body.lossyScale.y), HandAlong(l, target.y));
+            // (more than once: pushed off one part it may be out of reach again, and pulled back it was in the thigh)
+            for (int i = 0; shape != null && i < 3; i++) goal = Clear(shoulder + Vector3.ClampMagnitude(goal - shoulder, l.length * 0.98f * body.lossyScale.y), HandAlong(l, target.y));
             // planted arm = a nearly straight prop, soft elbow out to the side and a bit back. The hint is made
             // perpendicular to the shoulder→hand line: a hint pointing back lay almost ON that line for hands behind
             // the hips, so the elbow flipped from frame to frame (snapping, broken-looking elbow).

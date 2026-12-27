@@ -78,8 +78,8 @@ public static class PoseSheet
         var poses = new List<(string name, SkierPose pose, bool seated, bool bar)>
         {
             ("rest", default, false, false), ("stand", FallPoses.Stand, false, false), ("wobble", FallPoses.Wobble(1), false, false),
-            ("tip", FallPoses.Tip, false, false), ("sit", FallPoses.Sit, false, false), ("push", FallPoses.PushHands, false, false),
-            ("pushmid", FallPoses.PushMid, false, false), ("sitback", FallDecoyPoses.SitBack, false, false),
+            ("tip", FallPoses.Tip, false, false), ("sit", FallPoses.Sit, false, false), ("reach", FallPoses.Reach, false, false), ("push", FallPoses.PushHands, false, false),
+            ("pushmid", FallPoses.PushMid, false, false), ("rise", FallPoses.Rise, false, false), ("sitback", FallDecoyPoses.SitBack, false, false),
             ("fallfwd", FallDecoyPoses.FallForward, false, false), ("oneski", FallSkiPoses.StandOneSki, false, false),
             ("lookback", LiftPoses.LookBack, false, false), ("ready", LiftPoses.Ready, false, false),
             ("seated", LiftPoses.Seated(hips, seatTop), true, false), ("holdbar", LiftPoses.HoldBar(hips, seatTop, barAt), true, true),
@@ -125,7 +125,7 @@ public static class PoseSheet
         }
         sheet.Apply();
         // on the way from pose to pose, as the lessons play them
-        foreach (var way in new[] { "stand>tip>sit>push>pushmid>stand", "stand>lookback>ready>seated", "stand>readyleft>seated", "seated>bar60>bar75>holdbar", "holdbar>bar75>bar60>seated", "seated>rising>glide>turn>stand", "stand>cheer>stand" })
+        foreach (var way in new[] { "stand>tip>sit>reach>push>pushmid>rise>stand", "stand>lookback>ready>seated", "stand>readyleft>seated", "seated>bar60>bar75>holdbar", "holdbar>bar75>bar60>seated", "seated>rising>glide>turn>stand", "stand>cheer>stand" })
         {
             var names = way.Split('>');
             for (int i = 0; i + 1 < names.Length; i++)

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -20,6 +21,17 @@ namespace SkiSafe.Tests
                 QualitySettings.SetQualityLevel(was, false);
                 Assert.AreEqual(ShadowmaskMode.Shadowmask, mode, QualitySettings.names[i] + ": still scenery would be drawn into the live shadow map again");
             }
+        }
+
+        /// <summary>Scenery wears both toon shaders: one without lightmap support would silently drop the baked light.</summary>
+        [TestCase("WorldToon"), TestCase("WorldToonOutlined")]
+        public void ToonShader_ShowsTheBake(string file)
+        {
+            string path = "Assets/Personal/Shaders/" + file + ".shader";
+            StringAssert.Contains("#pragma multi_compile _ LIGHTMAP_ON", File.ReadAllText(path), file);
+            var passes = ShaderUtil.GetShaderData(AssetDatabase.LoadAssetAtPath<Shader>(path)).GetSubshader(0);
+            var names = Enumerable.Range(0, passes.PassCount).Select(i => passes.GetPass(i).Name.ToUpperInvariant()).ToArray();
+            CollectionAssert.Contains(names, "META", file + ": no Meta pass, the lightmapper would not see its colours");
         }
 
         [TestCase("Gear Up"), TestCase("Falling"), TestCase("Lift"), TestCase("Lift Off")]

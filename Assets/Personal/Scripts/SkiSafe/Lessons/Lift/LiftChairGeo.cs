@@ -36,8 +36,8 @@ namespace SkiSafe
         /// Up: crossbar in front of the hanger above the heads (seat +1.67, z 0.20); down: over the laps (seat +0.42, z 0.45; clear of the instructor's thighs).
         public const float BarUpDeg = -51f, BarDownDeg = 29f;
 
-        /// <summary>Back of the kid's calves, behind the boots (character space z at scale 1).</summary>
-        public const float KidLegBackZ = -0.12f;
+        /// <summary>Back of the kid's boot shafts and calves at the seat's height, plus a finger's width (character space z at scale 1).</summary>
+        public const float KidLegBackZ = -0.165f;
         /// <summary>Kid's hips sit this high above the seat surface (character space, scale 1).</summary>
         public const float HipsAboveSeat = 0.14f;
         /// <summary>The kid's hip joint above the seat (chibi hips and a puffy jacket: any lower sinks into the cushion).</summary>
@@ -53,7 +53,7 @@ namespace SkiSafe
         public const float SkierHipsY = 0.6f, KidThigh = 0.207f;
         public const float CoachAnkleY = 0.149f, CoachThigh = 0.267f, CoachShin = 0.26f;
         /// <summary>Knees this far past the seat's front edge (thighs along the seat, knees not inside the cushion).</summary>
-        public const float KneePastEdge = 0.19f;   // chunky calves: any nearer and they sink into the front of the cushion
+        public const float KneePastEdge = 0.225f;   // chunky calves and boots (0.216 behind the ankle at his size): any nearer and they sink into the front of the cushion
         /// <summary>Seat surface z under the hips of a rider at <paramref name="scale"/> (thigh along the seat, knee just past the edge).</summary>
         public static float HipsZ(float instructorScale) => SeatFrontZ + KneePastEdge - CoachThigh * instructorScale;
         /// <summary>The kid's (scale 1).</summary>

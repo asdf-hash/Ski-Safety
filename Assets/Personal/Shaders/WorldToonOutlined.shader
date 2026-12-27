@@ -1,4 +1,4 @@
-// SkiSafe/World Toon Outlined: World Toon plus an ink outline (inverted hull, outer edge only via stencil) for characters and things the kid taps.
+// SkiSafe/World Toon Outlined: World Toon plus an ink outline (inverted hull, outer edge only via stencil) for characters, trees, props and the lodge.
 // Cartoony world look (URP): see ToonCommon.hlsl. WebGL 2 / GLES 3 safe; Forward and Forward+.
 Shader "SkiSafe/World Toon Outlined"
 {
@@ -35,6 +35,7 @@ Shader "SkiSafe/World Toon Outlined"
             #pragma vertex ToonVert
             #pragma fragment ToonFrag
             #pragma multi_compile_fog
+            #pragma multi_compile _ LIGHTMAP_ON
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
             #pragma multi_compile _ SHADOWS_SHADOWMASK
@@ -96,6 +97,8 @@ Shader "SkiSafe/World Toon Outlined"
             half ToonDepthFrag() : SV_Target { return 0; }
             ENDHLSL
         }
+
+        UsePass "SkiSafe/World Toon/META"   // what the lightmapper sees
     }
     FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }

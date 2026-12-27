@@ -32,6 +32,7 @@ namespace SkiSafe
             new DevKey("tip", FallPoses.Tip, DevSpot.Stop),
             new DevKey("sit", FallPoses.Sit, DevSpot.Stop),
             new DevKey("sit, skis across", FallPoses.Sit, DevSpot.Across),
+            new DevKey("turning uphill", FallPoses.Reach, DevSpot.Across),
             new DevKey("hands down", FallPoses.PushHands, DevSpot.Across),
             new DevKey("pushing up", FallPoses.PushMid, DevSpot.Across),
             new DevKey("in boots (Big)", FallSkiPoses.StandBoots, DevSpot.Across, DevSkis.None),

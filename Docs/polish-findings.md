@@ -56,4 +56,31 @@ offset, the model's removed pole vertices); those were fixed in the probe, not h
 
 ## Poses refitted to the new characters (2026-12-23)
 
-Exact mesh crossings (`MeshCross`), not capsules. Arms through the own torso / head / legs: hundreds of triangle edges per frame before, near none now. Left: the instructor's forearm grazes his jacket while pointing (up to ~140 edges), boots / shins against the chair's front edge, his outer arm brushing the bar's side arm as it swings, the kid's mitt on the thigh for a moment while sitting down.
+Exact mesh crossings (`MeshCross`), not capsules. Arms through the own torso / head / legs: hundreds of triangle edges per frame before, near none now. What was left then is fixed in the next section.
+
+## Clipping pass (2026-12-27)
+
+Exact mesh crossings (`Tools/kid/film.sh`, all lessons, both tiers), worst count of triangle edges in one picture:
+
+| Where | Before | After | Fix |
+|---|---|---|---|
+| Instructor's boots / shins in the seat front, whole ride | 108 | 0 | `KneePastEdge` 0.19 → 0.225 |
+| Kid's boots / shins as the chair arrives | 94 | 0 | `KidLegBackZ` −0.12 → −0.165 |
+| Instructor's forearm across his chest while pointing | 142 | 28 (sleeve brush) | Pointing arm turns in at most 14° (`MaxInward`); `ClearSleeve` keeps the forearm, not only the wrist, off the jacket |
+| Bar through the instructor's forearms | 271 | under 10 | Hands up and leaning back 0.4 s before the bar moves; the bar passes in front, then the hands come down on it |
+| Bar's side arm through his outer upper arm | 62 | under 10 | `InstructorPosture.Lean`: he leans toward the kid; elbow tucked in |
+| Raised bar through the instructor's head (Lift on, Big) | 44 | 0 | Gone with the new standing distance |
+| Kid's hand in the thigh, falling and getting up | 52 | under 10 | Hands planted wider, `FallPoses.Rise` |
+
+Left: his sleeve brushes the jacket at the elbow (10–28 edges), and mitts overlap the bar they hold.
+
+## Looked at by eye (2026-12-27)
+
+The joint and clipping checks all passed on poses that still looked wrong, so the filmed runs were looked at:
+
+- **Falling**: the seat hung 12-14 cm above the snow and the push-up was done with both hands in the air. New poses: the
+  kid sits on the snow, turns, plants both hands on the uphill side, lifts the hips over the feet, stands up. The glide
+  has its hands in front, the wobble throws an arm out. Boots without a ski step aside (they slid).
+- **Lift on, Lift off, Gear Up**: nothing found that needed a new pose (still pictures only, not every moment).
+- New test `FallPoseContactTests` (seat and hands touch the snow, both kids).
+- Left: the right sleeve presses lightly into the jacket for about a second in the push-up.

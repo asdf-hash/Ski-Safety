@@ -106,7 +106,7 @@ namespace SkiSafe
         const float GripWide = 0.25f, GripWideHigh = 0.36f;
 
         /// <summary>Where the wrist sits relative to the crossbar's centre: up and back (m, character space), so the mitt wraps the bar.</summary>
-        public const float GripUp = 0.05f, GripBack = 0.05f;
+        public const float GripUp = 0.07f, GripBack = 0.06f;
 
         /// <summary>Hips offset (from bind, character space) that puts the hips on a seat point given in character space.</summary>
         public static Vector3 HipsOnSeat(Vector3 seatPoint, Vector3 hipsBind) =>

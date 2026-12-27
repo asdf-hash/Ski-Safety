@@ -15,7 +15,7 @@ using UnityEngine.SceneManagement;
 /// Mixed (Shadowmask): their light is live, so the cel steps look the same, but the shadows of still scenery are baked
 /// (shadow mask on lightmapped scenery, probe occlusion on everything else) and only moving things draw into the live
 /// shadow map. Bounce light and the darkening in corners and under trees come from the bake too.
-/// Lightmapped = still scenery on the plain toon shader; pines, wheel support = block light but are lit by probes;
+/// Lightmapped = still scenery on the toon shaders (plain or outlined); pines, wheel support = block light but are lit by probes;
 /// chairs, bars, wheel and cable are left out. Only ContributeGI is set: static batching would break the shader's box mapping.
 /// Runs after every scene build (a rebuilt scene loses its bake). Needs a GPU: skipped with -nographics.
 /// Menu: Ski Safe > Bake Lightmaps. Batch: -executeMethod LightBaker.Batch (env SKISAFE_BAKE="Lift,Lift Off" = only these).
@@ -210,7 +210,7 @@ public static class LightBaker
         var lod = r.GetComponentInParent<LODGroup>(true);
         if (lod != null) return lod.GetLODs()[0].renderers.Contains(r) ? Role.Blocker : Role.None;
         bool hasUv = mesh.HasVertexAttribute(VertexAttribute.TexCoord1) || mesh.name == "Quad";                      // Quad: its plain UVs do
-        return hasUv && r.sharedMaterial.shader.name == ToonMaterials.ShaderName ? Role.Lightmap : Role.Blocker;
+        return hasUv ? Role.Lightmap : Role.Blocker;   // plain or outlined toon shader: props carry an outline too
     }
 
     /// <summary>A grid of probes where the characters, chairs and nearest pines are, three heights above the snow or floor.</summary>

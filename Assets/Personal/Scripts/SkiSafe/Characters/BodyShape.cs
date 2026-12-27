@@ -37,7 +37,10 @@ namespace SkiSafe
         /// the spine bone's pivot in the spine's own turned frame. Fades in over the column's ends, so a hand
         /// that comes up from below or down from above is never pushed all at once.
         /// </summary>
-        public Vector3 OutOfTorso(Vector3 p)
+        public Vector3 OutOfTorso(Vector3 p) => OutOfTorso(p, mitt);
+
+        /// <summary>Same for something <paramref name="mitt"/> thick (a sleeve is thinner than the mitt).</summary>
+        public Vector3 OutOfTorso(Vector3 p, float mitt)
         {
             float inside = Mathf.InverseLerp(bottom - mitt - 0.05f, bottom, p.y) * Mathf.InverseLerp(top + mitt + 0.05f, top, p.y);
             if (inside <= 0f) return p;
