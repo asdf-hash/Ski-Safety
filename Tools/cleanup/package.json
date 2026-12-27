@@ -1,0 +1,15 @@
+{
+  "name": "ski-safety-cleanup",
+  "description": "Daily cleanup of grown-ups' accounts that have not been used for 24 months",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node run.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0"
+  }
+}

@@ -130,3 +130,8 @@ Tools/voice/__pycache__/
 __pycache__/
 # recordings of a real voice: public repo, keep local
 Tools/voice/ref/
+
+# Cleanup of unused accounts: packages, and its key if someone saves it here (never commit)
+/Tools/cleanup/node_modules/
+*firebase-adminsdk*.json
+service-account*.json
