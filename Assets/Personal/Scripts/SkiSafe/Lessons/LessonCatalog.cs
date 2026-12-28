@@ -3,7 +3,7 @@ namespace SkiSafe
     /// <summary>
     /// The lesson spots on the map hub, in final game order. Only lessons with a scene are playable, and each one opens
     /// only once the lesson before it is complete (has stars, as every finished run earns at least one, or was skipped by
-    /// a grown-up in settings).
+    /// a grown-up in settings). Lessons not built yet are passed over, so they never lock the ones after them.
     /// </summary>
     public static class LessonCatalog
     {
@@ -27,18 +27,27 @@ namespace SkiSafe
             new Spot("help", null),
         };
 
-        /// <summary>Spot i can be played: it has a scene and it is the first, or the spot before it has stars.</summary>
-        public static bool IsOpen(int i, ProfileData profile)
+        /// <summary>Spot i can be played: it has a scene and it is the first, or the built spot before it is complete.</summary>
+        public static bool IsOpen(int i, ProfileData profile) => IsOpen(Spots, i, profile);
+
+        public static bool IsOpen(Spot[] spots, int i, ProfileData profile)
         {
-            if (i < 0 || i >= Spots.Length || !Spots[i].Playable) return false;
-            return i == 0 || IsComplete(i - 1, profile);
+            if (i < 0 || i >= spots.Length || !spots[i].Playable) return false;
+            int before = i - 1;
+            while (before >= 0 && !spots[before].Playable) before--;
+            return before < 0 || IsComplete(spots[before], profile);
         }
 
-        /// <summary>Scene of the lesson after <paramref name="lesson"/>, or null (last one, or the next is not built yet).</summary>
-        public static string NextScene(string lesson)
+        /// <summary>Scene of the next built lesson after <paramref name="lesson"/>, or null (none after it).</summary>
+        public static string NextScene(string lesson) => NextScene(Spots, lesson);
+
+        public static string NextScene(Spot[] spots, string lesson)
         {
-            int i = System.Array.FindIndex(Spots, s => s.id == lesson);
-            return i >= 0 && i + 1 < Spots.Length && Spots[i + 1].Playable ? Spots[i + 1].scene : null;
+            int i = System.Array.FindIndex(spots, s => s.id == lesson);
+            if (i < 0) return null;
+            for (i++; i < spots.Length; i++)
+                if (spots[i].Playable) return spots[i].scene;
+            return null;
         }
 
         /// <summary>Unlock entry a grown-up's "skip this level" leaves (opens the next level, gives no stars).</summary>
@@ -46,7 +55,9 @@ namespace SkiSafe
 
         /// <summary>Spot i has been finished at least once, or a grown-up skipped it.</summary>
         public static bool IsComplete(int i, ProfileData profile) =>
-            profile != null && i >= 0 && i < Spots.Length
-            && (profile.GetStars(Spots[i].id) > 0 || profile.IsUnlocked(SkippedKey(Spots[i].id)));
+            i >= 0 && i < Spots.Length && IsComplete(Spots[i], profile);
+
+        static bool IsComplete(Spot spot, ProfileData profile) =>
+            profile != null && (profile.GetStars(spot.id) > 0 || profile.IsUnlocked(SkippedKey(spot.id)));
     }
 }

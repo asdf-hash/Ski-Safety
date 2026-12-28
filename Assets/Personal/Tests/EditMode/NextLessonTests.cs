@@ -10,7 +10,7 @@ namespace SkiSafe.Tests
             Assert.AreEqual(SceneFlow.Falling, LessonCatalog.NextScene(GearUpRules.Lesson));
             Assert.AreEqual(SceneFlow.Lift, LessonCatalog.NextScene(FallRules.Lesson));
             Assert.AreEqual(SceneFlow.LiftOff, LessonCatalog.NextScene(LiftRules.Lesson));
-            Assert.IsNull(LessonCatalog.NextScene(LiftOffRules.Lesson), "the slope lesson is not built yet");
+            Assert.IsNull(LessonCatalog.NextScene(LiftOffRules.Lesson), "nothing after it is built yet");
             Assert.IsNull(LessonCatalog.NextScene("nope"));
         }
     }

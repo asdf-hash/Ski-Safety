@@ -51,6 +51,24 @@ namespace SkiSafe.Tests
         }
 
         [Test]
+        public void UnbuiltLevelInBetween_IsPassedOver()
+        {
+            var spots = new[]
+            {
+                new LessonCatalog.Spot("a", "A"),
+                new LessonCatalog.Spot("not_built", null),
+                new LessonCatalog.Spot("b", "B"),
+            };
+            var p = Kid();
+            Assert.IsFalse(LessonCatalog.IsOpen(spots, 2, p), "a is not done yet");
+            p.RecordStars("a", 1);
+            Assert.IsFalse(LessonCatalog.IsOpen(spots, 1, p), "not built");
+            Assert.IsTrue(LessonCatalog.IsOpen(spots, 2, p));
+            Assert.AreEqual("B", LessonCatalog.NextScene(spots, "a"));
+            Assert.IsNull(LessonCatalog.NextScene(spots, "b"));
+        }
+
+        [Test]
         public void ResetProgress_LocksAgain()
         {
             var p = Kid();
