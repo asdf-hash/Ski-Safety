@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#1f8df5"/><stop offset="1" stop-color="#a5e4ff"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9d2e"/></linearGradient>
+<linearGradient id="deep" x2="0" y2="1"><stop offset="0" stop-color="#3a5bf0"/><stop offset="1" stop-color="#1fb0f5"/></linearGradient>
+<linearGradient id="red" x2="0" y2="1"><stop offset="0" stop-color="#ff6a55"/><stop offset="1" stop-color="#e2302f"/></linearGradient>
+<linearGradient id="navy" x2="0" y2="1"><stop offset="0" stop-color="#3d4585"/><stop offset="1" stop-color="#2a2f63"/></linearGradient>
+<linearGradient id="beak" x2="0" y2="1"><stop offset="0" stop-color="#ffc53a"/><stop offset="1" stop-color="#ff9417"/></linearGradient>
+<linearGradient id="lens" x2="0" y2="1"><stop offset="0" stop-color="#5a3fe0"/><stop offset=".55" stop-color="#2f9bff"/><stop offset="1" stop-color="#7fe6ff"/></linearGradient>
+<linearGradient id="snow" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6fb"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g transform="translate(512 515) scale(0.655) translate(-512 -500)"><mask id="m"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#000"/><path d="M118 510 C100 200 280 70 512 70 C744 70 924 200 906 510 C905 640 850 640 822 515 Q512 375 202 515 C174 640 119 640 118 510Z" fill="#fff"/><path d="M512 555 C470 455 235 455 235 645 C237 815 390 870 512 870 C634 870 787 815 789 645 C789 455 554 455 512 555Z" fill="#fff"/>
+<ellipse cx="362" cy="610" rx="56" ry="70"/><ellipse cx="662" cy="610" rx="56" ry="70"/><path d="M392 700 Q512 580 632 700 Q512 860 392 700Z"/>
+<g transform="translate(512 300) scale(.8) translate(-512 -300)"><path d="M190 205 Q512 145 834 205 Q880 295 820 395 Q760 450 640 395 Q560 340 512 340 Q464 340 384 395 Q264 450 204 395 Q144 295 190 205Z" stroke="#000" stroke-width="50"/><path d="M190 205 Q512 145 834 205 Q880 295 820 395 Q760 450 640 395 Q560 340 512 340 Q464 340 384 395 Q264 450 204 395 Q144 295 190 205Z" fill="#fff"/></g></mask><rect x="-500" y="-500" width="2000" height="2000" fill="#fff" mask="url(#m)"/></g></svg>
