@@ -11,6 +11,7 @@ namespace SkiSafe
         public float baseY;
         PipMascot mascot;
         PipRig rig;
+        float bobTime;                 // restarts on the ground after a move
         float lookAt, lookStart, lookYaw, lookPitch;
 
         void Start()
@@ -25,10 +26,17 @@ namespace SkiSafe
 
         void Update()
         {
-            if (mascot != null && mascot.Current != PipMascot.Mood.Idle) return;
-            float t = Time.time;
             var p = transform.position;
-            transform.position = new Vector3(p.x, baseY + Mathf.Abs(Mathf.Sin(t * 3f)) * 0.08f * transform.localScale.y, p.z);
+            if (mascot != null && mascot.Current != PipMascot.Mood.Idle)
+            {
+                // a move starts mid-bob: down onto the ground, not floating through the whole move
+                bobTime = 0f;
+                transform.position = new Vector3(p.x, Mathf.MoveTowards(p.y, baseY, GameClock.DeltaTime * 0.6f * transform.localScale.y), p.z);
+                return;
+            }
+            float t = Time.time;
+            bobTime += Time.deltaTime;
+            transform.position = new Vector3(p.x, baseY + Mathf.Abs(Mathf.Sin(bobTime * 3f)) * 0.08f * transform.localScale.y, p.z);
             if (rig == null) return;
             // both flippers down at the sides with a small, gentle flap (no raised-arm pose)
             float flap = Mathf.Sin(t * 4f) * 6f;

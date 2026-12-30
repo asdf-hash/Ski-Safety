@@ -15,6 +15,20 @@ namespace SkiSafe
         public float footL, footR, tail;
 
         public static PipPose Relaxed => default;
+
+        public static PipPose Lerp(in PipPose a, in PipPose b, float k)
+        {
+            PipPose p;
+            p.flipL = Mathf.Lerp(a.flipL, b.flipL, k); p.flipR = Mathf.Lerp(a.flipR, b.flipR, k);
+            p.foreL = Mathf.Lerp(a.foreL, b.foreL, k); p.foreR = Mathf.Lerp(a.foreR, b.foreR, k);
+            p.swingL = Mathf.Lerp(a.swingL, b.swingL, k); p.swingR = Mathf.Lerp(a.swingR, b.swingR, k);
+            p.headPitch = Mathf.Lerp(a.headPitch, b.headPitch, k); p.headYaw = Mathf.Lerp(a.headYaw, b.headYaw, k);
+            p.headRoll = Mathf.Lerp(a.headRoll, b.headRoll, k);
+            p.bodyPitch = Mathf.Lerp(a.bodyPitch, b.bodyPitch, k); p.bodyRoll = Mathf.Lerp(a.bodyRoll, b.bodyRoll, k);
+            p.footL = Mathf.Lerp(a.footL, b.footL, k); p.footR = Mathf.Lerp(a.footR, b.footR, k);
+            p.tail = Mathf.Lerp(a.tail, b.tail, k);
+            return p;
+        }
     }
 
     /// <summary>
@@ -31,6 +45,13 @@ namespace SkiSafe
         public float relaxedFlipper;
 
         public PipPose Pose;
+
+        /// <summary>How fast the joints follow <see cref="Pose"/> (1/s): no snap when a move starts, ends or changes over.</summary>
+        const float Follow = 25f;
+        PipPose shown;
+        bool fresh = true;             // first frame after (re)appearing: straight to the pose
+
+        void OnEnable() => fresh = true;
 
         class Bone
         {
@@ -90,7 +111,9 @@ namespace SkiSafe
 
         void LateUpdate()
         {
-            var p = Pose;
+            shown = fresh ? Pose : PipPose.Lerp(shown, Pose, 1f - Mathf.Exp(-Follow * GameClock.DeltaTime));
+            fresh = false;
+            var p = shown;
             Flipper(shoulderL, relaxedFlipper + p.flipL, p.swingL);
             Flipper(shoulderR, relaxedFlipper + p.flipR, p.swingR);
             Flipper(foreL, p.foreL, 0);
