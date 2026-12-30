@@ -8,7 +8,7 @@ a{color:var(--blue)}
 main{max-width:800px;margin:0 auto;padding:16px}
 .card{background:#fff;border-radius:20px;padding:20px 24px;margin:24px 0;box-shadow:0 4px 16px #17324d1a}
 .btn{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none}
-.pip{float:right;width:110px;margin:0 0 8px 16px}
+.pip{float:right;width:110px;margin:0 0 8px 16px;border-radius:22%}
 footer{text-align:center;font-size:15px;padding:24px 16px 40px}
 h1,h2{line-height:1.25}
 .corner{position:fixed;top:10px;left:10px;z-index:1;width:clamp(90px,11vw,160px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s}
