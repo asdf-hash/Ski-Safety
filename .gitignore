@@ -134,3 +134,6 @@ Tools/voice/ref/
 # Firebase service-account keys (never commit)
 *firebase-adminsdk*.json
 service-account*.json
+
+# The website's copy of the game (Tools/site/copy-game.sh) is committed
+!/docs/play/Build/

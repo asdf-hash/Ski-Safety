@@ -1,0 +1,8 @@
+# Internal notes stay out of the website.
+exclude:
+  - app-icon
+  - icon-drafts
+  - device-test-1c.md
+  - polish-findings.md
+  - session-handoff.md
+  - privacy-policy.md

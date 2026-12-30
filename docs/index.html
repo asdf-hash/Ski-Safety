@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ski Safety Adventure</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="corner" href="#" aria-label="Back to top"><img src="img/logo.png" alt=""></a>
+<header class="hero">
+<h1><img src="img/logo.png" alt="Ski Safety Adventure"></h1>
+<p>A ski safety game for kids aged 4 to 10.</p>
+<!-- Logos: Font Awesome Free brands, CC BY 4.0, fontawesome.com -->
+<nav class="get" aria-label="Get the game">
+<a class="btn go" id="try" href="play/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>Try it here</a>
+<a class="btn itch" href="https://hyh52343.itch.io/test"><svg viewBox="0 0 498 448" aria-hidden="true"><path d="M65 3Q47 15 24 40Q2 66 0 78V99Q1 120 16 135Q30 149 48 150Q70 149 84 135Q98 121 99 100Q99 121 113 135Q127 149 149 150Q170 149 183 135Q197 121 198 100Q198 121 213 135Q227 149 249 150Q271 149 285 135Q300 121 300 100Q301 121 315 135Q328 149 349 150Q371 149 385 135Q399 121 399 100Q400 121 414 135Q428 149 450 150Q468 149 482 135Q497 120 498 99V78Q496 66 473 40Q451 15 433 3Q384 1 342 0Q300 0 249 0Q194 0 138 1Q82 2 65 3ZM197 137Q179 166 147 166Q116 166 97 137Q86 155 69 162Q52 168 41 165Q39 188 37 246Q36 303 40 359Q44 415 59 434Q102 444 176 447Q250 450 324 446Q397 443 439 434Q454 415 458 358Q462 302 461 244Q459 187 457 165Q446 168 429 162Q412 155 401 137Q382 166 351 166Q319 166 301 137Q296 147 283 156Q270 165 249 166Q215 166 197 137ZM156 191Q168 190 180 193Q191 196 205 211Q249 206 293 211Q307 197 318 193Q330 190 342 191Q342 191 342 191Q376 193 392 228Q409 263 419 310Q423 323 426 335Q438 380 426 391Q415 401 392 399Q360 397 344 379Q327 360 327 336Q296 341 254 342Q212 343 171 336Q171 360 154 379Q137 397 106 399Q83 401 72 391Q60 380 72 335Q75 323 79 310Q89 263 106 228Q122 193 156 191ZM249 239Q246 241 226 261Q205 281 197 294L226 293V318Q226 319 233 319Q240 319 246 318Q248 318 249 318Q269 320 272 318V293L301 294Q293 281 272 261Q251 241 249 239Z"/></svg>itch.io</a>
+<!-- When a store page is live: change the span to <a class="btn store" href="..."> and drop the <small>. -->
+<span class="btn store soon"><svg viewBox="0 0 462 512" aria-hidden="true"><path d="M300 234 80 13 300 234 80 13 360 174 300 234ZM22 0Q1 11 0 35V477Q1 501 22 512L279 256L22 0ZM447 226 388 192 447 226 388 192 323 256 388 321 448 286Q462 275 462 256Q462 237 447 226ZM80 499 360 338 80 499 360 338 300 278 80 499Z"/></svg><span>Google Play<small>Coming soon</small></span></span>
+<span class="btn store soon"><svg viewBox="0 0 376 448" aria-hidden="true"><path d="M315 237Q314 182 365 152Q336 112 280 107Q263 106 246 111Q229 116 216 121Q200 127 192 128Q181 127 164 120Q140 110 115 108Q71 109 37 142Q2 175 0 242Q0 281 14 323Q21 342 37 372Q53 401 75 424Q97 447 122 448Q138 447 154 440Q172 431 197 430Q221 431 238 439Q254 447 274 448Q298 446 319 425Q340 403 355 376Q370 348 376 329Q331 304 322 273Q313 243 315 237Q315 237 315 237ZM258 73Q277 48 281 28Q284 9 282 0Q282 0 282 0Q264 1 245 11Q227 21 214 35Q187 65 189 107Q228 108 258 73Z"/></svg><span>App Store<small>Coming soon</small></span></span>
+</nav>
+</header>
+<main>
+<section class="card">
+<img class="pip" src="img/icon.png" alt="Ski Safety Adventure icon">
+<h2>Learn before you hit the snow</h2>
+<p>With an instructor and Biscuit the penguin, kids practise:</p>
+<ul>
+<li><strong>Gear Up</strong>: choosing the right equipment</li>
+<li><strong>Falling</strong>: falling and getting back up</li>
+<li><strong>Lift On</strong>: getting on the chairlift</li>
+<li><strong>Lift Off</strong>: getting off the chairlift</li>
+</ul>
+<p>Made for phone, tablet and computer browsers. No ads, no in-app purchases. <strong>Phone apps are coming soon.</strong></p>
+</section>
+<section class="card" id="support">
+<h2>Support</h2>
+<p>Questions, problems or ideas? Grown-ups, write to us.</p>
+<p><a class="btn" href="mailto:skisafetyadventure@gmail.com">Email support</a></p>
+<p>skisafetyadventure@gmail.com</p>
+</section>
+</main>
+<footer>
+<p>© 2026 Yuhao He. All rights reserved.</p>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+<div id="game" hidden>
+<div class="bar"><button id="full" type="button">Full screen</button><button id="close" type="button">✕ Close</button></div>
+</div>
+<script>
+// "Try it here": the game over the whole page, in full screen where the browser can (not on iPhone).
+const game = document.getElementById('game'), tryIt = document.getElementById('try');
+const goFull = async () => {
+  try {
+    await (game.requestFullscreen || game.webkitRequestFullscreen).call(game);
+    await screen.orientation.lock('landscape');
+  } catch {} // no full screen or no turning: the game still fills the window
+};
+tryIt.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const frame = document.createElement('iframe');
+  frame.src = 'play/';
+  frame.title = 'Ski Safety Adventure game';
+  frame.allow = 'fullscreen; autoplay; accelerometer; gyroscope; clipboard-read; clipboard-write';
+  frame.onload = () => frame.focus();
+  game.append(frame);
+  game.hidden = false;
+  document.body.style.overflow = 'hidden';
+  goFull();
+});
+document.getElementById('full').onclick = () => { goFull(); game.querySelector('iframe').focus(); };
+document.getElementById('close').onclick = () => {
+  game.querySelector('iframe').remove(); // stops the game and frees its memory
+  game.hidden = true;
+  document.body.style.overflow = '';
+  tryIt.focus();
+};
+// Small logo in the corner once the big one has scrolled away.
+new IntersectionObserver(([e]) => document.querySelector('.corner').classList.toggle('show', !e.isIntersecting))
+  .observe(document.querySelector('.hero h1'));
+</script>
+</body>
+</html>
