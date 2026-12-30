@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;font:18px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--snow)}
 a{color:var(--blue)}
-.hero{text-align:center;padding:32px 16px 64px;background:url(img/menu_bg.png) center/cover}
+.hero{text-align:center;padding:32px 16px 64px;background:url(img/menu_bg.png) center top/cover}
 .hero img{max-width:min(560px,90%);height:auto}
 .hero p{display:inline-block;background:#fffd;border-radius:16px;padding:10px 20px;font-weight:600}
 main{max-width:800px;margin:0 auto;padding:16px}
