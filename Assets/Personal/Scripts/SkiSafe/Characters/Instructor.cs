@@ -56,6 +56,9 @@ namespace SkiSafe
         /// <summary>Wave / reach-out arm gestures (null when the model has no arm bones).</summary>
         public InstructorGestures Gestures { get; private set; }
 
+        /// <summary>Breathing, weight shifts, nods and reactions.</summary>
+        public InstructorMotion Motion { get; private set; }
+
         /// <summary>The drawn talking mouth (null when the model has none).</summary>
         public InstructorMouth Mouth { get; private set; }
 
@@ -98,6 +101,7 @@ namespace SkiSafe
             posture = InstructorPosture.Build(transform);
             if (posture != null && GetComponent<KidLife>() != null) posture.Straighten = 0f;   // our model already stands upright
             if (arms != null) arms.Posture = posture;
+            Motion = InstructorMotion.Attach(this);
             SkiHalfSpan = SkiStance.Straighten(transform);   // parallel skis (the mesh splays them tips-out)
             RigWatchdog.Attach(transform);   // re-parenting (onto / off a chair) stalls the IK graph: rebuild it
             SubtitleBar.Ensure();
@@ -395,11 +399,14 @@ namespace SkiSafe
             {
                 // the talking bob fades in and out (switched, the head snapped at the end of a line)
                 talkBlend = Mathf.MoveTowards(talkBlend, IsTalking ? 1f : 0f, GameClock.DeltaTime / TalkFade);
-                Nod = Mathf.Lerp(Mathf.Sin(t * 1.2f), Mathf.Sin(t * 7f) * 4f + Mathf.Sin(t * 2.3f) * 2f, Mathf.SmoothStep(0f, 1f, talkBlend));
+                Nod = Mathf.Lerp(Mathf.Sin(t * 1.2f), Mathf.Sin(t * 6.7f) * 1.8f + Mathf.Sin(t * 4.1f) * 2.4f + Mathf.Sin(t * 1.7f) * 2f, Mathf.SmoothStep(0f, 1f, talkBlend));
                 head.localRotation = headRest * Quaternion.Euler(Nod, 0, 0);
                 if (posture != null) head.rotation = posture.HeadCorrection * head.rotation;   // spine was straightened
                 look = Quaternion.Slerp(look, LookDelta(), 1 - Mathf.Exp(-LookSpeed * GameClock.DeltaTime));
                 head.rotation = look * head.rotation;
+                if (Motion != null)
+                    head.rotation = Quaternion.AngleAxis(Motion.HeadYaw, transform.up) * Quaternion.AngleAxis(Motion.HeadRoll, transform.forward) *
+                                    Quaternion.AngleAxis(Motion.HeadPitch, transform.right) * head.rotation;
             }
             if (mouth != null)
             {

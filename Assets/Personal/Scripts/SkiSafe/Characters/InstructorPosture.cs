@@ -30,6 +30,10 @@ namespace SkiSafe
         /// <summary>Degrees the upper body leans to his right (negative: left), e.g. aside for the safety bar's side arm.</summary>
         public float Lean;
 
+        /// <summary>Small body-language offsets from <see cref="InstructorMotion"/>: hips to the side / up / back (scale 1), spine degrees (pitch forward, roll to his left, yaw right), hips tilted with the right side up.</summary>
+        public struct BodyOffset { public float side, up, back, pitch, roll, yaw, hipRoll; }
+        public BodyOffset Offset;
+
         Transform hips, spine, body;
         Vector3 hipsRestPos;
         Quaternion hipsRestRot, spineRestRot;
@@ -129,11 +133,14 @@ namespace SkiSafe
             hips.localRotation = hipsRestRot;
             hips.localPosition = hipsRestPos;
             hips.position += body.up * raise;   // along the body: on a pitched root (ramp) the hips stay over the ankles
+            hips.position += (body.right * Offset.side + body.up * Offset.up - body.forward * Offset.back) * body.lossyScale.y;
+            hips.rotation = Quaternion.AngleAxis(Offset.hipRoll, body.forward) * hips.rotation;
             TickSeat();
             if (seat01 > 0f) hips.position = Vector3.Lerp(hips.position, SeatHipsWorld(), seat01);
             spine.localRotation = spineRestRot;
             spine.rotation = Quaternion.AngleAxis(-Straighten, body.right) * spine.rotation;
             if (Lean != 0f) spine.rotation = Quaternion.AngleAxis(-Lean, body.forward) * spine.rotation;
+            spine.rotation = Quaternion.AngleAxis(Offset.yaw, body.up) * Quaternion.AngleAxis(Offset.roll, body.forward) * Quaternion.AngleAxis(Offset.pitch, body.right) * spine.rotation;
             if (Twist != 0f) spine.rotation = Quaternion.AngleAxis(Twist, body.up) * spine.rotation;
             Place(legL);
             Place(legR);

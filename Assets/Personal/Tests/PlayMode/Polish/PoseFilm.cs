@@ -11,12 +11,14 @@ namespace SkiSafe.Tests
     /// Look check of a whole lesson run (env SKISAFE_FILM = folder, needs a GPU: <c>Tools/kid/film.sh</c>): whenever a character's
     /// pose has changed enough, photographs kid and instructor from fixed angles around them and counts where the drawn
     /// meshes really cross (limbs vs chair, bar, own body): <see cref="ClipChecks"/> only knows capsules.
+    /// SKISAFE_FILM_COACH=1 adds big close-ups of the instructor (<c>coach-NNN.jpg</c>: whole body, chest, waist, head, back).
     /// Writes one strip per sample + <c>index.txt</c>; <c>Tools/kid/film_sheet.py</c> joins them.
     /// </summary>
     [DefaultExecutionOrder(10001)]
     public class PoseFilm : MonoBehaviour
     {
-        const int Size = 360, Every = 6;
+        const int Every = 6;
+        static readonly int Size = System.Environment.GetEnvironmentVariable("SKISAFE_FILM_COACH") == "1" ? 500 : 360;
         const float PoseStep = 14f;    // degrees (sum of the biggest bone turns) between two pictures
         public static string Folder => System.Environment.GetEnvironmentVariable("SKISAFE_FILM");
 
@@ -67,6 +69,7 @@ namespace SkiSafe.Tests
             index.AppendLine(shots.ToString("000") + "\t" + frame + "\t" + phase.Now() + "\t" + cross);
             File.WriteAllText(Path.Combine(Folder, run, "index.txt"), index.ToString());
             Shoot();
+            if (coach != null && System.Environment.GetEnvironmentVariable("SKISAFE_FILM_COACH") == "1") CloseUps();
             shots++;
         }
 
@@ -89,16 +92,37 @@ namespace SkiSafe.Tests
             Destroy(strip);
         }
 
-        void Snap(Texture2D to, int at, Transform who, float yaw, float pitch, float dist)
+        /// <summary>Yaw, pitch, height (share of the root scale) and distance of each close-up.</summary>
+        static readonly Vector4[] CloseViews =
+        {
+            new Vector4(0, 5, 0.82f, 5.4f), new Vector4(40, 5, 0.82f, 5.4f), new Vector4(90, 5, 0.82f, 5.4f), new Vector4(180, 5, 0.82f, 5.4f),
+            new Vector4(10, 0, 1.12f, 2.2f), new Vector4(0, -5, 0.72f, 2.2f), new Vector4(-35, 5, 1.45f, 2.2f), new Vector4(150, 5, 1.35f, 2.6f),
+        };
+
+        void CloseUps()
+        {
+            const int cols = 4;
+            var sheet = new Texture2D(Size * cols, Size * (CloseViews.Length / cols), TextureFormat.RGB24, false);
+            for (int i = 0; i < CloseViews.Length; i++)
+            {
+                var v = CloseViews[i];
+                Snap(sheet, i % cols, coach, v.x, v.y, v.w, v.z, i / cols);
+            }
+            sheet.Apply();
+            File.WriteAllBytes(Path.Combine(Folder, run, "coach-" + shots.ToString("000") + ".jpg"), sheet.EncodeToJPG(92));
+            Destroy(sheet);
+        }
+
+        void Snap(Texture2D to, int at, Transform who, float yaw, float pitch, float dist, float height = 0.82f, int row = 0)
         {
             float s = who.lossyScale.y;
-            Vector3 look = who.position + Vector3.up * (0.82f * s);
+            Vector3 look = who.position + Vector3.up * (height * s);
             Vector3 dir = Quaternion.AngleAxis(who.eulerAngles.y + yaw, Vector3.up) * Quaternion.Euler(-pitch, 0, 0) * Vector3.forward;
             cam.transform.SetPositionAndRotation(look + dir * dist, Quaternion.LookRotation(-dir));
             cam.targetTexture = rt;
             cam.Render();
             RenderTexture.active = rt;
-            to.ReadPixels(new Rect(0, 0, Size, Size), at * Size, 0);
+            to.ReadPixels(new Rect(0, 0, Size, Size), at * Size, row * Size);
             RenderTexture.active = null;
             cam.targetTexture = null;
         }

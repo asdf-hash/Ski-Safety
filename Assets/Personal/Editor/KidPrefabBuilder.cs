@@ -18,7 +18,7 @@ namespace SkiSafe.EditorTools
     [InitializeOnLoad]
     public static class KidPrefabBuilder
     {
-        public const string Version = "kids-game-19";
+        public const string Version = "kids-game-20";
         const string VersionKey = "SkiSafe.KidPrefabBuilder.Version";
         const string Out = "Assets/Personal/Resources/SkiSafe/Kids/";
         const string Gen = "Assets/Personal/Generated/Kids/";
@@ -64,7 +64,7 @@ namespace SkiSafe.EditorTools
             if (old == null) { Debug.LogError("[SkiSafe] kids: " + OldSkier + " not found"); return; }
             One("Kid Boy", "kid", KidScale, KneeDrop, old);
             One("Kid Girl", "kid_girl", KidScale, KneeDrop, old);
-            One("Instructor", "instructor", InstructorScale, 0.018f, old);   // his knees rest a hair behind straight
+            One("Instructor", "instructor", InstructorScale, 0.018f, old);   // his legs are nearly straight
             AssetDatabase.SaveAssets();
             EditorPrefs.SetString(VersionKey, Version);
             Debug.Log("[SkiSafe] kids: ok: characters built");
@@ -261,6 +261,8 @@ namespace SkiSafe.EditorTools
             }
         }
 
+        const float MaxThighTurn = 40f;
+
         /// <summary>Lowers the hips a little with the ankles staying put, so the knees rest bent forward.</summary>
         static void SoftKnees(Transform root, float drop)
         {
@@ -268,10 +270,17 @@ namespace SkiSafe.EditorTools
             var hips = F("Bone.002");
             var legs = new[] { "L", "R" }.Select(s => (a: F("leg." + s), b: F("shin." + s), c: F("shin." + s + "_end"))).ToArray();
             var ankles = legs.Select(l => l.c.position).ToArray();
+            var before = legs.Select(l => l.a.rotation).ToArray();
             hips.position += Vector3.down * drop;
             for (int i = 0; i < 2; i++)
+            {
                 TwoBoneIK.Solve(legs[i].a, legs[i].b, legs[i].c, ankles[i],
                     Vector3.Lerp(legs[i].a.position, ankles[i], 0.5f) + root.forward);
+                // a knee bone behind the hip-ankle line bends backwards and the whole thigh rolls round to face front
+                float turned = Quaternion.Angle(before[i], legs[i].a.rotation);
+                if (turned > MaxThighTurn) Debug.LogError("[SkiSafe] kids: " + root.name + " thigh turned " + turned.ToString("F0") + "° softening the knees: move the model's knee bone forward");
+                else Debug.Log("[SkiSafe] kids: " + root.name + " thigh turned " + turned.ToString("F0") + "°");
+            }
         }
 
         /// <summary>The old model's skis (without its poles) skinned to the new feet: a "skis_1" SkinnedMeshRenderer.</summary>

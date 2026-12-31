@@ -54,7 +54,7 @@ namespace SkiSafe.Tests
         /// <summary>Camera closer than this to any visible mesh surface.</summary>
         public const float CamNear = 0.15f;
 
-        // ── lock-in: known residuals (Docs/polish-findings.md), each = worst seen after the polish pass × 1.25 ──
+        // ── lock-in: known residuals (docs/polish-findings.md), each = worst seen after the polish pass × 1.25 ──
         // Anything above these fails the run; lower them as residuals get fixed (never raise them to pass).
         /// <summary>Limb pop (m/frame, character space): kid elbows when the Lift Off bar goes up (7.4 cm).</summary>
         public const float AllowJumpLimb = 0.095f;

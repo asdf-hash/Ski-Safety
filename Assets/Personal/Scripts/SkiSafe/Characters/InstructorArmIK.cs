@@ -215,6 +215,12 @@ namespace SkiSafe
         /// <summary>Shoulder (upper-arm root) position of an arm, for building gesture targets.</summary>
         public Vector3 Shoulder(bool rightArm) { var a = Side(rightArm); return a != null ? a.root.position : transform.position; }
 
+        /// <summary>
+        /// Level direction out to an arm's own side. From the body's right, never from where the shoulder is over the feet:
+        /// tilted on a slope the left shoulder leans past the feet, and "out" pointed across his own chest.
+        /// </summary>
+        public Vector3 Outward(bool rightArm) => Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized * (rightArm ? 1f : -1f);
+
         /// <summary>Upper arm + forearm length of an arm (world units).</summary>
         public float ArmLength(bool rightArm) { var a = Side(rightArm); return a != null ? a.length * transform.lossyScale.y / Mathf.Max(0.0001f, a.lengthScale) : 0; }
 
@@ -277,12 +283,15 @@ namespace SkiSafe
                 Vector3 sh = a.root.position;
                 float L = a.length * transform.lossyScale.y / a.lengthScale;
                 Vector3 fwd = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-                Vector3 o = Vector3.ProjectOnPlane(sh - transform.position, Vector3.up);
-                o = (o - Vector3.Project(o, fwd)).normalized;
-                a.goalPos = sh + o * (0.46f * L) - Vector3.up * (0.8f * L) + fwd * (0.16f * L);   // beside the jacket, not in it
-                a.goalHint = sh + o * (0.6f * L) - Vector3.up * (0.4f * L) - fwd * (0.2f * L);
+                Vector3 o = Outward(a == right);
+                // hanging nearly straight down, just clear of the jacket (further out he stood like a gunslinger)
+                // a raised hand comes down in front with the elbow staying below and behind it: straight down or out to the
+                // side, the shoulder-hand line sweeps across the elbow and it flips over
+                float raised = a.engaged ? Mathf.InverseLerp(-0.75f, 0.1f, (transform.TransformPoint(a.curPos) - sh).y / L) : 0f;
+                a.goalPos = sh + o * ((0.33f + 0.1f * raised) * L) - Vector3.up * (0.89f * L) + fwd * ((0.16f + 0.4f * raised) * L);
+                a.goalHint = sh + o * (0.5f * L) - Vector3.up * ((0.45f + 0.25f * raised) * L) - fwd * (0.27f * L);
                 a.orient = true;
-                a.goalAlong = (-Vector3.up + fwd * 0.15f).normalized;
+                a.goalAlong = (-Vector3.up + fwd * 0.2f - o * 0.08f).normalized;
                 a.goalFace = fwd;
                 a.want = 1;
                 float seat = Posture != null ? Posture.SeatedBlend : 0f;
@@ -309,7 +318,9 @@ namespace SkiSafe
                 Vector3 dir = ClampToFront((pointAt - sh).normalized, 75f, a == right ? 1f : -1f);
                 float L = a.length * transform.lossyScale.y / a.lengthScale;
                 a.goalPos = sh + dir * L * Reach;
-                Vector3 o = Vector3.ProjectOnPlane(a.root.position - transform.position, Vector3.up).normalized;
+                // elbow out and a little back; seated right back, or it lies in the armrest
+                Vector3 behind = -Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+                Vector3 o = Vector3.Slerp((Outward(a == right) + behind * 0.55f).normalized, (Outward(a == right) * 0.3f + behind).normalized, Posture != null ? Posture.SeatedBlend : 0f);
                 // elbow down beside the body, slightly back along the pointing line
                 Vector3 back = Vector3.ProjectOnPlane(dir, Vector3.up);
                 a.goalHint = sh + dir * (0.4f * L) + (o * 0.35f - Vector3.up * 0.75f - back * 0.1f) * L;   // tucked in further, the elbow went into the jacket

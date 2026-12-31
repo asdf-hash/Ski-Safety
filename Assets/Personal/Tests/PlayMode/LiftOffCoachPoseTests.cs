@@ -307,6 +307,9 @@ namespace SkiSafe.Tests
                 float h = Mathf.Max(Vector3.Dot(handL.position - shL.position, up), Vector3.Dot(handR.position - shR.position, up)) / sc;
                 if (h > worstHand) { worstHand = h; atHand = when; }
                 bool resting = !Instructor.Current.IsPointing && Instructor.Current.CueTarget == null;
+                // hands up on purpose (a cheer, never while he glides), and half a second to let them down
+                if (Instructor.Current.Gestures.Current == InstructorGestures.Kind.Cheer) cheered = GameClock.Time;
+                if (GameClock.Time - cheered < CheerDown) resting = false;
                 if (!resting) return;
                 if (h > 0.05f) Fail(when + ": a resting hand above its shoulder by " + h.ToString("F2"));
                 Vector3 c = (hipL.position + hipR.position) * 0.5f;
@@ -316,6 +319,8 @@ namespace SkiSafe.Tests
 
             readonly System.Collections.Generic.Dictionary<string, int> failCount = new System.Collections.Generic.Dictionary<string, int>(), frameCount = new System.Collections.Generic.Dictionary<string, int>();
             string current = "";
+            float cheered = -10f;
+            const float CheerDown = 0.5f;
 
             void Fail(string s)
             {

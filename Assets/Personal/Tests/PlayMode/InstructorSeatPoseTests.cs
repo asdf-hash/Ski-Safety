@@ -23,6 +23,7 @@ namespace SkiSafe.Tests
         {
             foreach (var o in trash) if (o != null) Object.Destroy(o);
             trash.Clear();
+            InstructorMotion.Enabled = true;
         }
 
         [DefaultExecutionOrder(10000)]
@@ -43,6 +44,7 @@ namespace SkiSafe.Tests
         {
             var prefab = Resources.Load<GameObject>(KidModels.Coach);
             Assert.IsNotNull(prefab, "instructor prefab");
+            InstructorMotion.Enabled = false;   // this measures the leg solver: a weight shift is not mirrored
             chair = new GameObject("Dummy Chair").transform;
             chair.position = new Vector3(0, LiftTopGeo.CableY, 0);   // grip above the snow: root −CableY chair-local = on the snow
             trash.Add(chair.gameObject);

@@ -47,13 +47,16 @@ ARM, CUFF = (62, 18, 440), (108, 33, 303)
 
 def f_sleeve(m):
     t = along(m, ARM, CUFF)
-    d = cone(m, ARM, CUFF, 24, 26.5, 1.12)
+    d = cone(m, ARM, CUFF, 24, 25, 1.12)
     folds = np.sin(t * 17 + 0.6 + m[:, 1] * 0.03) * np.exp(-((t - 0.52) / 0.22) ** 2)
-    return d - 2.8 * folds
+    d = d - 2.8 * folds
+    a, b = V(*ARM), V(*CUFF)
+    return smax(d, (m - b) @ ((b - a) / np.linalg.norm(b - a)) - 4, 2)         # ends inside the cuff
 
 
 def f_jacket(p):
-    return smin(f_torso(p), f_sleeve(mirror(p)), 9)
+    # only the shoulder melts into the body: lower down the sleeve pulled spurs out of the hem
+    return smin(f_torso(p), f_sleeve(mirror(p)), 0.5 + 8.5 * ramp(p[:, 2], 350, 395))
 
 
 def f_cuff(p):
@@ -63,7 +66,7 @@ def f_cuff(p):
     q = m - (b + ax * 1)
     h = q @ ax
     r = np.linalg.norm((q - h[:, None] * ax) * V(1, 0.93, 1), axis=1)
-    return smax(r - 27.5, np.abs(h) - 9.5, 7)
+    return smax(r - 28, np.abs(h) - 9.5, 7)
 
 
 def collar_top(p):
@@ -87,7 +90,7 @@ def f_collar(p):
 LEG_Z = [40, 52, 62, 75, 90, 108, 130, 150, 180, 220, 260, 300]
 LEG_OUT = [103, 106, 107, 101, 106, 98, 95, 92, 82, 76, 69, 62]
 LEG_IN = [29, 27, 26, 28, 21, 23, 17, 17, 15, 9, 3, -2]
-LEG_BACK = [70, 73, 74, 67, 72, 65, 63, 58, 46, 38, 36, 36]
+LEG_BACK = [57, 59, 59, 55, 58, 53, 51, 48, 43, 38, 36, 36]                # slim calves: any more goes into the chair seat
 LEG_FRONT = [24, 26, 27, 22, 27, 23, 30, 33, 36, 40, 42, 43]
 FINE = np.arange(40, 301, 2.0)
 
@@ -176,7 +179,8 @@ def f_helmet(p):
 
 
 def f_strap(p):
-    return smax(f_shell(p) - 3.2, np.abs(p[:, 2] - rim(p) - 26 - 7 * ramp(p[:, 1], -10, 50)) - 12.5, 2.5)
+    d = smax(f_shell(p) - 3.2, np.abs(p[:, 2] - rim(p) - 26 - 7 * ramp(p[:, 1], -10, 50)) - 12.5, 2.5)
+    return smax(d, -28 - p[:, 1], 2)                                        # stops inside the frame, not in the lens
 
 
 def f_pads(p):
@@ -198,18 +202,20 @@ def outline(p, cz, rx, rz, peak, slope, rnd):
 
 
 def lens_y(p):
-    return -(73 - 0.30 * (p[:, 2] - 592)) + 0.0155 * p[:, 0] ** 2
+    return -(73 - 0.30 * (p[:, 2] - 592)) + 0.0130 * p[:, 0] ** 2
 
 
 def f_frame(p):
     d = smax(outline(p, 594, 56.5, 28, 589, 0.85, 7), (lens_y(p) - p[:, 1]) * 0.9, 6)
     d = smax(d, p[:, 1] + 12, 4)
-    cut = smax(outline(p, 597, 47, 21.5, 603, 0.95, 5), p[:, 1] - lens_y(p) - 4, 2)
-    return smax(d, -cut, 2)
+    cut = smax(outline(p, 597, 47, 21.5, 603, 0.95, 5), p[:, 1] - lens_y(p) - 10, 2)
+    d = smax(d, -cut, 2)
+    # toward the temples it comes down onto the helmet and runs into the strap
+    return smax(d, f_shell(p) - lerp(5, 45, ramp(-p[:, 1], 14, 58)), 5)
 
 
 def f_lens(p):
-    return smax(outline(p, 597, 47.5, 22, 602.5, 0.95, 5), np.abs(p[:, 1] - lens_y(p) - 7) - 4.5, 1.5)
+    return smax(outline(p, 597, 49.5, 24, 600, 0.95, 5), np.abs(p[:, 1] - lens_y(p) - 8) - 5.5, 1.5)
 
 
 def lens_shine():
@@ -245,8 +251,8 @@ def hair():
 
 
 def f_nape(p):
-    d = ellipsoid(p, (0, 12, 540), (41, 38, 46))
-    return smax(smax(d, 497 - p[:, 2], 6), -4 - p[:, 1], 5)
+    d = ellipsoid(p, (0, 11, 536), (41, 38, 54))
+    return smax(smax(d, 487 - p[:, 2], 6), -4 - p[:, 1], 5)
 
 
 # ───────────────────────────── details on the clothes ─────────────────────────────
@@ -276,7 +282,7 @@ def jacket_trims():
     n = 16
     for s in (-1, 1):
         for back in (False, True):
-            line = [(s * lerp(54, 42, t), lerp(299, 352, t)) for t in np.linspace(0, 1, n)]
+            line = [(s * lerp(54, 42, t), lerp(321, 368, t)) for t in np.linspace(0, 1, n)]
             out.append(strip(f_torso, line, [lerp(5.5, 2.2, t) for t in np.linspace(0, 1, n)], 1.9, "Jacket Band", back=back))
     return out
 
@@ -353,7 +359,7 @@ def lettering():
     me = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
     me.calc_loop_triangles()
     v = np.array([q.co[:2] for q in me.vertices])
-    v = (v - (v.min(0) + v.max(0)) / 2) / np.ptp(v, axis=0) * (41, 10.5) + (36.5, 435)
+    v = (v - (v.min(0) + v.max(0)) / 2) / np.ptp(v, axis=0) * (36, 9.8) + (30, 435)
     tris = [tuple(tuple(v[i]) for i in t.vertices) for t in me.loop_triangles]
     bpy.data.objects.remove(ob)
     return decal(f_torso, split(tris, 6), "Badge", 1.2)
@@ -408,7 +414,9 @@ def faces():
 
 mk.f_torso, mk.f_head = f_torso, f_head                    # the helpers look their fields up in make_kid
 mk.SH, mk.EL, mk.WR, mk.FT = V(56, 11, 446), V(84, 21, 372), V(107, 30, 300), V(114, 30, 236)
-mk.HP, mk.KN, mk.AN = V(36, -3, 262), V(55, 13, 156), V(66, 20, 52)
+mk.HP, mk.KN, mk.AN = V(36, -3, 262), V(51, 2, 156), V(66, 20, 52)
+# the knee must stay a little IN FRONT of the hip-ankle line (-y), or Unity's leg solver bends it backwards and rolls the
+# whole thigh half a turn to face front (pockets on the inside, crotch torn open)
 
 
 def bones():
@@ -466,10 +474,10 @@ def main():
     mk.bones = bones
     rig = mk.armature()
     F, head = field_piece, only("head")
-    trims = jacket_trims() + sleeve_bands() + mountains(-37, 428.5, 31) + mountains(-3, 420, 68, back=True)
+    trims = jacket_trims() + sleeve_bands() + mountains(-31, 428.5, 31) + mountains(-3, 420, 68, back=True)
     parts = [
         ("Head", [F(f_head, (-52, -62, 464), (52, 58, 606), 2, 2400, "Skin")], w_head),
-        ("Hair", [F(f_nape, (-46, 0, 490), (46, 62, 592), 2.5, 500, "Hair"), *hair()], head),
+        ("Hair", [F(f_nape, (-46, 0, 480), (46, 62, 592), 2.5, 500, "Hair"), *hair()], head),
         ("Helmet", [F(f_helmet, (-68, -70, 505), (68, 70, 632), 2.5, 1800, "Helmet"), helmet_stripe()], head),
         ("Helmet Strap", [F(f_strap, (-70, -72, 520), (70, 72, 624), 2, 1500, "Helmet Strap")], head),
         ("Helmet Pads", [F(f_pads, (-66, -32, 480), (66, 58, 568), 2, 1300, "Helmet Pads")], head),
