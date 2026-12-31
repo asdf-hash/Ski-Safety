@@ -11,7 +11,7 @@ namespace SkiSafe.Tests
         const string Dir = "Assets/Personal/Models/Gear/";
         static readonly Type Paint = Type.GetType("SlopeSmart.GearPaint, Assembly-CSharp");
 
-        static Color Mix(Color map, Color tint) => (Color)Paint.GetMethod("Mix").Invoke(null, new object[] { map, tint });
+        static Color Mix(Color map, Color tint) => KidDress.Mix(map, tint);
 
         [TestCase("goggles.fbx", "Goggles", "Strap Helmet", "Strap Bare")]
         [TestCase("skis.fbx")]

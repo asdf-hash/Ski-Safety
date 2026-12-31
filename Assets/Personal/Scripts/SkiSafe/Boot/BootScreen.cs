@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace SkiSafe
 {
     /// <summary>
-    /// First scene, the main menu: the mountain picture, the game's logo, Play / Settings / About, the player chip,
+    /// First scene, the main menu: the mountain picture, the game's logo, Play / Settings / About, the player picture (opens "My gear"), Switch player,
     /// Grown-ups, the grown-ups' account (cloud save), and Pip waving in the corner. Play is the browser gesture that unlocks speech (iOS) and asks for the
     /// tilt permission (<see cref="MotionPermission"/>); with no player yet it opens the picker first.
     /// Adding a player goes through the parent gate, so a grown-up creates the parent PIN on first use.
@@ -19,8 +19,13 @@ namespace SkiSafe
         /// <summary>Back here with the player picker open (the map's "Switch player").</summary>
         public static void SwitchPlayer() { openPlayers = true; SceneFlow.ToBoot(); }
 
+        /// <summary>For "My gear", as on the map (KidColors.Slots order), set by the builder.</summary>
+        public Sprite[] gearIcons;
+        public Shader iconShade;
+
         Canvas canvas;
-        RectTransform logo, play, settings, about, chip, account;
+        WardrobePanel wardrobe;
+        RectTransform logo, play, settings, about, chip, switcher, account;
         BootPanels panels;
         Transform pip;
         Camera cam;
@@ -86,6 +91,8 @@ namespace SkiSafe
             UiKit.Button(about, UiKit.Neutral, Loc.Get("menu.about"), 46, () => panels.Show(BootPanels.Card.About), UiIcon.Info);
 
             chip = UiKit.Box(safe, "Player", Vector2.one, new Vector2(-110, -100), new Vector2(130, 130));
+            switcher = UiKit.Box(safe, "SwitchPlayer", Vector2.one, new Vector2(-170, -230), new Vector2(300, 90));
+            UiKit.Button(switcher, UiKit.Blue, Loc.Get("map.switch_player"), 32, () => panels.Show(BootPanels.Card.Players), UiIcon.Players);
             BuildChip();
 
             var grown = UiKit.Box(safe, "GrownUps", new Vector2(1, 0), new Vector2(-170, 80), new Vector2(300, 104));
@@ -119,8 +126,15 @@ namespace SkiSafe
             for (int i = box.childCount - 1; i >= 0; i--) Destroy(box.GetChild(i).gameObject);
             var holder = UiKit.Fill(box, "Chip");
             var active = ProfileStore.Default.Active;
-            if (active != null) AvatarBadge.Create(holder, active.avatar, 130, () => panels.Show(BootPanels.Card.Players), out _);
+            if (switcher != null) switcher.gameObject.SetActive(active != null);
+            if (active != null) AvatarBadge.Create(holder, active.avatar, 130, OpenWardrobe, out _);
             else UiKit.IconButton(holder, UiKit.Neutral, UiIcon.Player, () => panels.Show(BootPanels.Card.Players));
+        }
+
+        void OpenWardrobe()
+        {
+            if (wardrobe != null || starting) return;
+            wardrobe = WardrobePanel.Open(gearIcons, iconShade, () => wardrobe = null);
         }
 
         /// <summary>Wide screens: a column on the left, the mountain to its right. Tall screens: centred, logo on top.</summary>

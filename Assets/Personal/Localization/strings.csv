@@ -236,6 +236,7 @@ menu.about,About,À propos,关于,main menu
 menu.about.body,Learn to ski safely with Biscuit the penguin. No ads and no tracking.,Apprends à skier prudemment avec Biscuit le pingouin. Sans publicité ni pistage.,和企鹅小饼干一起学习安全滑雪。没有广告，也没有追踪。,about card
 menu.about.credits,"Icons and sounds: CC0. Fonts: Fredoka and Noto Sans SC (OFL).","Icônes et sons : CC0. Polices : Fredoka et Noto Sans SC (OFL).",图标和声音：CC0。字体：Fredoka和Noto Sans SC（OFL）。,about card
 # ── map hub (1c) ──
+wardrobe.title,My Gear,Mon équipement,我的装备,wardrobe card title
 map.title,Ski Map,Carte de la montagne,滑雪地图,
 map.soon,Soon,Bientôt,敬请期待,locked lesson spot
 map.switch_player,Switch player,Changer de joueur,切换玩家,

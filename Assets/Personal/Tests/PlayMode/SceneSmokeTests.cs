@@ -57,6 +57,37 @@ namespace SkiSafe.Tests
             Assert.IsNotNull(Object.FindAnyObjectByType<MapHub>());
         }
 
+        /// <summary>The wardrobe opens from the map, paints the shown kid, and the colour is saved.</summary>
+        [UnityTest]
+        public IEnumerator Map_Wardrobe_PaintsAndSaves()
+        {
+            var p = ProfileStore.Default.Create(new ProfileAvatar(AvatarAnimal.Fox, 1), AgeTier.Little);
+            yield return Load(SceneFlow.Map);
+            var hub = Object.FindAnyObjectByType<MapHub>();
+            Assert.AreEqual(KidColors.Slots.Length, hub.gearIcons.Count(i => i != null), "gear pictures");
+            GameObject.Find("Avatar " + p.avatar).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            yield return null;
+            var panel = Object.FindAnyObjectByType<WardrobePanel>();
+            Assert.IsNotNull(panel, "wardrobe opens");
+            var kid = Object.FindAnyObjectByType<KidDress>();
+            foreach (var slot in KidColors.Slots)
+            {
+                panel.Choose(slot);
+                panel.Pick(3);
+                yield return null;
+                Assert.IsTrue(kid.GetComponentsInChildren<Renderer>(true)
+                    .Any(r => r.sharedMaterials.Any(m => m != null && m.name.EndsWith("(mine)"))), slot);
+            }
+            int mine = kid.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials)
+                .Where(m => m != null && m.name.EndsWith("(mine)")).Select(m => m.name).Distinct().Count();
+            Assert.GreaterOrEqual(mine, KidColors.Slots.Length, "every piece painted");
+            panel.Close();
+            yield return null;
+            var again = new ProfileStore(folder);
+            again.Load();
+            foreach (var slot in KidColors.Slots) Assert.AreEqual(3, KidColors.Index(again.Active, slot), slot);
+        }
+
         [UnityTest]
         public IEnumerator GearUp_Big_FullRun_Awards()
         {

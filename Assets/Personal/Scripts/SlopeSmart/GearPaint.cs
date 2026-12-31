@@ -1,3 +1,4 @@
+using SkiSafe;
 using UnityEngine;
 
 namespace SlopeSmart
@@ -32,16 +33,9 @@ namespace SlopeSmart
             if (map == null) { SetBase(c); return; }
             SetBase(Color.white);
             var px = new Color32[map.Length];
-            for (int i = 0; i < px.Length; i++) px[i] = Mix(map[i], c);
+            for (int i = 0; i < px.Length; i++) px[i] = KidDress.Mix(map[i], c);
             painted.SetPixels32(px);
             painted.Apply(true);
-        }
-
-        public static Color Mix(Color map, Color tint)
-        {
-            var c = Color.Lerp(Color.Lerp(tint, Color.white, map.b), Color.white, map.g) * map.r;
-            c.a = 1f;
-            return c;
         }
 
         void SetBase(Color c)

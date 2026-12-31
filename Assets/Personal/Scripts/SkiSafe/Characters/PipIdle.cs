@@ -9,6 +9,8 @@ namespace SkiSafe
     public class PipIdle : MonoBehaviour
     {
         public float baseY;
+        /// <summary>Off = no head glances or tilt: he looks straight ahead.</summary>
+        public bool lookAround = true;
         PipMascot mascot;
         PipRig rig;
         float bobTime;                 // restarts on the ground after a move
@@ -57,6 +59,7 @@ namespace SkiSafe
             pose.headYaw = lookYaw * glance;
             pose.headPitch = lookPitch * glance;
             pose.headRoll = Mathf.Sin(t * 1.3f) * 3f;
+            if (!lookAround) pose.headYaw = pose.headPitch = pose.headRoll = 0f;
             rig.Pose = pose;
         }
     }

@@ -1141,6 +1141,7 @@ MonoBehaviour:
   worn: []
   hair: []
   looseHair: []
+  gogglePaint: {fileID: 0}
 --- !u!1 &4553070216480564727
 GameObject:
   m_ObjectHideFlags: 0

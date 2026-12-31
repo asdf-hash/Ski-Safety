@@ -727,6 +727,7 @@ MonoBehaviour:
   - {fileID: 5554371865867746690}
   looseHair:
   - {fileID: -3178576508544696699, guid: b0c466bb2603ba928bbc7cc371b1db7c, type: 3}
+  gogglePaint: {fileID: 2800000, guid: 06f36d2aec1cc1ba89f8fbaee51fe3e1, type: 3}
 --- !u!1 &2334730506284014317
 GameObject:
   m_ObjectHideFlags: 0

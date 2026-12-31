@@ -10,7 +10,7 @@ using UnityEngine;
 public static class BootSceneBuilder
 {
     const string Tag = "BOOT_BUILDER ";
-    const string Version = "1c-1";
+    const string Version = "1c-2";
     const string VersionKey = "SkiSafe.BootScene.Version";
 
     static BootSceneBuilder() => BuildScenes.AutoBuild(SceneFlow.Boot, VersionKey, Version, () => Build());
@@ -25,6 +25,11 @@ public static class BootSceneBuilder
     public static bool Build() => BuildScenes.Run(SceneFlow.Boot, Tag, VersionKey, Version, root =>
     {
         BuildScenes.SkyCamera(root, new Color(0.62f, 0.8f, 0.96f));
-        new GameObject("Boot Screen").AddComponent<BootScreen>().transform.SetParent(root, false);
+        var screen = new GameObject("Boot Screen").AddComponent<BootScreen>();
+        screen.transform.SetParent(root, false);
+        // the same pictures as the map (MapSceneBuilder), KidColors.Slots order
+        Sprite S(string f) => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Imported/Icons/" + f + ".png");
+        screen.gearIcons = new[] { S("helmet"), S("goggles"), S("jacket"), S("gloves"), S("snowpants"), S("boots"), S("skis") };
+        screen.iconShade = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Personal/Shaders/UIShadeTint.shader");
     });
 }

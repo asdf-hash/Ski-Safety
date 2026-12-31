@@ -19,6 +19,8 @@ namespace SkiSafe
         public GameObject[] worn;
         public SkinnedMeshRenderer[] hair;
         public Mesh[] looseHair;
+        /// <summary>The goggles' paint map, to repaint them in the kid's colour (<see cref="KidDress"/>).</summary>
+        public Texture2D gogglePaint;
 
         /// <summary>Takes the built-on gear off (Gear Up starts without and dresses the kid itself).</summary>
         public void TakeOffGear()
@@ -49,6 +51,7 @@ namespace SkiSafe
             rng = new System.Random(GetEntityId().GetHashCode());
             foreach (var t in GetComponentsInChildren<Transform>(true))
                 if (t.name.StartsWith("Face ") && Enum.TryParse(t.name.Substring(5), out Face f)) faces[(int)f] = t.gameObject;
+            if (worn != null && worn.Length > 0) gameObject.AddComponent<KidDress>().Apply(ActiveProfile.Get);   // the kids only
         }
 
         /// <summary>Shows an expression for a while, then back to neutral (with blinks).</summary>

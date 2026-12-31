@@ -21,7 +21,8 @@ namespace SkiSafe
         public static Quaternion Facing(Vector3 from, Camera cam, Quaternion fallback)
         {
             if (cam == null) return fallback;
-            Vector3 d = cam.transform.position - from;
+            // a flat (orthographic) camera sees him front-on when he faces against its view, wherever he stands
+            Vector3 d = cam.orthographic ? -cam.transform.forward : cam.transform.position - from;
             d.y = 0;
             if (d.sqrMagnitude < 0.0001f) { d = -cam.transform.forward; d.y = 0; }
             return d.sqrMagnitude < 0.0001f ? fallback : Quaternion.LookRotation(d);

@@ -13,7 +13,12 @@ namespace SkiSafe
     {
         const string Area = "map";
 
+        /// <summary>Pictures of the gear for the wardrobe (KidColors.Slots order) and their tint shader, set by the builder.</summary>
+        public Sprite[] gearIcons;
+        public Shader iconShade;
+
         Canvas canvas;
+        WardrobePanel wardrobe;
         Transform pip;
         Camera cam;
         Vector2Int builtFor;
@@ -26,8 +31,9 @@ namespace SkiSafe
             var p = ActiveProfile.Get;
             if (p != null) Loc.Current = p.Lang;
             Log.Info(Area, "player " + (p != null ? p.avatar + " stars " + p.TotalStars() : "none") + ", tier " + ActiveProfile.Tier);
+            FlatCamera();
             pip = PipBuilder.Build(null);
-            pip.gameObject.AddComponent<PipIdle>();
+            pip.gameObject.AddComponent<PipIdle>().lookAround = false;   // eyes on the player
             pip.gameObject.AddComponent<PipGreeter>().firstDelay = 1.2f;
             Loc.Changed += Rebuild;
             SettingsPanel.Closed += Rebuild;
@@ -91,13 +97,11 @@ namespace SkiSafe
                 Spot(root, spots[i], i + 1, a, profile != null ? profile.GetStars(spots[i].id) : 0, LessonCatalog.IsOpen(i, profile));
             }
 
-            // the player's avatar beside the first spot (Pip stands on its other side, in 3D)
+            // the player's picture top right, as on the title screen; tap = "My gear"
             if (profile != null)
             {
-                var holder = UiKit.Rect(root, "Player", first, first);
-                holder.anchoredPosition = new Vector2(190, 40);
-                holder.sizeDelta = new Vector2(120, 120);
-                AvatarBadge.Create(holder, profile.avatar, 120, null, out _);
+                var holder = UiKit.Box(safe, "Player", Vector2.one, new Vector2(-110, -100), new Vector2(130, 130));
+                AvatarBadge.Create(holder, profile.avatar, 130, OpenWardrobe, out _);
             }
 
             var back = UiKit.Box(safe, "Back", new Vector2(0, 0), new Vector2(110, 70), new Vector2(180, 90));
@@ -111,6 +115,12 @@ namespace SkiSafe
         }
 
         RectTransform backdrop;
+
+        void OpenWardrobe()
+        {
+            if (wardrobe != null || opening) return;
+            wardrobe = WardrobePanel.Open(gearIcons, iconShade, () => wardrobe = null);
+        }
 
         /// <summary>
         /// Spot i on the painted trail, as a screen fraction: the trail point where the cropped picture shows it, kept
@@ -185,7 +195,7 @@ namespace SkiSafe
         /// </summary>
         System.Collections.IEnumerator PopThenGo(RectTransform spot, string scene)
         {
-            const float depth = 7f, total = 1.2f;
+            const float depth = PipDepth, total = 1.2f;
             if (cam != null && pip != null)
             {
                 var corners = new Vector3[4];
@@ -208,15 +218,26 @@ namespace SkiSafe
             SceneFlow.Go(scene);
         }
 
+        /// <summary>No perspective on the map (the picture is painted): off centre, a wide lens showed Pip's side.</summary>
+        void FlatCamera()
+        {
+            if (cam == null || cam.orthographic) return;
+            cam.orthographicSize = PipDepth * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            cam.orthographic = true;
+        }
+
+        const float PipDepth = 7f;      // how far in front of the camera Pip stands
+        const float PipScale = 0.6f;
+
         /// <summary>Pip stands on the trail just left of the first spot (opposite the avatar).</summary>
         void PlacePip(Vector2 spotAnchor)
         {
             if (cam == null || pip == null) return;
             float px = Mathf.Min(Screen.width, Screen.height) / 1080f;   // screen pixels per UI unit
-            var sp = new Vector2(spotAnchor.x * Screen.width, spotAnchor.y * Screen.height) + new Vector2(-200f, -60f) * px;
-            var w = cam.ScreenToWorldPoint(new Vector3(sp.x, sp.y, 7f));
+            var sp = new Vector2(spotAnchor.x * Screen.width, spotAnchor.y * Screen.height) + new Vector2(-230f, -70f) * px;
+            var w = cam.ScreenToWorldPoint(new Vector3(sp.x, sp.y, PipDepth));
             pip.SetPositionAndRotation(w, PipFaceCamera.Facing(w, cam, pip.rotation));
-            pip.localScale = Vector3.one * 0.4f;
+            pip.localScale = Vector3.one * PipScale;
             pip.GetComponent<PipIdle>().Rebase();
         }
     }

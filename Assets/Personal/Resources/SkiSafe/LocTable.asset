@@ -901,6 +901,10 @@ MonoBehaviour:
     en: 'Icons and sounds: CC0. Fonts: Fredoka and Noto Sans SC (OFL).'
     fr: "Ic\xF4nes et sons : CC0. Polices : Fredoka et Noto Sans SC (OFL)."
     zh: "\u56FE\u6807\u548C\u58F0\u97F3\uFF1ACC0\u3002\u5B57\u4F53\uFF1AFredoka\u548CNoto Sans SC\uFF08OFL\uFF09\u3002"
+  - key: wardrobe.title
+    en: My Gear
+    fr: "Mon \xE9quipement"
+    zh: "\u6211\u7684\u88C5\u5907"
   - key: map.title
     en: Ski Map
     fr: Carte de la montagne

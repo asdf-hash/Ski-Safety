@@ -18,7 +18,7 @@ namespace SkiSafe.EditorTools
     [InitializeOnLoad]
     public static class KidPrefabBuilder
     {
-        public const string Version = "kids-game-20";
+        public const string Version = "kids-game-21";
         const string VersionKey = "SkiSafe.KidPrefabBuilder.Version";
         const string Out = "Assets/Personal/Resources/SkiSafe/Kids/";
         const string Gen = "Assets/Personal/Generated/Kids/";
@@ -124,6 +124,7 @@ namespace SkiSafe.EditorTools
             KidGear.FitGoggles(goggles, headB, faceB, root.transform);
             var painted = new GearPaint(new Material(ToonMaterials.Toon(false)), paint);
             painted.SetTint(GoggleColour);
+            life.gogglePaint = paint;
             var goggleMat = GearMaterial(who + " Worn Goggles");
             var tex = painted.Mat.GetTexture("_BaseMap") as Texture2D;
             if (tex != null)

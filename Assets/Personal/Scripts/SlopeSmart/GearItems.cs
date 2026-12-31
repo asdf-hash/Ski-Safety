@@ -130,6 +130,8 @@ namespace SlopeSmart
             {
                 bool coloured = it.icon == null || Array.IndexOf(Coloured, it.label) >= 0;
                 it.tint = coloured ? Color.white : (Color)ClothingColours[UnityEngine.Random.Range(0, ClothingColours.Length)];
+                // the kid's own colour for that piece, so the card and what they wear match their wardrobe
+                if (!coloured && it.good && KidColors.TryGet(ActiveProfile.Get, KidColors.SlotOfItem(it.id), out var mine)) it.tint = mine;
             }
         }
 
