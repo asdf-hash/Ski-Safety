@@ -31,6 +31,25 @@ namespace SkiSafe
             ProfileStore.Default.Save();
         }
 
+        /// <summary>Text on screen (subtitles, labels) on/off for the active player, any age.</summary>
+        public static void SetText(bool on)
+        {
+            var p = Get;
+            if (p == null || p.textOn == on) return;
+            p.textOn = on;
+            Log.Info("settings", "text " + (on ? "on" : "off") + " for " + p.id);
+            ProfileStore.Default.Save();
+        }
+
+        public static void SetReadAloud(ReadAloudMode mode)
+        {
+            var p = Get;
+            if (p == null || p.readAloud == mode) return;
+            p.readAloud = mode;
+            Log.Info("settings", "read aloud " + mode + " for " + p.id);
+            ProfileStore.Default.Save();
+        }
+
         /// <summary>Sets the profile's language and switches <see cref="Loc.Current"/>.</summary>
         public static void SetLanguage(Lang lang)
         {

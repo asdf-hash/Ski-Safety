@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace SkiSafe
 {
     /// <summary>
-    /// Parent settings (always behind <see cref="ParentGate"/>): profile view and switch, age tier, text on/off,
+    /// Parent settings (always behind <see cref="ParentGate"/>): profile view and switch, age tier,
     /// language, lost-rule variant, level skip, reset progress, delete profile, save code export/import.
     /// Rebuilds its rows after every change. Text always shows here (it is for grown-ups).
     /// </summary>
@@ -88,15 +88,6 @@ namespace SkiSafe
                 Header("settings.tier");
                 Buttons(new[] { Loc.Get("settings.tier.little"), Loc.Get("settings.tier.big") }, (int)p.tier,
                     i => Change("tier", () => AgeTierRules.Apply(p, (AgeTier)i)));
-
-                Header("settings.text");
-                Buttons(new[] { Loc.Get("settings.on"), Loc.Get("settings.off") }, p.textOn ? 0 : 1,
-                    i => Change("textOn", () => p.textOn = i == 0));
-
-                Header("settings.read_aloud");
-                Buttons(new[] { Loc.Get("settings.read_aloud.off"), Loc.Get("settings.read_aloud.instructor"), Loc.Get("settings.read_aloud.everything") },
-                    (int)AgeTierRules.ReadAloud(p) - 1,
-                    i => Change("readAloud", () => p.readAloud = (ReadAloudMode)(i + 1)));
 
                 Header("settings.language");
                 var names = new string[LangInfo.All.Length];

@@ -7,7 +7,7 @@ namespace SkiSafe
 {
     /// <summary>
     /// The cards that open over the main menu: who is skiing (avatar picker, no typing), settings (language,
-    /// music, switch player) and about. One at a time; rebuilt on a language or profile change.
+    /// music, text on screen, read aloud, switch player) and about. One at a time; rebuilt on a language or profile change.
     /// </summary>
     public class BootPanels
     {
@@ -91,8 +91,8 @@ namespace SkiSafe
 
         void Settings()
         {
-            bool player = ActiveProfile.Get != null;   // music is saved per player
-            var card = Frame("menu.settings", player ? 770 : 620);
+            bool player = ActiveProfile.Get != null;   // music, text and read aloud are saved per player
+            var card = Frame("menu.settings", player ? 1115 : 620);
             for (int i = 0; i < LangInfo.All.Length; i++)
             {
                 var l = LangInfo.All[i];
@@ -102,19 +102,35 @@ namespace SkiSafe
             }
             if (player)
             {
-                UiKit.Text(UiKit.Box(card, "Music", new Vector2(0.5f, 1), new Vector2(-310, -410), new Vector2(290, 110)), Loc.Get("settings.music"), 48, UiKit.Ink);
-                Music(card, true, 0);
-                Music(card, false, 310);
+                Switch(card, "Music", "settings.music", 410, ActiveProfile.MusicOn, ActiveProfile.SetMusic, UiIcon.SoundOn, UiIcon.SoundOff);
+                Switch(card, "Text", "settings.text", 540, ActiveProfile.TextOn, ActiveProfile.SetText);
+                UiKit.Text(Line(card, "Read Aloud", 655, 860, 70), Loc.Get("settings.read_aloud"), 48, UiKit.Ink);
+                ReadAloud(card, ReadAloudMode.Off, -310);
+                ReadAloud(card, ReadAloudMode.Instructor, 0);
+                ReadAloud(card, ReadAloudMode.Everything, 310);
             }
-            UiKit.Button(Line(card, "Switch", player ? 590 : 440, 620, 120), UiKit.Neutral, Loc.Get("map.switch_player"), 48, () => Show(Card.Players), UiIcon.Players);
+            UiKit.Button(Line(card, "Switch", player ? 935 : 440, 620, 120), UiKit.Neutral, Loc.Get("map.switch_player"), 48, () => Show(Card.Players), UiIcon.Players);
         }
 
-        /// <summary>One half of the music switch; the current one is the blue pill.</summary>
-        void Music(RectTransform card, bool on, float x)
+        /// <summary>A label with On / Off beside it; the current one is the blue pill.</summary>
+        void Switch(RectTransform card, string name, string labelKey, float fromTop, bool current, Action<bool> set, UiIcon onIcon = UiIcon.None, UiIcon offIcon = UiIcon.None)
         {
-            var cell = UiKit.Box(card, on ? "Music On" : "Music Off", new Vector2(0.5f, 1), new Vector2(x, -410), new Vector2(290, 110));
-            UiKit.Button(cell, ActiveProfile.MusicOn == on ? UiKit.Blue : UiKit.Neutral, Loc.Get(on ? "settings.on" : "settings.off"), 44,
-                () => { ActiveProfile.SetMusic(on); Refresh(); }, on ? UiIcon.SoundOn : UiIcon.SoundOff);
+            UiKit.Text(UiKit.Box(card, name, new Vector2(0.5f, 1), new Vector2(-310, -fromTop), new Vector2(290, 110)), Loc.Get(labelKey), 48, UiKit.Ink);
+            foreach (bool on in new[] { true, false })
+            {
+                var cell = UiKit.Box(card, name + (on ? " On" : " Off"), new Vector2(0.5f, 1), new Vector2(on ? 0 : 310, -fromTop), new Vector2(290, 110));
+                UiKit.Button(cell, current == on ? UiKit.Blue : UiKit.Neutral, Loc.Get(on ? "settings.on" : "settings.off"), 44,
+                    () => { set(on); Refresh(); }, on ? onIcon : offIcon);
+            }
+        }
+
+        /// <summary>One of the three read-aloud choices; the current one is the blue pill.</summary>
+        void ReadAloud(RectTransform card, ReadAloudMode mode, float x)
+        {
+            var cell = UiKit.Box(card, "Read " + mode, new Vector2(0.5f, 1), new Vector2(x, -755), new Vector2(290, 110));
+            UiKit.Button(cell, ActiveProfile.ReadAloud == mode ? UiKit.Blue : UiKit.Neutral,
+                Loc.Get("settings.read_aloud." + mode.ToString().ToLowerInvariant()), 44,
+                () => { ActiveProfile.SetReadAloud(mode); Refresh(); });
         }
 
         void About()

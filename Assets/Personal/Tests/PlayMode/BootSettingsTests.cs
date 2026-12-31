@@ -71,6 +71,18 @@ namespace SkiSafe.Tests
         }
 
         [UnityTest]
+        public IEnumerator ReadAloud_SavesOnThePlayer()
+        {
+            ProfileStore.Default.Create(new ProfileAvatar(AvatarAnimal.Fox, 2), AgeTier.Little);
+            yield return OpenSettings();
+            Click("Read Off");
+            yield return null;
+            var again = new ProfileStore(folder);
+            again.Load();
+            Assert.AreEqual(ReadAloudMode.Off, again.Active.readAloud, "saved");
+        }
+
+        [UnityTest]
         public IEnumerator NoPlayer_NoMusicSwitch()
         {
             yield return OpenSettings();
