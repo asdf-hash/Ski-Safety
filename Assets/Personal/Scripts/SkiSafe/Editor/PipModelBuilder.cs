@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,13 +11,14 @@ namespace SkiSafe.EditorTools
     /// Arm → ForeArm → FrontFoot → FrontToeBase = flippers; Left/Right UpLeg → Leg → HindFoot → HindToeBase = feet;
     /// Tail1..6). The model is wrapped in a "Pip" root facing +Z, feet at y 0, <see cref="PipBuilder.ModelHeight"/> tall,
     /// with the toon material (<c>SkiSafe/Pip Toon</c>) and the outline one (<c>SkiSafe/Pip Outline</c>). Bones are driven in code by <see cref="PipRig"/> (no clips).
+    /// The crumpled eye sockets are replaced by smooth painted eyes (<see cref="PipEyes"/>, <see cref="PipEyePaint"/>).
     /// Saved to Resources/SkiSafe/Pip (PipBuilder loads it). Runs once per <see cref="Version"/>;
     /// menu Ski Safe > Rebuild Pip Model; batch -executeMethod SkiSafe.EditorTools.PipModelBuilder.BatchBuild.
     /// </summary>
     [InitializeOnLoad]
     public static class PipModelBuilder
     {
-        public const string Version = "pip-rigged-5";
+        public const string Version = "pip-rigged-19";
         const string VersionKey = "SkiSafe.PipModel.Version";
         const string Tag = "PIP_BUILDER";
         const string Fbx = "Assets/Imported/Models/Penguin/pip_rigged.fbx";
@@ -57,7 +59,6 @@ namespace SkiSafe.EditorTools
                 Directory.CreateDirectory(OutDir);
                 Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath));
                 var mat = MakeMaterial("Pip Toon", Shader);
-                mat.SetTexture("_BaseMap", tex);
                 SavePrefab(model, mat, MakeMaterial("Pip Outline", OutlineShader));
                 EditorPrefs.SetString(VersionKey, Version);
                 return true;
@@ -135,6 +136,8 @@ namespace SkiSafe.EditorTools
                 b = Measure(smr);
                 inst.transform.position -= new Vector3(b.center.x, b.min.y, b.center.z);
                 b = Measure(smr);
+                smr.sharedMesh = CleanMesh(smr);
+                mat.SetTexture("_BaseMap", PipEyePaint.Build(Texture, OutDir + "/pip_diffuse_eyes.png", smr.sharedMesh));
 
                 smr.sharedMaterials = new[] { mat, outline };   // one submesh, drawn twice: body, then outline
                 smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;    // lit like any other model
@@ -149,6 +152,42 @@ namespace SkiSafe.EditorTools
                           $"bounds {b.min:F2}..{b.max:F2}, LeftShoulder at {f.position:F2}, head {head.position:F2}");
             }
             finally { Object.DestroyImmediate(root); }
+        }
+
+        /// <summary>The source mesh, repaired: welded, clean eyes, creases ironed out, round outlines (one subdivision).</summary>
+        static Mesh CleanMesh(SkinnedMeshRenderer smr)
+        {
+            var d = new PipMeshData(smr);
+            PipEyes.Fix(d);
+            // the tuft's thin tips and the soles keep more of their shape; the eyes are smooth already
+            foreach (var p in d.points) p.hold = BeakHold(p.p);
+            d.Smooth(6, p => (p.p.y > 1.93f ? 0.35f : p.p.y < 0.05f ? 0.4f : 1f), 0.03f);
+            d.Subdivide();
+            // light the head as a smooth ball (not the beak and the tuft), so no shadow follows the lumps of the cheeks
+            var bones = smr.bones;
+            var tex = new Texture2D(2, 2);
+            tex.LoadImage(File.ReadAllBytes(Texture));
+            d.FindBeak(tex);
+            Object.DestroyImmediate(tex);
+            d.SmoothShading(14, p =>
+            {
+                float head = p.w.Where(k => bones[k.Key].name == "Head" || bones[k.Key].name == "Jaw").Sum(k => k.Value) / p.w.Values.Sum();
+                float share = Mathf.SmoothStep(0, 1, (head - 0.45f) / 0.4f) * (1f - Mathf.SmoothStep(0, 1, (p.p.y - 1.9f) / 0.08f));
+                var from = p.p - HeadMiddle;
+                return (new Vector3(from.x / (HeadHalf.x * HeadHalf.x), from.y / (HeadHalf.y * HeadHalf.y), from.z / (HeadHalf.z * HeadHalf.z)), share);
+            });
+            return d.Save(OutDir + "/Pip Clean.asset");
+        }
+
+        // the ball that fits his head (Pip space, measured)
+        static readonly Vector3 HeadMiddle = new Vector3(0, 1.44f, -0.07f), HeadHalf = new Vector3(0.6f, 0.53f, 0.5f);
+
+        /// <summary>1 on the beak and in the mouth, fading out around them.</summary>
+        static float BeakHold(Vector3 p)
+        {
+            if (p.z < 0.2f) return 0f;
+            float off = new Vector2(p.x / 0.2f, (p.y - 1.29f) / 0.19f).magnitude;      // the open beak seen from the front
+            return 1f - Mathf.SmoothStep(0, 1, (off - 1f) / 0.35f);
         }
 
         static Bounds Measure(SkinnedMeshRenderer smr)

@@ -95,6 +95,94 @@ namespace SkiSafe.Tests
                 File.WriteAllBytes(Path.Combine(dir, "pip-" + m.name + ".png"), shooter.sheet.EncodeToPNG());
             }
             Assert.IsTrue(File.Exists(Path.Combine(dir, "pip-celebrate-2.png")));
+
+            // his face up close: front, three-quarter, side
+            var face = new Texture2D(700 * cams.Length, 700, TextureFormat.RGB24, false);
+            for (int i = 0; i < cams.Length; i++)
+            {
+                cams[i].targetTexture = new RenderTexture(700, 700, 24) { antiAliasing = 4 };
+                cams[i].fieldOfView = 8.5f;
+                cams[i].transform.LookAt(new Vector3(0, 1.68f, 0));
+                cams[i].Render();
+                RenderTexture.active = cams[i].targetTexture;
+                face.ReadPixels(new Rect(0, 0, 700, 700), i * 700, 0);
+            }
+            File.WriteAllBytes(Path.Combine(dir, "pip-face.png"), face.EncodeToPNG());
+            for (int i = 0; i < cams.Length; i++)
+            {
+                cams[i].transform.position = new Vector3(0, 1.4f, 0) + Quaternion.Euler(0, new[] { 0f, 50f, 180f }[i], 0) * new Vector3(0, 0, 9.6f);
+                cams[i].transform.LookAt(new Vector3(0, 1.25f, 0));
+                cams[i].fieldOfView = 16f;
+                cams[i].Render();
+                RenderTexture.active = cams[i].targetTexture;
+                face.ReadPixels(new Rect(0, 0, 700, 700), i * 700, 0);
+            }
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(dir, "pip-body.png"), face.EncodeToPNG());
+        }
+
+        /// <summary>Saves one picture per frame (60 a second of game time) while <see cref="prefix"/> is set.</summary>
+        [DefaultExecutionOrder(10000)]
+        class Recorder : MonoBehaviour
+        {
+            public Camera cam;
+            public string prefix;
+            public int frame;
+            Texture2D tex;
+            void LateUpdate()
+            {
+                if (prefix == null) return;
+                var rt = cam.targetTexture;
+                if (tex == null) tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+                cam.Render();
+                RenderTexture.active = rt;
+                tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                RenderTexture.active = null;
+                File.WriteAllBytes(prefix + "-" + frame++.ToString("D4") + ".jpg", tex.EncodeToJPG(95));
+            }
+        }
+
+        /// <summary>Frames for video clips: Tools/kid/film.sh &lt;out&gt; PipMovie → &lt;out&gt;/&lt;move&gt;-0000.jpg …, 60 fps (ffmpeg joins them).</summary>
+        [UnityTest]
+        public IEnumerator PipMovie()
+        {
+            string dir = Environment.GetEnvironmentVariable("SKISAFE_FILM");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("SKISAFE_FILM not set");
+            SceneManager.SetActiveScene(SceneManager.CreateScene("Pip Movie"));
+            var sun = new GameObject("Sun").AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.shadows = LightShadows.Soft;
+            sun.transform.rotation = Quaternion.Euler(45, 160, 0);
+            var pip = PipBuilder.Build(null);
+            pip.gameObject.AddComponent<PipIdle>().Rebase();
+            foreach (var s in pip.GetComponentsInChildren<SkinnedMeshRenderer>()) s.forceMatrixRecalculationPerRender = true;
+            var mascot = pip.GetComponent<PipMascot>();
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            floor.transform.position = new Vector3(0, -0.05f, 0);
+            floor.transform.localScale = new Vector3(40, 0.1f, 40);
+            floor.GetComponent<Renderer>().sharedMaterial = PipBuilder.Flat(new Color(0.93f, 0.96f, 1f), 0f);
+            var cam = new GameObject("Cam").AddComponent<Camera>();
+            cam.tag = "MainCamera";
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.55f, 0.75f, 0.95f);
+            cam.targetTexture = new RenderTexture(720, 720, 24) { antiAliasing = 4 };
+            cam.fieldOfView = 26;
+            cam.transform.position = new Vector3(0, 2.6f, 10.5f);
+            cam.transform.LookAt(new Vector3(0, 1.75f, 0));
+            var rec = new GameObject("Recorder").AddComponent<Recorder>();
+            rec.cam = cam;
+            for (int i = 0; i < 20; i++) yield return null;
+            foreach (var (name, go) in new (string, Action)[] { ("wave", mascot.Wave), ("cheer", mascot.Cheer), ("popup", () => mascot.PopUp(2.6f)), ("celebrate", mascot.Celebrate) })
+            {
+                rec.frame = 0;
+                rec.prefix = Path.Combine(dir, name);
+                if (name != "popup") for (int i = 0; i < 25; i++) yield return null;   // a moment of idle first
+                go();
+                while (mascot.Current != PipMascot.Mood.Idle) yield return null;
+                for (int i = 0; i < 40; i++) yield return null;
+                rec.prefix = null;
+                Assert.Greater(rec.frame, 60, name);
+            }
         }
     }
 }
