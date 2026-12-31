@@ -1,8 +1,8 @@
 id,key,text
 7ece06e7,falling.ask.sit,Vite! Qu'est-ce que tu dois faire?
 f4a55424,falling.ask.ski_one,Où va ton premier ski?
-ee39c051,falling.ask.ski_two,Où mets-tu le ski qui s'est détaché?
-05755b3e,falling.ask.skis,Dans quelle direction tes skis doivent-ils pointer?
+1aa295f8,falling.ask.ski_two,Où mets-tu le ski que tu as perdu?
+768e02c9,falling.ask.skis,De quel côté doivent aller tes skis?
 68d607b1,falling.coach.feet_below,"Tu as perdu tes deux skis! D'abord, tourne tes pieds en travers de la pente, plus bas que toi."
 73e140a1,falling.coach.finale,"Bravo! Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever, remets tes skis, puis va sur le côté."
 204ec84a,falling.coach.finale.alt1,"Super! Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever, remets tes skis, puis va sur le côté."
@@ -19,8 +19,8 @@ c653c8d6,falling.good.ski_one,"En travers de la pente, comme ça il ne glisse pa
 e4dfa7f4,falling.good.ski_two.alt1,Au-dessus de toi et en travers. Super.
 37f385df,falling.good.ski_two.alt2,Au-dessus de toi et en travers. Bien joué.
 5129ee55,falling.good.skis,"Les skis en travers, comme ça tu ne glisses pas."
-68ea8efa,falling.good.step_in_one,Clic! Le premier ski est chaussé.
-a255ea0b,falling.good.step_in_two,Clic! Tes skis sont chaussés.
+4a5d635a,falling.good.step_in_one,Clic! Un ski de mis!
+b126587b,falling.good.step_in_two,Clic! Tes skis sont remis.
 6db70d35,falling.opt.across_above,"Skis en travers, au-dessus de moi"
 3eccff35,falling.opt.across_below,"Skis en travers, plus bas que moi"
 a69f6776,falling.opt.crossed,Skis croisés
@@ -36,30 +36,30 @@ b06c484a,falling.opt.loose_crossed,Par-dessus mon autre ski
 486ae9f1,falling.opt.side,Assieds-toi sur le côté
 de1bba5c,falling.opt.sit_back,S'asseoir sur l'arrière des skis
 fd1d8e5c,falling.opt.stay_standing,Essayer de rester debout
-e71014ef,falling.remember.all_good,"Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever. Mets le ski perdu au-dessus de toi et chausse-le. Puis va sur le côté."
+03440f0b,falling.remember.all_good,"Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever. Mets le ski perdu au-dessus de toi et remets ton pied dedans. Puis va sur le côté."
 e4698566,falling.step.aside.big,Tout est prêt! Où vas-tu maintenant?
-94fe4148,falling.step.aside.little,"Maintenant, va sur le côté de la piste, à l'écart. Touche l'endroit qui brille."
-2353e158,falling.step.clear_boot_one.big,"Fais d'abord tomber la neige de ta botte, pour que la fixation s'enclenche."
+0d141e60,falling.step.aside.little,"Maintenant, va sur le côté de la piste. Touche l'endroit qui brille."
+da4ea721,falling.step.clear_boot_one.big,"Fais d'abord tomber la neige de ta botte, pour que le ski fasse clic."
 665324d1,falling.step.clear_boot_two.big,Fais tomber la neige de cette botte aussi.
-bdc6bc7e,falling.step.clear_boot_two.little,Fais tomber la neige de ta botte pour que le ski s'enclenche. Touche ta botte!
+f046f3c4,falling.step.clear_boot_two.little,Fais tomber la neige de ta botte pour que le ski fasse clic. Touche ta botte!
 4e6e5859,falling.step.push.big,C'est le temps de te relever. Où vont tes mains?
 244110c7,falling.step.push.little,"Mets tes mains dans la neige près de ta hanche, du côté du haut, et pousse. Touche la neige qui brille!"
 2ee515a1,falling.step.sit.little,Assieds-toi sur le côté. Touche la neige qui brille à côté de toi.
-e2864c6a,falling.step.step_in_one.big,"Maintenant, la pointe de la botte d'abord, puis appuie avec le talon."
-64c1e260,falling.step.step_in_two.big,"Tiens-toi sur ton ski du bas. Mets la pointe de ta botte, puis appuie avec le talon."
-a8a1a7b2,falling.step.step_in_two.little,"Tiens-toi sur le ski qui est encore à ton pied. Maintenant, chausse l'autre : mets la pointe de ta botte, puis appuie avec le talon! Touche ton ski."
+2dc11e35,falling.step.step_in_one.big,"Maintenant, mets le bout de ta botte dans le ski, puis appuie avec le talon."
+5452cf8d,falling.step.step_in_two.big,"Tiens-toi sur ton ski du bas. Mets le bout de ta botte dans le ski, puis appuie avec le talon."
+23c5f416,falling.step.step_in_two.little,"Tiens-toi sur le ski qui est encore à ton pied. Maintenant, mets l'autre : le bout de ta botte d'abord, puis appuie avec le talon! Touche ton ski."
 7843a6f6,falling.wrong.across_above,"Avec tes skis au-dessus de toi, c'est dur de te relever. Mets-les plus bas que toi."
-b8f3f64d,falling.wrong.crossed,"Des skis croisés s'emmêlent. Mets-les côte à côte, en travers, plus bas que toi."
+5e24f6fd,falling.wrong.crossed,"Des skis croisés se coincent. Mets-les côte à côte, en travers, plus bas que toi."
 589b2898,falling.wrong.downhill,"Des skis qui pointent vers le bas, ça glisse. Mets-les en travers."
 7239fb9c,falling.wrong.first_above,"Commence par ton pied du bas. Le premier ski va plus bas, le deuxième au-dessus de lui."
 f0d86d09,falling.wrong.first_downhill,Un ski qui pointe vers le bas glisse tout seul. Mets-le en travers de la pente.
 4d8efcab,falling.wrong.first_uphill,Un ski qui pointe vers le haut glisse vers l'arrière. Mets-le en travers de la pente.
 f93663a1,falling.wrong.forward,"Pas vers l'avant! Assieds-toi sur le côté, c'est plus doux et plus sûr."
-5f53dc85,falling.wrong.loose_below,"S'il est plus bas que toi, tu dois descendre dessus et tu pourrais glisser. Mets-le au-dessus de toi, en travers."
-fb3561c0,falling.wrong.loose_crossed,"Des skis croisés s'emmêlent. Mets-le au-dessus de toi, côte à côte."
+1913ff74,falling.wrong.loose_below,"S'il est plus bas que toi, tu dois descendre pour le mettre et tu pourrais glisser. Mets-le au-dessus de toi, en travers."
+3766d525,falling.wrong.loose_crossed,"Des skis croisés se coincent. Mets-le au-dessus de toi, à côté de l'autre."
 11577ed7,falling.wrong.loose_downhill,"Vers le bas, il glisse tout seul. Mets-le au-dessus de toi, en travers."
 0b82014d,falling.wrong.sit_back,"Si tu t'assois sur l'arrière des skis, ils glissent. Assieds-toi sur le côté."
-a52a29c5,falling.wrong.stay_standing,"Forcer pour rester debout, ça fait tomber plus fort. Assieds-toi doucement sur le côté."
+237ee2c0,falling.wrong.stay_standing,"Si tu essaies de rester debout, tu tombes plus fort. Assieds-toi doucement sur le côté."
 ea50410b,falling.wrong.trail_middle,"Au milieu de la piste, il y a du monde. Va sur le côté, c'est plus sûr."
 66c83edb,gear.goggles.name,Lunettes de ski
 ad9ffb66,gear.goggles.why,Les lunettes de ski protègent tes yeux du soleil et de la neige.
@@ -86,14 +86,14 @@ a19e3ea6,gear.ski_gloves.name,Gants de ski
 ccbdc7a1,gear.ski_socks.name,Bas de ski
 877dbc94,gear.ski_socks.why,Les bas de ski gardent tes pieds au chaud et au sec.
 c097c64f,gear.skis.name,Skis
-2a9d5f0b,gear.skis.why,Des skis! Tu ne peux pas skier sans eux.
+e5d74476,gear.skis.why,Tes skis! Tu ne peux pas skier sans ça.
 b906c79b,gear.snow_pants.name,Pantalon de neige
 11d09255,gear.snow_pants.why,Le pantalon de neige te garde au sec et au chaud.
 3b518e5a,gear.sunglasses.name,Lunettes de soleil
 04ecbbe4,gear.sunglasses.why,Les lunettes de soleil peuvent tomber quand tu skies. Mets des lunettes de ski.
 99c95783,gear.wool_hat.name,Tuque
 0f9979b3,gear.wool_hat.why,"Une tuque est chaude, mais elle ne protège pas ta tête comme un casque."
-a887e9cf,gearup.coach.intro.big,On se prépare pour skier! Glisse le bon équipement sur ton personnage. Attention : tout ne va pas sur les pentes!
+61b83985,gearup.coach.intro.big,On se prépare pour skier! Glisse le bon équipement sur ton personnage. Attention : tout n'a pas sa place sur les pistes!
 d45ac3b7,gearup.coach.intro.little,"On s'équipe pour skier! Chaque fois, tu vas voir deux choses. Glisse la bonne sur ton personnage!"
 d7f6a8dd,gearup.coach.missing_many,Il manque encore des choses importantes. Regarde encore!
 0b680bb1,gearup.coach.missing_one,Il manque encore une chose importante. Regarde encore!
@@ -108,7 +108,7 @@ fad8560e,gearup.pair.snow_pants,Quel pantalon te garde au sec dans la neige?
 71e07eb4,gearup.subtitle,Glisse le bon équipement sur ton personnage!
 3edcba86,gearup.toast.missing_one,"Attends, il manque une chose importante! Regarde encore."
 68578f7d,gearup.wardrobe,VESTIAIRE
-a346d32a,hint.strong,"Un gros indice : c'est ça, ce qui brille!"
+fc934b01,hint.strong,Un gros indice : regarde ce qui brille!
 9b767e4b,lift_off.coach.bar_now,Voilà le panneau! Lève la barre maintenant. Touche-la!
 84224c04,lift_off.coach.finale,"Formidable! Lève la barre au panneau. Lève-toi quand tes skis touchent la rampe. Glisse, puis va sur le côté."
 33e34adf,lift_off.coach.finale.alt1,"Bravo! Lève la barre au panneau. Lève-toi quand tes skis touchent la rampe. Glisse, puis va sur le côté."
@@ -119,25 +119,25 @@ a346d32a,hint.strong,"Un gros indice : c'est ça, ce qui brille!"
 578e9eb3,lift_off.good.bar.big.alt1,"Bien, tu as attendu le panneau. Prépare-toi à te lever."
 6586e842,lift_off.good.bar.big.alt2,"Parfait, tu as attendu le panneau. Prépare-toi à te lever."
 4fde2350,lift_off.good.bar.little,Barre levée! Maintenant prépare-toi à te lever.
-e48535e7,lift_off.good.clear.big,Génial! Libère la place pour les prochains skieurs.
-59734bfe,lift_off.good.clear.big.alt1,Exactement! Libère la place pour les prochains skieurs.
-fd12276e,lift_off.good.clear.big.alt2,Bien! Libère la place pour les prochains skieurs.
+67b84a27,lift_off.good.clear.big,Génial! Laisse la place aux prochains skieurs.
+6076a876,lift_off.good.clear.big.alt1,Exactement! Laisse la place aux prochains skieurs.
+a4db2fc6,lift_off.good.clear.big.alt2,Bien! Laisse la place aux prochains skieurs.
 6b3ce178,lift_off.good.clear.little,Super! Maintenant les autres skieurs ont de la place.
 e149b57f,lift_off.good.clear.little.alt1,Youpi! Maintenant les autres skieurs ont de la place.
 eefed8cd,lift_off.good.clear.little.alt2,Bien joué! Maintenant les autres skieurs ont de la place.
-8b582ff4,lift_off.good.stand.big,"Joli! Pousse et glisse, les skis bien droits."
-8474f117,lift_off.good.stand.big.alt1,"Super! Pousse et glisse, les skis bien droits."
-54f83d4e,lift_off.good.stand.big.alt2,"Bravo! Pousse et glisse, les skis bien droits."
-f7ced4d2,lift_off.good.stand.little,Debout! Glisse le long de la rampe.
-fd222370,lift_off.opt.move_clear,Éloigne-toi sur le côté!
-9e298bae,lift_off.remember.all_good,"Lève la barre au panneau, lève-toi quand tes skis touchent la rampe, glisse, puis éloigne-toi sur le côté."
-1b3932fb,lift_off.step.bar.big,Surveille le panneau. Quand lèves-tu la barre?
+850920e7,lift_off.good.stand.big,"Bien joué! Pousse un peu et laisse-toi glisser, les skis bien droits."
+c56f9a36,lift_off.good.stand.big.alt1,"Super! Pousse un peu et laisse-toi glisser, les skis bien droits."
+9847a7a9,lift_off.good.stand.big.alt2,"Bravo! Pousse un peu et laisse-toi glisser, les skis bien droits."
+12be6d50,lift_off.good.stand.little,Debout! Laisse-toi glisser sur la rampe.
+ee1309ba,lift_off.opt.move_clear,Aller sur le côté
+27d7ba1a,lift_off.remember.all_good,"Lève la barre au panneau, lève-toi quand tes skis touchent la rampe, glisse, puis va sur le côté."
+cfdeae7c,lift_off.step.bar.big,Regarde bien le panneau. Quand lèves-tu la barre?
 3e8f2941,lift_off.step.bar.little,Garde la barre baissée. Je te dirai quand la lever.
 83202deb,lift_off.step.clear.big,Tu es en bas de la rampe. Où vas-tu maintenant?
 66454eab,lift_off.step.clear.little,Où vas-tu maintenant? Touche un endroit!
 25ea66af,lift_off.step.stand.big,Lève-toi au bon moment! Touche ton personnage.
 e38fa35b,lift_off.step.stand.little,"Attends... quand tes skis touchent la rampe, touche ton personnage qui brille pour te lever!"
-9e7bee91,lift_off.wrong.bar_early,Pas encore! Garde la barre baissée jusqu'à ce que tu passes le panneau.
+44399176,lift_off.wrong.bar_early,Pas encore! Attends d'avoir passé le panneau pour lever la barre.
 43cb2f31,lift_off.wrong.follow_chair,La chaise fait demi-tour en haut. Reste loin d'elle et va sur le côté.
 2daeff55,lift_off.wrong.stand_early,Attends! Lève-toi quand tes skis touchent la rampe.
 a57cd553,lift_off.wrong.stop_bottom,La prochaine chaise arrive! Va sur le côté pour laisser de la place aux prochains skieurs.
@@ -152,17 +152,17 @@ c04306a8,lift_on.coach.finale.alt2,"Génial! Regarde derrière toi, assieds-toi 
 335afbaa,lift_on.coach.sit_coming,Voilà la chaise! Touche la chaise et assieds-toi!
 6f19a326,lift_on.coach.sit_now,La chaise touche tes jambes. Touche la chaise et assieds-toi!
 dcde58ac,lift_on.coach.wait_pass,Attends que cette chaise passe. Regarde-la passer!
-cd4efe4b,lift_on.good.bar.big,"Barre baissée. Assieds-toi au fond, et tiens-toi."
-feddce93,lift_on.good.bar.little,"La barre descend, tout le monde! Voilà, assieds-toi au fond et tiens-toi."
+a55296c7,lift_on.good.bar.big,Barre baissée. Assieds-toi bien au fond et tiens-toi bien.
+e7b48277,lift_on.good.bar.little,"La barre descend, tout le monde! Voilà, assieds-toi bien au fond et tiens-toi bien."
 cb4eb8c0,lift_on.good.line.big,"Exactement, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise."
-739e9a03,lift_on.good.line.big.alt1,"Bien attendu, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise."
+c71f2828,lift_on.good.line.big.alt1,"Tu as bien attendu, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise."
 77a62303,lift_on.good.line.big.alt2,"C'est ça, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise."
 e1349264,lift_on.good.line.little,"Bien joué! Glisse sur la ligne rouge et tourne-toi, dos à la prochaine chaise."
 ab11386d,lift_on.good.line.little.alt1,"Super! Glisse sur la ligne rouge et tourne-toi, dos à la prochaine chaise."
 5541432d,lift_on.good.line.little.alt2,"C'est ça! Glisse sur la ligne rouge et tourne-toi, dos à la prochaine chaise."
-b5d1dc3e,lift_on.good.look.big,Bien vu! Continue de surveiller la chaise.
-44c7cac3,lift_on.good.look.big.alt1,Bien! Continue de surveiller la chaise.
-56dc9165,lift_on.good.look.big.alt2,Bonne idée! Continue de surveiller la chaise.
+58409f21,lift_on.good.look.big,Bien vu! Continue de regarder la chaise.
+d2e83d84,lift_on.good.look.big.alt1,Bien! Continue de regarder la chaise.
+ba39222e,lift_on.good.look.big.alt2,Bonne idée! Continue de regarder la chaise.
 8d8effd4,lift_on.good.look.little,C'est ça! Regarde la chaise arriver.
 b9dc77ab,lift_on.good.look.little.alt1,Bravo! Regarde la chaise arriver.
 9c34c060,lift_on.good.look.little.alt2,Oui! Regarde la chaise arriver.
@@ -172,20 +172,20 @@ b6f4f669,lift_on.good.poles.big.alt1,"Bien pensé! Les bâtons dans une main, l'
 ffb1a2f8,lift_on.good.poles.little,Merci! Maintenant tes mains sont libres.
 5564f584,lift_on.good.sit.big,Tout en douceur! Assieds-toi bien au fond.
 276bf635,lift_on.good.sit.big.alt1,C'est ça! Assieds-toi bien au fond.
-99f4f01e,lift_on.good.sit.big.alt2,Bien fait! Assieds-toi bien au fond.
+867f3c50,lift_on.good.sit.big.alt2,Beau travail! Assieds-toi bien au fond.
 a4c758a4,lift_on.good.sit.little,Youpi! Assieds-toi bien au fond.
 bcf44697,lift_on.good.sit.little.alt1,Hourra! Assieds-toi bien au fond.
 9084a5f0,lift_on.good.sit.little.alt2,Bravo! Assieds-toi bien au fond.
-3346c69d,lift_on.good.warn.big,"La barre descend! Comme ça, tout le monde le sait et garde la tête et les mains à l'abri."
+edb9f4de,lift_on.good.warn.big,"La barre descend! Comme ça, tout le monde le sait et fait attention à sa tête et à ses mains."
 5a0a885e,lift_on.opt.bar_early,Baisser la barre tout de suite
 78734dff,lift_on.opt.drag_poles,Traînés derrière moi
 062136d8,lift_on.opt.lean_reach,Se pencher pour l'attraper
-7fff9a65,lift_on.opt.one_hand,Les deux bâtons dans une main
+56dde21d,lift_on.opt.one_hand,Les deux bâtons dans une seule main
 6166a1bd,lift_on.opt.poles_up,En l'air
 5ebe3c80,lift_on.opt.stand_reach,Se lever pour l'atteindre
-ca5f785f,lift_on.opt.straps_on,Les dragonnes aux poignets
+009e3f55,lift_on.opt.straps_on,Les sangles aux poignets
 3216a959,lift_on.opt.warn,Dire : la barre descend!
-dd3898c7,lift_on.remember.all_good,"Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, avertis tout le monde que la barre descend, puis baisse-la."
+9a1e42b6,lift_on.remember.all_good,"Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, dis à tout le monde que la barre descend, puis baisse-la."
 f165f9c7,lift_on.step.bar.big,Maintenant baisse la barre. Touche-la!
 1a900646,lift_on.step.bar.little,C'est le temps de baisser la barre de sécurité. Touche la barre qui brille!
 7febcf7b,lift_on.step.line.big,"Attends que la chaise passe, puis va à la ligne rouge!"
@@ -196,15 +196,15 @@ f165f9c7,lift_on.step.bar.big,Maintenant baisse la barre. Touche-la!
 126255a4,lift_on.step.sit.big,Touche la chaise pour t'asseoir au bon moment!
 ad7c6b1a,lift_on.step.sit.little,"Attends... quand la chaise touche l'arrière de tes jambes, touche la chaise pour t'asseoir."
 f97beb77,lift_on.wrong.bar_early,"Attends! Dis d'abord : la barre descend! Comme ça, personne ne se fait cogner."
-5e565a82,lift_on.wrong.drag_poles,Des bâtons qui traînent peuvent rester coincés. Tiens les deux bâtons dans une main.
+fd96f796,lift_on.wrong.drag_poles,Des bâtons qui traînent peuvent rester coincés. Tiens les deux bâtons dans une seule main.
 ce64f37d,lift_on.wrong.lean_reach,"Reste bien au fond du siège! Si tu te penches en avant, tu peux glisser du siège."
 6fa0f0e4,lift_on.wrong.line_early,"Attends! Cette chaise n'est pas encore passée. Laisse-la passer, puis va à la ligne rouge."
-9181322f,lift_on.wrong.poles_up,Des bâtons en l'air peuvent piquer quelqu'un. Tiens les deux bâtons dans une main.
+4d0bd78b,lift_on.wrong.poles_up,Des bâtons en l'air peuvent piquer quelqu'un. Tiens les deux bâtons dans une seule main.
 15e2893e,lift_on.wrong.sit_early,Pas encore! Attends que la chaise soit juste derrière tes jambes.
 6b08fd5f,lift_on.wrong.sit_late,"Oups, le télésiège a dû s'arrêter pour toi! Touche la chaise pendant qu'elle arrive derrière toi. Comme ça, tu t'assois juste quand elle touche tes jambes."
 05bf926e,lift_on.wrong.stand_reach,"Ne te lève jamais sur la chaise! Reste bien au fond du siège, puis dis : la barre descend!"
-7b040233,lift_on.wrong.straps_on,Les dragonnes aux poignets peuvent rester accrochées à la chaise. Enlève-les et tiens les deux bâtons dans une main.
+cbc38851,lift_on.wrong.straps_on,Les sangles aux poignets peuvent rester accrochées à la chaise. Enlève-les et tiens les deux bâtons dans une seule main.
 0fb4f0ef,lost.rule.default,"Parle à un adulte en uniforme. Sur une piste, arrête-toi sur le côté, ne bouge pas et attends ton adulte. En bas de la montagne ou au télésiège, dis à la personne qui s'occupe du télésiège que tu ne trouves plus ton adulte."
 53b2b7ff,lost.rule.default.name,"Par défaut : sur une piste, attendre sur le côté; en bas, aller voir le préposé au remonte-pente"
-920d8fc2,lost.rule.meeting_spot,"Parle à un adulte en uniforme, puis va au point de rencontre de ta famille et attends là."
+3e4ea317,lost.rule.meeting_spot,"Parle à un adulte en uniforme, puis va au point de rencontre de ta famille et attends là-bas."
 6048bd04,lost.rule.meeting_spot.name,Aller à notre point de rencontre familial

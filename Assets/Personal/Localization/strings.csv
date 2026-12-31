@@ -19,9 +19,9 @@ gearup.wardrobe,WARDROBE,VESTIAIRE,衣柜,
 gearup.worn,Worn: {0},Portés : {0},已穿：{0},{0} = number of items worn
 gearup.finish_anyway,FINISH ANYWAY,TERMINER QUAND MÊME,直接完成,
 gearup.tip.1,Dress warm and dry.,Habille-toi chaudement et reste au sec.,穿得暖暖的，保持干爽。,
-gearup.tip.2,"Protect your head, eyes and hands.","Protège ta tête, tes yeux, tes mains.",保护好头、眼睛和手。,
+gearup.tip.2,"Protect your head, eyes and hands.","Protège ta tête, tes yeux et tes mains.",保护好头、眼睛和手。,
 gearup.tip.3,Check you have everything!,Vérifie que tu as tout!,检查一下东西带齐了没有！,
-gearup.hint,Drag the right items onto your skier.\nCareful: not everything belongs on the slopes!,Glisse les bons objets sur ton personnage.\nAttention : tout ne va pas sur les pentes!,把对的东西拖到小滑雪者身上。\n小心：不是每样东西都能带上雪道！,
+gearup.hint,Drag the right items onto your skier.\nCareful: not everything belongs on the slopes!,Glisse les bons objets sur ton personnage.\nAttention : tout n'a pas sa place sur les pistes!,把对的东西拖到小滑雪者身上。\n小心：不是每样东西都能带上雪道！,
 gearup.hint.little,Two things at a time: pick the right one!,Deux choses à la fois : choisis la bonne!,每次两样东西：选对的那一个！,Little tier title hint
 # ── Gear Up: toasts ──
 gearup.toast.wrong_penalty,{0} (-{1}),{0} (-{1}),{0}（-{1}）,{0} = why text; {1} = points lost
@@ -29,11 +29,11 @@ gearup.toast.missing_one,"Wait, one important thing is missing! Look again.","At
 gearup.toast.missing_many,"Wait, {0} important things are missing! Look again.","Attends, il manque {0} choses importantes! Regarde encore.",等一下，还少{0}样重要的东西！再找找看。,{0} = count (2+)
 # ── Gear Up: results ──
 gearup.result.3,FULLY GEARED!,ÉQUIPEMENT COMPLET!,装备齐全！,
-gearup.result.2,ALMOST READY!,PRESQUE!,快好了！,
+gearup.result.2,ALMOST READY!,PRESQUE PRÊT!,快好了！,
 gearup.result.1,KEEP PRACTISING!,CONTINUE DE PRATIQUER!,继续练习！,
 gearup.remember.forgot_safety,Never ski without safety gear! You forgot: {0}.,Ne skie jamais sans ton équipement de sécurité! Tu as oublié : {0}.,没有安全装备千万不要滑雪！你忘了：{0}。,{0} = list of items
 gearup.remember.forgot_warm,Stay warm and dry! You forgot: {0}.,Reste au chaud et au sec! Tu as oublié : {0}.,要保暖、保持干爽！你忘了：{0}。,{0} = list of items
-gearup.remember.leave_out,All set! But leave these at home: {0}.,C'est prêt! Mais laisse ça à la maison : {0}.,准备好了！但这些要留在家里：{0}。,{0} = list of items
+gearup.remember.leave_out,All set! But leave these at home: {0}.,Tout est prêt! Mais laisse ça à la maison : {0}.,准备好了！但这些要留在家里：{0}。,{0} = list of items
 gearup.remember.all_good,"Safe and warm: helmet, goggles, gloves, boots, skis and warm layers!","En sécurité et au chaud : casque, lunettes de ski, gants, bottes de ski, skis et vêtements chauds!",又安全又暖和：头盔、滑雪镜、手套、滑雪靴、滑雪板和保暖衣服！,
 gearup.remember.also_warm, And to stay warm: {0}., Et pour rester au chaud : {0}.,还有保暖的：{0}。,leading space; appended to forgot_safety
 # ── Gear Up: items (name + why) ──
@@ -54,7 +54,7 @@ gear.hand_warmers.why,Hand warmers keep your fingers toasty.,Les chaufferettes g
 gear.ski_socks.name,Ski Socks,Bas de ski,滑雪袜,
 gear.ski_socks.why,Ski socks keep your feet warm and dry.,Les bas de ski gardent tes pieds au chaud et au sec.,滑雪袜让脚又暖和又干爽。,
 gear.skis.name,Skis,Skis,滑雪板,
-gear.skis.why,Skis! You can't ski without them.,Des skis! Tu ne peux pas skier sans eux.,滑雪板！没有滑雪板可没法滑雪。,
+gear.skis.why,Skis! You can't ski without them.,Tes skis! Tu ne peux pas skier sans ça.,滑雪板！没有滑雪板可没法滑雪。,
 gear.poles.name,Poles,Bâtons,雪杖,
 gear.poles.why,Poles help you balance and turn.,Les bâtons t'aident à garder l'équilibre et à tourner.,雪杖帮你保持平衡和转弯。,
 gear.neck_warmer.name,Neck Warmer,Cache-cou,围脖,
@@ -74,7 +74,7 @@ ui.ok,OK,OK,好,
 ui.close,CLOSE,FERMER,关闭,
 # ── instructor (1b) ──
 instructor.hello,Hi! I'm your ski instructor. Stay close to me!,Salut! Je suis ton moniteur de ski. Reste près de moi!,你好！我是你的滑雪教练。要跟紧我哦！,
-instructor.look,Look over here!,Regarde ici!,看这里！,
+instructor.look,Look over here!,Regarde par ici!,看这里！,
 instructor.good,Great choice!,Excellent choix!,选得好！,
 instructor.try_again,Let's try that again.,On essaie encore.,我们再试一次。,
 freeze.demo.question,What keeps your head safe?,Qu'est-ce qui protège ta tête?,什么能保护你的头？,dev scene question
@@ -89,7 +89,7 @@ parent.pin.create,Grown-up: choose a PIN ({0}–{1} digits),Adulte : choisissez 
 parent.pin.confirm,Type the same PIN again,Entrez le même NIP encore une fois,再输入一次相同的数字密码,
 parent.pin.wrong,Wrong PIN.,Mauvais NIP.,数字密码错误。,
 parent.pin.length,Use {0} to {1} digits.,Utilisez de {0} à {1} chiffres.,请使用{0}到{1}位数字。,{0} {1} = min/max digits
-parent.pin.mismatch,The PINs didn't match. Start again.,Les NIP ne sont pas pareils. Recommencez.,两次输入的数字密码不一样。请重来。,
+parent.pin.mismatch,The PINs didn't match. Start again.,Les NIP ne correspondent pas. Recommencez.,两次输入的数字密码不一样。请重来。,
 parent.pin.forgot,Forgot PIN?,NIP oublié?,忘记数字密码？,
 # ── settings (1b; parents only) ──
 settings.title,Settings,Réglages,设置,
@@ -139,32 +139,32 @@ cloud.create_help,Use a grown-up's email. Your account keeps the players' progre
 cloud.forgot_help,Type your account's email. We will send you a link to choose a new password.,Entrez le courriel de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.,请输入账号的邮箱，我们会发送链接，让你设置新密码。,
 cloud.email,Email,Courriel,邮箱,
 cloud.password,Password,Mot de passe,密码,
-cloud.password_again,Password again,Encore une fois,再输入一次,
-cloud.show,Show,Voir,显示,
-cloud.hide,Hide,Cacher,隐藏,
+cloud.password_again,Password again,Confirmer le mot de passe,再输入一次,
+cloud.show,Show,Afficher,显示,
+cloud.hide,Hide,Masquer,隐藏,
 cloud.new_here,New here? Create account,Nouveau? Créer un compte,没有账号？创建一个,
 cloud.have_account,I have an account,J'ai déjà un compte,我已有账号,
 cloud.back_to_sign_in,Back to sign in,Retour à la connexion,返回登录,
 cloud.send_reset,Email me a link,M'envoyer un lien,发送链接,
-cloud.reset_sent,"If that email has an account, a link is on its way. Check your inbox.","Si ce courriel a un compte, un lien est en route. Vérifiez votre boîte de réception.",如果这个邮箱有账号，链接已经发出，请查收邮件。,
+cloud.reset_sent,"If that email has an account, a link is on its way. Check your inbox.","Si un compte existe avec ce courriel, un lien est en route. Vérifiez votre boîte de réception.",如果这个邮箱有账号，链接已经发出，请查收邮件。,
 cloud.welcome,You're signed in!,Vous êtes connecté!,登录成功！,
-cloud.err.exists,That email already has an account. Sign in instead.,Ce courriel a déjà un compte. Connectez-vous plutôt.,这个邮箱已经有账号了，请直接登录。,
+cloud.err.exists,That email already has an account. Sign in instead.,Un compte existe déjà avec ce courriel. Connectez-vous plutôt.,这个邮箱已经有账号了，请直接登录。,
 cloud.err.wrong,Wrong email or password.,Courriel ou mot de passe incorrect.,邮箱或密码不对。,
 cloud.err.email,Please check the email address.,Vérifiez l'adresse courriel.,请检查邮箱地址。,
 cloud.err.weak,Please choose a stronger password.,Choisissez un mot de passe plus fort.,请换一个更安全的密码。,
 cloud.err.mismatch,The two passwords are not the same.,Les deux mots de passe sont différents.,两次输入的密码不一样。,
 cloud.err.too_many,Too many tries. Please wait a few minutes.,Trop d'essais. Attendez quelques minutes.,尝试次数太多，请等几分钟再试。,
 cloud.err.disabled,This account is turned off.,Ce compte est désactivé.,这个账号已停用。,
-cloud.err.network,No connection. Please check the internet.,Pas de connexion. Vérifiez Internet.,没有网络连接，请检查网络。,
+cloud.err.network,No connection. Please check the internet.,Pas de connexion. Vérifiez votre connexion Internet.,没有网络连接，请检查网络。,
 cloud.err.expired,Please sign in again.,Veuillez vous reconnecter.,请重新登录。,
 cloud.delete,Delete account,Supprimer le compte,删除账号,
 cloud.delete_ask,Delete your account?,Supprimer votre compte?,要删除账号吗？,first confirmation
-cloud.delete_help,This erases your account and its online backup. It cannot be undone. Players on this device stay.,Ceci efface votre compte et sa sauvegarde en ligne. C'est irréversible. Les joueurs sur cet appareil restent.,这会删除你的账号和在线备份，而且无法恢复。本设备上的玩家会保留。,
+cloud.delete_help,This erases your account and its online backup. It cannot be undone. Players on this device stay.,Ceci efface votre compte et sa sauvegarde en ligne. C'est irréversible. Les joueurs sur cet appareil sont conservés.,这会删除你的账号和在线备份，而且无法恢复。本设备上的玩家会保留。,
 cloud.delete_continue,Continue,Continuer,继续,
 cloud.delete_keep,Keep account,Garder le compte,保留账号,
 cloud.delete_sure,Are you really sure?,Êtes-vous vraiment sûr?,真的确定吗？,second confirmation
-cloud.delete_password,Type the password for {0} to delete the account forever.,Entrez le mot de passe de {0} pour supprimer le compte pour toujours.,请输入 {0} 的密码，永久删除账号。,{0} = email
-cloud.delete_forever,Delete forever,Supprimer pour toujours,永久删除,
+cloud.delete_password,Type the password for {0} to delete the account forever.,Entrez le mot de passe de {0} pour supprimer définitivement le compte.,请输入 {0} 的密码，永久删除账号。,{0} = email
+cloud.delete_forever,Delete forever,Supprimer définitivement,永久删除,
 cloud.delete_need_password,Type your password first.,Entrez d'abord votre mot de passe.,请先输入密码。,
 cloud.delete_wrong,Wrong password.,Mot de passe incorrect.,密码不对。,
 cloud.deleted,Your account was deleted.,Votre compte a été supprimé.,账号已删除。,
@@ -204,7 +204,7 @@ avatar.deer,Deer,Cerf,小鹿,
 lost.rule.default.name,Default: on a trail wait at the side; at the base tell the lift operator,"Par défaut : sur une piste, attendre sur le côté; en bas, aller voir le préposé au remonte-pente",默认：在雪道上就在路边等；在山脚就告诉缆车工作人员,
 lost.rule.default,"Tell a grown-up in uniform. On a trail, stop at the side, stay where you are and wait for your grown-up. At the bottom or a lift, tell the lift operator you're lost.","Parle à un adulte en uniforme. Sur une piste, arrête-toi sur le côté, ne bouge pas et attends ton adulte. En bas de la montagne ou au télésiège, dis à la personne qui s'occupe du télésiège que tu ne trouves plus ton adulte.",告诉穿制服的大人。在雪道上，停在路边，待着别动，等你的家人。在山脚或缆车旁，告诉缆车工作人员你走丢了。,needs ski-instructor review
 lost.rule.meeting_spot.name,Go to our family meeting spot,Aller à notre point de rencontre familial,去我们家的集合点,
-lost.rule.meeting_spot,"Tell a grown-up in uniform, then go to your family's meeting spot and wait there.","Parle à un adulte en uniforme, puis va au point de rencontre de ta famille et attends là.",告诉穿制服的大人，然后去你们家的集合点等着。,needs ski-instructor review
+lost.rule.meeting_spot,"Tell a grown-up in uniform, then go to your family's meeting spot and wait there.","Parle à un adulte en uniforme, puis va au point de rencontre de ta famille et attends là-bas.",告诉穿制服的大人，然后去你们家的集合点等着。,needs ski-instructor review
 # ── shared UI (1c) ──
 ui.map,MAP,CARTE,地图,
 ui.next_lesson,NEXT LESSON,LEÇON SUIVANTE,下一课,results card button
@@ -212,7 +212,7 @@ ui.grownups,Grown-ups,Adultes,家长,opens the parent gate
 ui.cancel,CANCEL,ANNULER,取消,
 ui.list_sep,", ",", ",、,separator between listed items
 # ── Gear Up: instructor lines (1c) ──
-gearup.coach.intro.big,Let's get ready to ski! Drag the right gear onto your skier. Careful: not everything belongs on the slopes!,On se prépare pour skier! Glisse le bon équipement sur ton personnage. Attention : tout ne va pas sur les pentes!,我们来准备滑雪吧！把对的装备拖到小滑雪者身上。小心：不是每样东西都能带上雪道！,needs ski-instructor review
+gearup.coach.intro.big,Let's get ready to ski! Drag the right gear onto your skier. Careful: not everything belongs on the slopes!,On se prépare pour skier! Glisse le bon équipement sur ton personnage. Attention : tout n'a pas sa place sur les pistes!,我们来准备滑雪吧！把对的装备拖到小滑雪者身上。小心：不是每样东西都能带上雪道！,needs ski-instructor review
 gearup.coach.intro.little,Let's get ready for skiing! Each time you'll see two things. Drag the right one onto your skier!,"On s'équipe pour skier! Chaque fois, tu vas voir deux choses. Glisse la bonne sur ton personnage!",我们准备好装备去滑雪吧！每次会出现两样东西，把对的那一个拖到小滑雪者身上！,needs ski-instructor review
 gearup.coach.try_other,Try the other one!,Essaie l'autre!,试试另一个！,Little tier: after a wrong pick the instructor points at the right card
 gearup.coach.missing_one,One important thing is still missing. Look again!,Il manque encore une chose importante. Regarde encore!,还少一样重要的东西。再看看！,
@@ -223,7 +223,7 @@ gearup.pair.ski_gloves,Which ones keep your hands warm and dry?,Lesquels gardent
 gearup.pair.snow_pants,Which pants keep you dry in the snow?,Quel pantalon te garde au sec dans la neige?,哪条裤子能挡雪又防水？,Little pair question
 gearup.pair.neck_warmer,Which one keeps your neck warm and safe on the lift?,Lequel garde ton cou au chaud et sans danger dans le télésiège?,哪一个能让脖子暖和，坐缆车也安全？,Little pair question
 # ── boot screen (1c) ──
-boot.title,Ski Safety Adventure,Aventure à ski en sécurité,安全滑雪大冒险,game title (English shows the logo picture instead)
+boot.title,Ski Safety Adventure,Mission ski en sécurité,安全滑雪大冒险,game title (English shows the logo picture instead)
 boot.who,Who's skiing?,Qui fait du ski?,谁来滑雪？,
 boot.start,LET'S GO!,ON Y VA!,出发！,start tap also unlocks voice and tilt
 boot.first_time,Grown-ups: tap + to add the first player,Les adultes : touchez + pour ajouter le premier joueur,请家长点 + 添加第一个玩家,
@@ -241,7 +241,7 @@ map.soon,Soon,Bientôt,敬请期待,locked lesson spot
 map.switch_player,Switch player,Changer de joueur,切换玩家,
 lesson.gearup.name,Gear Up,On s'équipe,穿好装备,
 lesson.falling.name,Fall & Get Up,Tomber et se relever,摔倒了怎么办,
-lesson.lift_on.name,On the Lift,Monter au télésiège,坐上缆车,
+lesson.lift_on.name,On the Lift,Prendre le télésiège,坐上缆车,
 lesson.lift_off.name,Off the Lift,Descendre du télésiège,下缆车,
 lesson.slope.name,Slope Smart,Sur la piste,雪道安全,
 lesson.help.name,Help!,À l'aide!,求助！,
@@ -258,9 +258,9 @@ falling.step.sit.little,Sit down to the side. Tap the glowing snow beside you.,A
 falling.step.sit.big,You're falling! Which way do you sit down?,Tu tombes! De quel côté tu t'assois?,你要摔倒了！往哪边坐下？,
 falling.step.push.little,Put your hands in the snow by your uphill hip and push up. Tap the glowing snow!,"Mets tes mains dans la neige près de ta hanche, du côté du haut, et pousse. Touche la neige qui brille!",把手放在雪上，在身体旁边、坡上方的那一边。用力撑起来。点一点发光的雪！,needs ski-instructor review
 falling.step.push.big,Time to get up. Where do your hands go?,C'est le temps de te relever. Où vont tes mains?,该站起来了。你的手放在哪里？,
-falling.step.aside.little,"Now move to the side of the trail, out of the way. Tap the glowing spot.","Maintenant, va sur le côté de la piste, à l'écart. Touche l'endroit qui brille.",现在移到雪道边上，别挡路。点一点发光的地方。,needs ski-instructor review
+falling.step.aside.little,"Now move to the side of the trail, out of the way. Tap the glowing spot.","Maintenant, va sur le côté de la piste. Touche l'endroit qui brille.",现在移到雪道边上，别挡路。点一点发光的地方。,needs ski-instructor review
 falling.step.aside.big,All set! Where do you go now?,Tout est prêt! Où vas-tu maintenant?,准备好了！现在去哪里？,
-falling.ask.skis,Which way should your skis point?,Dans quelle direction tes skis doivent-ils pointer?,你的滑雪板应该朝哪个方向？,Big freeze-and-choose question
+falling.ask.skis,Which way should your skis point?,De quel côté doivent aller tes skis?,你的滑雪板应该朝哪个方向？,Big freeze-and-choose question
 falling.opt.across_below,"Skis across, below me","Skis en travers, plus bas que moi",滑雪板横着，在我下方,tile label
 falling.opt.across_above,"Skis across, above me","Skis en travers, au-dessus de moi",滑雪板横着，在我上方,tile label
 falling.opt.downhill,Skis pointing downhill,Skis vers le bas de la pente,滑雪板朝坡下,tile label
@@ -287,20 +287,20 @@ falling.coach.finale.alt2,"You did it! Sit to the side, skis across below you, p
 falling.result.3,GREAT GETTING UP!,"DEBOUT, BRAVO!",站起来真棒！,
 falling.result.2,ALMOST THERE!,PRESQUE!,差一点点！,
 falling.result.1,KEEP PRACTISING!,CONTINUE DE PRATIQUER!,继续练习！,
-falling.remember.all_good,"Sit to the side, skis across the hill below you, push up, lay a lost ski above you and step in, then move to the side.","Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever. Mets le ski perdu au-dessus de toi et chausse-le. Puis va sur le côté.",往旁边坐，滑雪板横在下方，撑起来，掉了的滑雪板放在上方穿好，再移到路边。,needs ski-instructor review
+falling.remember.all_good,"Sit to the side, skis across the hill below you, push up, lay a lost ski above you and step in, then move to the side.","Assieds-toi sur le côté, les skis en travers plus bas que toi. Pousse pour te relever. Mets le ski perdu au-dessus de toi et remets ton pied dedans. Puis va sur le côté.",往旁边坐，滑雪板横在下方，撑起来，掉了的滑雪板放在上方穿好，再移到路边。,needs ski-instructor review
 # ── Falling: picture choices (lesson 2) ──
 falling.ask.sit,Quick! What should you do?,Vite! Qu'est-ce que tu dois faire?,快！你应该怎么做？,picture choice question
 falling.opt.stay_standing,Try to stay standing,Essayer de rester debout,拼命站稳,tile label
 falling.opt.sit_back,Sit back on the skis,S'asseoir sur l'arrière des skis,往后坐在滑雪板上,tile label
 falling.opt.crossed,Skis crossed,Skis croisés,滑雪板交叉,tile label
-falling.wrong.stay_standing,Fighting to stay up makes you fall harder. Sit down gently to the side.,"Forcer pour rester debout, ça fait tomber plus fort. Assieds-toi doucement sur le côté.",拼命站稳反而会摔得更重。轻轻地往旁边坐下。,needs ski-instructor review
+falling.wrong.stay_standing,Fighting to stay up makes you fall harder. Sit down gently to the side.,"Si tu essaies de rester debout, tu tombes plus fort. Assieds-toi doucement sur le côté.",拼命站稳反而会摔得更重。轻轻地往旁边坐下。,needs ski-instructor review
 falling.wrong.sit_back,Sitting back on your skis makes them slide away. Sit down to the side.,"Si tu t'assois sur l'arrière des skis, ils glissent. Assieds-toi sur le côté.",往后坐在滑雪板上，滑雪板会滑走。往旁边坐下。,needs ski-instructor review
-falling.wrong.crossed,"Crossed skis get tangled. Put them side by side, across the hill below you.","Des skis croisés s'emmêlent. Mets-les côte à côte, en travers, plus bas que toi.",滑雪板交叉会缠在一起。把它们并排横放在你下方。,needs ski-instructor review
+falling.wrong.crossed,"Crossed skis get tangled. Put them side by side, across the hill below you.","Des skis croisés se coincent. Mets-les côte à côte, en travers, plus bas que toi.",滑雪板交叉会缠在一起。把它们并排横放在你下方。,needs ski-instructor review
 # ── Falling: a ski came off, put it back on (lesson 2) ──
 falling.coach.ski_off,"Oops, a ski came off! We'll put it back on once you're up.","Oups, tu as perdu un ski! On va le remettre quand tu seras debout.",哎呀，掉了一只滑雪板！站起来以后我们再把它穿上。,needs ski-instructor review
 falling.coach.feet_below,"Both skis came off! First turn your feet across the hill, below you.","Tu as perdu tes deux skis! D'abord, tourne tes pieds en travers de la pente, plus bas que toi.",两只滑雪板都掉了！先把脚横过来，放在你下方的坡上。,needs ski-instructor review
 falling.ask.ski_one,Where does your first ski go?,Où va ton premier ski?,第一只滑雪板放在哪里？,picture choice question
-falling.ask.ski_two,Where do you put your loose ski?,Où mets-tu le ski qui s'est détaché?,掉下来的滑雪板要放在哪里？,picture choice question
+falling.ask.ski_two,Where do you put your loose ski?,Où mets-tu le ski que tu as perdu?,掉下来的滑雪板要放在哪里？,picture choice question
 falling.opt.first_across,"Across, under my downhill foot","En travers, sous mon pied du bas",横着，放在下方那只脚底下,tile label
 falling.opt.first_downhill,Pointing downhill,Vers le bas de la pente,朝坡下,tile label
 falling.opt.first_uphill,Pointing uphill,Vers le haut de la pente,朝坡上,tile label
@@ -309,29 +309,29 @@ falling.opt.loose_above,"Above me, across the hill","Au-dessus de moi, en traver
 falling.opt.loose_below,Below my other ski,Plus bas que mon autre ski,在另一只滑雪板下方,tile label
 falling.opt.loose_downhill,Pointing downhill,Vers le bas de la pente,朝坡下,tile label
 falling.opt.loose_crossed,Across my other ski,Par-dessus mon autre ski,压在另一只滑雪板上,tile label
-falling.opt.step_in_one,Step into the ski,Chausser le ski,穿上滑雪板,world target
-falling.opt.step_in_two,Step into the ski,Chausser le ski,穿上滑雪板,world target
+falling.opt.step_in_one,Step into the ski,Mettre le ski,穿上滑雪板,world target
+falling.opt.step_in_two,Step into the ski,Mettre le ski,穿上滑雪板,world target
 falling.wrong.first_downhill,A ski pointing downhill slides away. Put it across the hill.,Un ski qui pointe vers le bas glisse tout seul. Mets-le en travers de la pente.,朝坡下的滑雪板会自己滑走。把它横放在坡上。,needs ski-instructor review
 falling.wrong.first_uphill,A ski pointing uphill slides backwards. Put it across the hill.,Un ski qui pointe vers le haut glisse vers l'arrière. Mets-le en travers de la pente.,朝坡上的滑雪板会往后滑。把它横放在坡上。,needs ski-instructor review
 falling.wrong.first_above,"Start with your downhill foot. The first ski goes below, the second one above it.","Commence par ton pied du bas. Le premier ski va plus bas, le deuxième au-dessus de lui.",先从坡下那只脚开始。第一只滑雪板放在下方，第二只放在它的上方。,needs ski-instructor review
-falling.wrong.loose_below,"If it's below you, you have to step down onto it, and you might slide. Put it above you, across the hill.","S'il est plus bas que toi, tu dois descendre dessus et tu pourrais glisser. Mets-le au-dessus de toi, en travers.",放在下方的话，你就要往下踩，可能会滑倒。把它横放在你上方。,needs ski-instructor review
+falling.wrong.loose_below,"If it's below you, you have to step down onto it, and you might slide. Put it above you, across the hill.","S'il est plus bas que toi, tu dois descendre pour le mettre et tu pourrais glisser. Mets-le au-dessus de toi, en travers.",放在下方的话，你就要往下踩，可能会滑倒。把它横放在你上方。,needs ski-instructor review
 falling.wrong.loose_downhill,"Pointing downhill, it slides away. Put it above you, across the hill.","Vers le bas, il glisse tout seul. Mets-le au-dessus de toi, en travers.",朝坡下它会滑走。把它横放在你上方。,needs ski-instructor review
-falling.wrong.loose_crossed,"Crossed skis get tangled. Put it above you, side by side.","Des skis croisés s'emmêlent. Mets-le au-dessus de toi, côte à côte.",滑雪板交叉会缠在一起。把它横放在你上方，和另一只并排。,needs ski-instructor review
-falling.wrong.step_in_one,"Step into your ski: toe in, then heel down.","Chausse ton ski : mets la pointe de ta botte, puis appuie avec le talon.",踩进滑雪板：先放脚尖，再踩下脚跟。,needs ski-instructor review
-falling.wrong.step_in_two,"Step into your ski: toe in, then heel down.","Chausse ton ski : mets la pointe de ta botte, puis appuie avec le talon.",踩进滑雪板：先放脚尖，再踩下脚跟。,needs ski-instructor review
-falling.step.step_in_one.little,"Step into your ski: toe in, then heel down! Tap your ski.","Chausse ton ski : mets la pointe de ta botte, puis appuie avec le talon! Touche ton ski.",踩进滑雪板：先放脚尖，再踩下脚跟！点一点你的滑雪板。,needs ski-instructor review
-falling.step.step_in_one.big,"Now toe in, then press your heel down.","Maintenant, la pointe de la botte d'abord, puis appuie avec le talon.",现在先放脚尖，再踩下脚跟。,needs ski-instructor review
-falling.step.step_in_two.little,"Stand on the ski that's still on. Now step into the other one: toe in, heel down! Tap your ski.","Tiens-toi sur le ski qui est encore à ton pied. Maintenant, chausse l'autre : mets la pointe de ta botte, puis appuie avec le talon! Touche ton ski.",站在没掉的那只滑雪板上。现在踩进另一只：先放脚尖，再踩下脚跟！点一点你的滑雪板。,needs ski-instructor review
-falling.step.step_in_two.big,"Stand on your downhill ski. Toe in, then heel down.","Tiens-toi sur ton ski du bas. Mets la pointe de ta botte, puis appuie avec le talon.",站在坡下那只滑雪板上。先放脚尖，再踩下脚跟。,needs ski-instructor review
+falling.wrong.loose_crossed,"Crossed skis get tangled. Put it above you, side by side.","Des skis croisés se coincent. Mets-le au-dessus de toi, à côté de l'autre.",滑雪板交叉会缠在一起。把它横放在你上方，和另一只并排。,needs ski-instructor review
+falling.wrong.step_in_one,"Step into your ski: toe in, then heel down.","Mets ton ski : le bout de ta botte d'abord, puis appuie avec le talon.",踩进滑雪板：先放脚尖，再踩下脚跟。,needs ski-instructor review
+falling.wrong.step_in_two,"Step into your ski: toe in, then heel down.","Mets ton ski : le bout de ta botte d'abord, puis appuie avec le talon.",踩进滑雪板：先放脚尖，再踩下脚跟。,needs ski-instructor review
+falling.step.step_in_one.little,"Step into your ski: toe in, then heel down! Tap your ski.","Mets ton ski : le bout de ta botte d'abord, puis appuie avec le talon! Touche ton ski.",踩进滑雪板：先放脚尖，再踩下脚跟！点一点你的滑雪板。,needs ski-instructor review
+falling.step.step_in_one.big,"Now toe in, then press your heel down.","Maintenant, mets le bout de ta botte dans le ski, puis appuie avec le talon.",现在先放脚尖，再踩下脚跟。,needs ski-instructor review
+falling.step.step_in_two.little,"Stand on the ski that's still on. Now step into the other one: toe in, heel down! Tap your ski.","Tiens-toi sur le ski qui est encore à ton pied. Maintenant, mets l'autre : le bout de ta botte d'abord, puis appuie avec le talon! Touche ton ski.",站在没掉的那只滑雪板上。现在踩进另一只：先放脚尖，再踩下脚跟！点一点你的滑雪板。,needs ski-instructor review
+falling.step.step_in_two.big,"Stand on your downhill ski. Toe in, then heel down.","Tiens-toi sur ton ski du bas. Mets le bout de ta botte dans le ski, puis appuie avec le talon.",站在坡下那只滑雪板上。先放脚尖，再踩下脚跟。,needs ski-instructor review
 falling.good.ski_one,"Across the hill, so it won't slide.","En travers de la pente, comme ça il ne glisse pas.",横着放，这样就不会滑。,
-falling.good.step_in_one,Click! One ski on.,Clic! Le premier ski est chaussé.,咔嗒！穿好一只了。,
+falling.good.step_in_one,Click! One ski on.,Clic! Un ski de mis!,咔嗒！穿好一只了。,
 falling.good.ski_two,Above you and across the hill. Perfect.,Au-dessus de toi et en travers. Parfait.,在你上方，横着放。放得真好。,
 falling.good.ski_two.alt1,Above you and across the hill. Great.,Au-dessus de toi et en travers. Super.,在你上方，横着放。太好了。,random alternate of falling.good.ski_two
 falling.good.ski_two.alt2,Above you and across the hill. Well done.,Au-dessus de toi et en travers. Bien joué.,在你上方，横着放。做得好。,random alternate of falling.good.ski_two
-falling.good.step_in_two,Click! Your skis are back on.,Clic! Tes skis sont chaussés.,咔嗒！滑雪板都穿好了。,
-falling.step.clear_boot_one.little,"First knock the snow off your boot, so the ski clicks on. Tap your boot!","D'abord, fais tomber la neige de ta botte pour que le ski s'enclenche. Touche ta botte!",先把滑雪靴上的雪敲掉，滑雪板才能扣上。点一点你的靴子！,needs ski-instructor review
-falling.step.clear_boot_one.big,"Knock the snow off your boot first, so the binding can click.","Fais d'abord tomber la neige de ta botte, pour que la fixation s'enclenche.",先把滑雪靴上的雪敲掉，固定器才能扣上。,needs ski-instructor review
-falling.step.clear_boot_two.little,"Knock the snow off your boot, so the ski clicks on. Tap your boot!",Fais tomber la neige de ta botte pour que le ski s'enclenche. Touche ta botte!,把靴子上的雪敲掉，滑雪板才能扣上。点一点你的靴子！,needs ski-instructor review
+falling.good.step_in_two,Click! Your skis are back on.,Clic! Tes skis sont remis.,咔嗒！滑雪板都穿好了。,
+falling.step.clear_boot_one.little,"First knock the snow off your boot, so the ski clicks on. Tap your boot!","D'abord, fais tomber la neige de ta botte pour que le ski fasse clic. Touche ta botte!",先把滑雪靴上的雪敲掉，滑雪板才能扣上。点一点你的靴子！,needs ski-instructor review
+falling.step.clear_boot_one.big,"Knock the snow off your boot first, so the binding can click.","Fais d'abord tomber la neige de ta botte, pour que le ski fasse clic.",先把滑雪靴上的雪敲掉，固定器才能扣上。,needs ski-instructor review
+falling.step.clear_boot_two.little,"Knock the snow off your boot, so the ski clicks on. Tap your boot!",Fais tomber la neige de ta botte pour que le ski fasse clic. Touche ta botte!,把靴子上的雪敲掉，滑雪板才能扣上。点一点你的靴子！,needs ski-instructor review
 falling.step.clear_boot_two.big,Knock the snow off this boot too.,Fais tomber la neige de cette botte aussi.,这只靴子上的雪也要敲掉。,needs ski-instructor review
 falling.good.clear_boot_one,Snow's off!,Plus de neige!,雪敲掉了！,
 falling.good.clear_boot_two,Snow's off!,Plus de neige!,雪敲掉了！,
@@ -342,10 +342,10 @@ falling.wrong.clear_boot_two,Knock the snow off your boot first.,Fais d'abord to
 falling.wrong.first_across,"Put your first ski across the hill, under your downhill foot.","Mets ton premier ski en travers de la pente, sous ton pied du bas.",把第一只滑雪板横过来，放在下方那只脚底下。,needs ski-instructor review
 falling.wrong.loose_above,"Put your loose ski above you, across the hill.","Mets ton ski au-dessus de toi, en travers de la pente.",把掉的滑雪板横放在你上方。,needs ski-instructor review
 # Lesson 3: Getting on the lift (lift_on). Drafts: fr and zh-Hans need a native check; coaching lines need ski-instructor review.
-lift_on.title,Getting on the lift,Monter au télésiège,坐上缆车,
+lift_on.title,Getting on the lift,Prendre le télésiège,坐上缆车,
 lift_on.tip.1.little,Give your poles to your instructor.,Donne tes bâtons à ton moniteur.,把雪杖交给教练。,Little title tip
-lift_on.tip.1.big,Hold both poles in one hand.,Tiens tes deux bâtons dans une main.,两根雪杖拿在一只手里。,Big title tip
-lift_on.tip.2,Look back and watch the chair come.,Regarde derrière toi et surveille la chaise qui arrive.,回头看，看着吊椅过来。,
+lift_on.tip.1.big,Hold both poles in one hand.,Tiens tes deux bâtons dans une seule main.,两根雪杖拿在一只手里。,Big title tip
+lift_on.tip.2,Look back and watch the chair come.,Tourne la tête et regarde la chaise arriver.,回头看，看着吊椅过来。,
 lift_on.tip.3,"Sit when it touches your legs, then bar down.","Assieds-toi quand elle touche tes jambes, puis baisse la barre.",吊椅碰到腿就坐下，然后放下安全杆。,
 lift_on.hint,"Think first, then tap the right thing!","Réfléchis d'abord, puis touche la bonne chose!",先想一想，再点对的东西！,
 lift_on.hint.little,Tap the glowing things to help!,Touche ce qui brille pour aider!,点一点发光的东西来帮忙！,Little tier title hint
@@ -358,13 +358,13 @@ lift_on.good.line.little,"Nice work! Slide onto the red line and turn around, yo
 lift_on.good.line.little.alt1,"Great! Slide onto the red line and turn around, your back to the next chair.","Super! Glisse sur la ligne rouge et tourne-toi, dos à la prochaine chaise.",太好了！滑到红线上，转过身，背对下一把吊椅。,random alternate of lift_on.good.line.little
 lift_on.good.line.little.alt2,"That's it! Slide onto the red line and turn around, your back to the next chair.","C'est ça! Glisse sur la ligne rouge et tourne-toi, dos à la prochaine chaise.",就是这样！滑到红线上，转过身，背对下一把吊椅。,random alternate of lift_on.good.line.little
 lift_on.good.line.big,"Exactly, the chair went by! Slide in and turn, your back to the next chair.","Exactement, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise.",没错，吊椅过去了！滑到红线上，转过身，背对下一把吊椅。,needs ski-instructor review
-lift_on.good.line.big.alt1,"Good timing, the chair went by! Slide in and turn, your back to the next chair.","Bien attendu, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise.",等得好，吊椅过去了！滑到红线上，转过身，背对下一把吊椅。,random alternate of lift_on.good.line.big
+lift_on.good.line.big.alt1,"Good timing, the chair went by! Slide in and turn, your back to the next chair.","Tu as bien attendu, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise.",等得好，吊椅过去了！滑到红线上，转过身，背对下一把吊椅。,random alternate of lift_on.good.line.big
 lift_on.good.line.big.alt2,"Right, the chair went by! Slide in and turn, your back to the next chair.","C'est ça, la chaise est passée! Glisse et tourne-toi, dos à la prochaine chaise.",对了，吊椅过去了！滑到红线上，转过身，背对下一把吊椅。,random alternate of lift_on.good.line.big
 lift_on.step.poles.little,Give me your poles. Tap the glowing poles!,Donne-moi tes bâtons. Touche les bâtons qui brillent!,把雪杖给我。点一点雪杖！,needs ski-instructor review
-lift_on.step.poles.big,How do you hold your poles to get on the lift?,Comment tiens-tu tes bâtons pour monter au télésiège?,上缆车时雪杖怎么拿？,
+lift_on.step.poles.big,How do you hold your poles to get on the lift?,Comment tiens-tu tes bâtons pour prendre le télésiège?,上缆车时雪杖怎么拿？,
 lift_on.ask.poles,How should you hold your poles?,Comment dois-tu tenir tes bâtons?,雪杖应该怎么拿？,Big freeze-and-choose question
-lift_on.opt.one_hand,Both poles in one hand,Les deux bâtons dans une main,两根雪杖拿在一只手里,
-lift_on.opt.straps_on,Straps on my wrists,Les dragonnes aux poignets,腕带套在手腕上,
+lift_on.opt.one_hand,Both poles in one hand,Les deux bâtons dans une seule main,两根雪杖拿在一只手里,
+lift_on.opt.straps_on,Straps on my wrists,Les sangles aux poignets,腕带套在手腕上,
 lift_on.opt.drag_poles,Dragging behind me,Traînés derrière moi,拖在身后,
 lift_on.opt.poles_up,Up in the air,En l'air,举在空中,
 lift_on.ask.warn,The bar is about to come down. What do you do first?,La barre va descendre. Que fais-tu d'abord?,安全杆要放下来了。你先做什么？,Big freeze-and-choose question; needs ski-instructor review
@@ -372,9 +372,9 @@ lift_on.opt.warn,Say: bar coming down!,Dire : la barre descend!,说：安全杆�
 lift_on.opt.bar_early,Pull the bar right away,Baisser la barre tout de suite,马上拉下安全杆,
 lift_on.opt.lean_reach,Lean forward to grab it,Se pencher pour l'attraper,身子往前倾去抓,
 lift_on.opt.stand_reach,Stand up to reach it,Se lever pour l'atteindre,站起来去够,
-lift_on.wrong.straps_on,Straps on your wrists can catch on the chair. Take them off and hold both poles in one hand.,Les dragonnes aux poignets peuvent rester accrochées à la chaise. Enlève-les et tiens les deux bâtons dans une main.,腕带套在手腕上会被吊椅勾住。取下来，两根雪杖拿在一只手里。,needs ski-instructor review
-lift_on.wrong.drag_poles,Poles dragging behind you can get caught. Hold both poles in one hand.,Des bâtons qui traînent peuvent rester coincés. Tiens les deux bâtons dans une main.,拖在身后的雪杖会被卡住。两根雪杖拿在一只手里。,
-lift_on.wrong.poles_up,Poles up in the air can poke someone. Hold both poles in one hand.,Des bâtons en l'air peuvent piquer quelqu'un. Tiens les deux bâtons dans une main.,举在空中的雪杖会戳到别人。两根雪杖拿在一只手里。,
+lift_on.wrong.straps_on,Straps on your wrists can catch on the chair. Take them off and hold both poles in one hand.,Les sangles aux poignets peuvent rester accrochées à la chaise. Enlève-les et tiens les deux bâtons dans une seule main.,腕带套在手腕上会被吊椅勾住。取下来，两根雪杖拿在一只手里。,needs ski-instructor review
+lift_on.wrong.drag_poles,Poles dragging behind you can get caught. Hold both poles in one hand.,Des bâtons qui traînent peuvent rester coincés. Tiens les deux bâtons dans une seule main.,拖在身后的雪杖会被卡住。两根雪杖拿在一只手里。,
+lift_on.wrong.poles_up,Poles up in the air can poke someone. Hold both poles in one hand.,Des bâtons en l'air peuvent piquer quelqu'un. Tiens les deux bâtons dans une seule main.,举在空中的雪杖会戳到别人。两根雪杖拿在一只手里。,
 lift_on.good.poles.little,Thank you! Now your hands are free.,Merci! Maintenant tes mains sont libres.,谢谢！现在你的手空出来了。,
 lift_on.good.poles.big,"Smart! Poles in one hand, the other hand is free.","Bonne idée! Les bâtons dans une main, l'autre main est libre.",真聪明！雪杖在一只手里，另一只手空着。,
 lift_on.good.poles.big.alt1,"Good thinking! Poles in one hand, the other hand is free.","Bien pensé! Les bâtons dans une main, l'autre main est libre.",想得真周到！雪杖在一只手里，另一只手空着。,random alternate of lift_on.good.poles.big
@@ -385,9 +385,9 @@ lift_on.step.look.big,Your chair is next. Look back for it and tap it!,Ta chaise
 lift_on.good.look.little,That's it! Watch the chair come.,C'est ça! Regarde la chaise arriver.,对了！看着吊椅过来。,
 lift_on.good.look.little.alt1,Good job! Watch the chair come.,Bravo! Regarde la chaise arriver.,做得好！看着吊椅过来。,random alternate of lift_on.good.look.little
 lift_on.good.look.little.alt2,Yes! Watch the chair come.,Oui! Regarde la chaise arriver.,就是这样！看着吊椅过来。,random alternate of lift_on.good.look.little
-lift_on.good.look.big,Good eye! Keep watching the chair come.,Bien vu! Continue de surveiller la chaise.,好眼力！继续看着吊椅过来。,
-lift_on.good.look.big.alt1,Nice! Keep watching the chair come.,Bien! Continue de surveiller la chaise.,不错！继续看着吊椅过来。,random alternate of lift_on.good.look.big
-lift_on.good.look.big.alt2,Smart move! Keep watching the chair come.,Bonne idée! Continue de surveiller la chaise.,真聪明！继续看着吊椅过来。,random alternate of lift_on.good.look.big
+lift_on.good.look.big,Good eye! Keep watching the chair come.,Bien vu! Continue de regarder la chaise.,好眼力！继续看着吊椅过来。,
+lift_on.good.look.big.alt1,Nice! Keep watching the chair come.,Bien! Continue de regarder la chaise.,不错！继续看着吊椅过来。,random alternate of lift_on.good.look.big
+lift_on.good.look.big.alt2,Smart move! Keep watching the chair come.,Bonne idée! Continue de regarder la chaise.,真聪明！继续看着吊椅过来。,random alternate of lift_on.good.look.big
 lift_on.step.sit.little,"Wait for it... when the chair touches the back of your legs, tap the chair to sit.","Attends... quand la chaise touche l'arrière de tes jambes, touche la chaise pour t'asseoir.",等一等……吊椅碰到你的腿后面，再点一点吊椅坐下。,needs ski-instructor review
 lift_on.step.sit.big,Tap the chair to sit at just the right moment!,Touche la chaise pour t'asseoir au bon moment!,看准时机，点一点吊椅坐下！,
 lift_on.coach.sit_now,The chair is touching your legs. Tap the chair and sit down!,La chaise touche tes jambes. Touche la chaise et assieds-toi!,吊椅碰到你的腿了。点一点吊椅，坐下！,
@@ -400,27 +400,27 @@ lift_on.good.sit.little.alt1,Hooray! Sit all the way back.,Hourra! Assieds-toi b
 lift_on.good.sit.little.alt2,You did it! Sit all the way back.,Bravo! Assieds-toi bien au fond.,你做到了！往后坐好。,random alternate of lift_on.good.sit.little
 lift_on.good.sit.big,Nice and smooth! Sit all the way back.,Tout en douceur! Assieds-toi bien au fond.,坐得稳稳的！往后坐好。,
 lift_on.good.sit.big.alt1,Good! Sit all the way back.,C'est ça! Assieds-toi bien au fond.,很好！往后坐好。,random alternate of lift_on.good.sit.big
-lift_on.good.sit.big.alt2,Nicely done! Sit all the way back.,Bien fait! Assieds-toi bien au fond.,做得好！往后坐好。,random alternate of lift_on.good.sit.big
+lift_on.good.sit.big.alt2,Nicely done! Sit all the way back.,Beau travail! Assieds-toi bien au fond.,做得好！往后坐好。,random alternate of lift_on.good.sit.big
 lift_on.step.warn.big,Time for the safety bar. What comes first?,C'est le temps de baisser la barre de sécurité. Qu'est-ce qu'on fait d'abord?,该放安全杆了。先做什么？,
-lift_on.good.warn.big,"Bar coming down! Now everyone knows, so heads and hands stay clear.","La barre descend! Comme ça, tout le monde le sait et garde la tête et les mains à l'abri.",安全杆要放下来啦！大家都知道了，头和手都会避开。,
+lift_on.good.warn.big,"Bar coming down! Now everyone knows, so heads and hands stay clear.","La barre descend! Comme ça, tout le monde le sait et fait attention à sa tête et à ses mains.",安全杆要放下来啦！大家都知道了，头和手都会避开。,
 lift_on.wrong.bar_early,Wait! First say: bar coming down. Then nobody gets bumped.,"Attends! Dis d'abord : la barre descend! Comme ça, personne ne se fait cogner.",等一下！先说：安全杆要放下来啦！这样谁都不会被撞到。,
 lift_on.wrong.lean_reach,Stay sitting back! Leaning forward on a chair can make you slip off.,"Reste bien au fond du siège! Si tu te penches en avant, tu peux glisser du siège.",往后坐好！在吊椅上身子往前倾，可能会滑下去。,needs ski-instructor review
 lift_on.wrong.stand_reach,"Never stand up on the chair! Stay seated, then say: bar coming down.","Ne te lève jamais sur la chaise! Reste bien au fond du siège, puis dis : la barre descend!",千万不要在吊椅上站起来！坐好，然后说：安全杆要放下来啦！,needs ski-instructor review
 lift_on.step.bar.little,Time for the safety bar. Tap the glowing bar!,C'est le temps de baisser la barre de sécurité. Touche la barre qui brille!,该放安全杆了。点一点发光的安全杆！,
 lift_on.step.bar.big,Now lower the bar. Tap it!,Maintenant baisse la barre. Touche-la!,现在放下安全杆。点一点它！,
-lift_on.good.bar.little,"Bar coming down, everyone! There, sit back and hold on.","La barre descend, tout le monde! Voilà, assieds-toi au fond et tiens-toi.",大家注意，安全杆要放下来啦！好了，往后坐，扶好。,needs ski-instructor review
-lift_on.good.bar.big,Bar down. Sit back and hold on.,"Barre baissée. Assieds-toi au fond, et tiens-toi.",安全杆放好了。往后坐，扶好。,
+lift_on.good.bar.little,"Bar coming down, everyone! There, sit back and hold on.","La barre descend, tout le monde! Voilà, assieds-toi bien au fond et tiens-toi bien.",大家注意，安全杆要放下来啦！好了，往后坐，扶好。,needs ski-instructor review
+lift_on.good.bar.big,Bar down. Sit back and hold on.,"Barre baissée. Assieds-toi bien au fond et tiens-toi bien.",安全杆放好了。往后坐，扶好。,
 lift_on.coach.finale,"You did it! Look back, sit when the chair touches your legs, then lower the bar.","Bravo! Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, puis baisse la barre.",你做到了！回头看，吊椅碰到腿就坐下，然后放下安全杆。,needs ski-instructor review
 lift_on.coach.finale.alt1,"Great job! Look back, sit when the chair touches your legs, then lower the bar.","Super! Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, puis baisse la barre.",做得好！回头看，吊椅碰到腿就坐下，然后放下安全杆。,random alternate of lift_on.coach.finale
 lift_on.coach.finale.alt2,"Awesome! Look back, sit when the chair touches your legs, then lower the bar.","Génial! Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, puis baisse la barre.",太棒了！回头看，吊椅碰到腿就坐下，然后放下安全杆。,random alternate of lift_on.coach.finale
-lift_on.result.3,READY TO RIDE!,TU SAIS MONTER!,可以坐缆车啦！,
+lift_on.result.3,READY TO RIDE!,EN ROUTE!,可以坐缆车啦！,
 lift_on.result.2,ALMOST THERE!,PRESQUE!,差一点点！,
 lift_on.result.1,KEEP PRACTISING!,CONTINUE DE PRATIQUER!,继续练习！,
-lift_on.remember.all_good,"Look back, sit when the chair touches your legs, warn everyone that the bar is coming down, then lower it.","Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, avertis tout le monde que la barre descend, puis baisse-la.",回头看，吊椅碰到腿就坐下，提醒大家安全杆要放下来了，再放下安全杆。,
+lift_on.remember.all_good,"Look back, sit when the chair touches your legs, warn everyone that the bar is coming down, then lower it.","Regarde derrière toi, assieds-toi quand la chaise touche tes jambes, dis à tout le monde que la barre descend, puis baisse-la.",回头看，吊椅碰到腿就坐下，提醒大家安全杆要放下来了，再放下安全杆。,
 lift_on.sign.load,LOAD HERE,EMBARQUEMENT,在此上缆车,3D sign at the load line
 lift_on.sign.wait,WAIT HERE,ATTENDEZ ICI,在此等候,3D sign at the wait line
 lift_off.title,Getting off the lift,Descendre du télésiège,下缆车,
-lift_off.tip.1.little,Bar up when your instructor says.,Lève la barre quand ton moniteur le dit.,教练说可以了，再抬起安全杆。,Little title tip
+lift_off.tip.1.little,Bar up when your instructor says.,Lève la barre quand ton moniteur te le dit.,教练说可以了，再抬起安全杆。,Little title tip
 lift_off.tip.1.big,Bar up when you reach the sign.,Lève la barre quand tu arrives au panneau.,到了牌子再抬起安全杆。,Big title tip
 lift_off.tip.2,Stand up when your skis touch the ramp.,Lève-toi quand tes skis touchent la rampe.,滑雪板碰到坡道再站起来。,
 lift_off.tip.3,"Glide down, then move to the side.","Glisse, puis va sur le côté.",滑下去，然后移到旁边。,
@@ -428,9 +428,9 @@ lift_off.hint,"Think first, then tap the right thing!","Réfléchis d'abord, pui
 lift_off.hint.little,Tap the glowing things to help!,Touche ce qui brille pour aider!,点一点发光的东西来帮忙！,Little tier title hint
 lift_off.coach.intro,We're almost at the top! Sit back and get ready.,On arrive presque en haut! Reste bien au fond du siège et prépare-toi.,快到山顶了！往后坐好，准备好。,needs ski-instructor review
 lift_off.step.bar.little,Keep the bar down. I'll tell you when to lift it.,Garde la barre baissée. Je te dirai quand la lever.,安全杆先别抬起来。我会告诉你什么时候抬。,
-lift_off.step.bar.big,Watch for the sign. When do you lift the bar?,Surveille le panneau. Quand lèves-tu la barre?,注意看牌子。什么时候抬起安全杆？,
+lift_off.step.bar.big,Watch for the sign. When do you lift the bar?,Regarde bien le panneau. Quand lèves-tu la barre?,注意看牌子。什么时候抬起安全杆？,
 lift_off.coach.bar_now,There's the sign! Lift the bar now. Tap it!,Voilà le panneau! Lève la barre maintenant. Touche-la!,牌子到了！现在抬起安全杆。点一点它！,needs ski-instructor review
-lift_off.wrong.bar_early,Not yet! Keep the bar down until you pass the sign.,Pas encore! Garde la barre baissée jusqu'à ce que tu passes le panneau.,还没到！过了牌子再抬起安全杆。,
+lift_off.wrong.bar_early,Not yet! Keep the bar down until you pass the sign.,Pas encore! Attends d'avoir passé le panneau pour lever la barre.,还没到！过了牌子再抬起安全杆。,
 lift_off.good.bar.little,Bar up! Now get ready to stand.,Barre levée! Maintenant prépare-toi à te lever.,安全杆抬起来了！准备站起来。,
 lift_off.good.bar.big,"Well done, you waited for the sign. Get ready to stand.","Excellent, tu as attendu le panneau. Prépare-toi à te lever.",好样的，你等到牌子才抬杆。准备站起来。,
 lift_off.good.bar.big.alt1,"Good, you waited for the sign. Get ready to stand.","Bien, tu as attendu le panneau. Prépare-toi à te lever.",很好，你等到牌子才抬杆。准备站起来。,random alternate of lift_off.good.bar.big
@@ -440,14 +440,14 @@ lift_off.step.stand.little,"Wait for it... when your skis touch the ramp, tap th
 lift_off.step.stand.big,Stand up at just the right moment! Tap the skier.,Lève-toi au bon moment! Touche ton personnage.,看准时机站起来！点一点小滑雪者。,
 lift_off.coach.stand_now,Your skis are on the ramp. Tap the glowing skier to stand up!,Tes skis sont sur la rampe. Touche ton personnage qui brille pour te lever!,滑雪板到坡道上了。点一点发光的小滑雪者，站起来！,
 lift_off.wrong.stand_early,Wait! Stand up when your skis touch the ramp.,Attends! Lève-toi quand tes skis touchent la rampe.,等一下！滑雪板碰到坡道再站起来。,
-lift_off.good.stand.little,Up you go! Glide down the ramp.,Debout! Glisse le long de la rampe.,站起来啦！顺着坡道滑下去。,
-lift_off.good.stand.big,Nice! Push off and glide down with your skis straight.,"Joli! Pousse et glisse, les skis bien droits.",不错！轻轻一推，滑雪板保持直直的，滑下去。,
-lift_off.good.stand.big.alt1,Great! Push off and glide down with your skis straight.,"Super! Pousse et glisse, les skis bien droits.",太好了！轻轻一推，滑雪板保持直直的，滑下去。,random alternate of lift_off.good.stand.big
-lift_off.good.stand.big.alt2,Well done! Push off and glide down with your skis straight.,"Bravo! Pousse et glisse, les skis bien droits.",好样的！轻轻一推，滑雪板保持直直的，滑下去。,random alternate of lift_off.good.stand.big
+lift_off.good.stand.little,Up you go! Glide down the ramp.,Debout! Laisse-toi glisser sur la rampe.,站起来啦！顺着坡道滑下去。,
+lift_off.good.stand.big,Nice! Push off and glide down with your skis straight.,"Bien joué! Pousse un peu et laisse-toi glisser, les skis bien droits.",不错！轻轻一推，滑雪板保持直直的，滑下去。,
+lift_off.good.stand.big.alt1,Great! Push off and glide down with your skis straight.,"Super! Pousse un peu et laisse-toi glisser, les skis bien droits.",太好了！轻轻一推，滑雪板保持直直的，滑下去。,random alternate of lift_off.good.stand.big
+lift_off.good.stand.big.alt2,Well done! Push off and glide down with your skis straight.,"Bravo! Pousse un peu et laisse-toi glisser, les skis bien droits.",好样的！轻轻一推，滑雪板保持直直的，滑下去。,random alternate of lift_off.good.stand.big
 lift_off.step.clear.little,Now where do you go? Tap a spot!,Où vas-tu maintenant? Touche un endroit!,现在去哪里？点一个地方！,
 lift_off.step.clear.big,You're at the bottom of the ramp. Where do you go now?,Tu es en bas de la rampe. Où vas-tu maintenant?,你到坡道下面了。现在去哪里？,
 lift_off.ask.clear,Where do you go now?,Où vas-tu maintenant?,现在去哪里？,Big freeze-and-choose question
-lift_off.opt.move_clear,Ski away to the side,Éloigne-toi sur le côté!,滑到旁边去,
+lift_off.opt.move_clear,Ski away to the side,Aller sur le côté,滑到旁边去,
 lift_off.opt.stop_bottom,Stop right here,S'arrêter ici,就停在这里,
 lift_off.opt.wait_ramp,Wait on the ramp for a friend,Attendre un ami sur la rampe,在坡道上等朋友,
 lift_off.opt.follow_chair,Follow the chair,Suivre la chaise,跟着吊椅走,
@@ -457,18 +457,18 @@ lift_off.wrong.follow_chair,The chair swings around at the top. Stay away from i
 lift_off.good.clear.little,Great! Now the next skiers have room.,Super! Maintenant les autres skieurs ont de la place.,太好了！后面的人有地方下来了。,
 lift_off.good.clear.little.alt1,Yay! Now the next skiers have room.,Youpi! Maintenant les autres skieurs ont de la place.,耶！后面的人有地方下来了。,random alternate of lift_off.good.clear.little
 lift_off.good.clear.little.alt2,Well done! Now the next skiers have room.,Bien joué! Maintenant les autres skieurs ont de la place.,做得好！后面的人有地方下来了。,random alternate of lift_off.good.clear.little
-lift_off.good.clear.big,Way to go! Move away so the next riders can get off.,Génial! Libère la place pour les prochains skieurs.,真厉害！走开一点，后面的人才能下来。,
-lift_off.good.clear.big.alt1,Exactly! Move away so the next riders can get off.,Exactement! Libère la place pour les prochains skieurs.,没错！走开一点，后面的人才能下来。,random alternate of lift_off.good.clear.big
-lift_off.good.clear.big.alt2,Nice! Move away so the next riders can get off.,Bien! Libère la place pour les prochains skieurs.,不错！走开一点，后面的人才能下来。,random alternate of lift_off.good.clear.big
+lift_off.good.clear.big,Way to go! Move away so the next riders can get off.,Génial! Laisse la place aux prochains skieurs.,真厉害！走开一点，后面的人才能下来。,
+lift_off.good.clear.big.alt1,Exactly! Move away so the next riders can get off.,Exactement! Laisse la place aux prochains skieurs.,没错！走开一点，后面的人才能下来。,random alternate of lift_off.good.clear.big
+lift_off.good.clear.big.alt2,Nice! Move away so the next riders can get off.,Bien! Laisse la place aux prochains skieurs.,不错！走开一点，后面的人才能下来。,random alternate of lift_off.good.clear.big
 lift_off.coach.finale,"Awesome! Bar up at the sign, stand when your skis touch the ramp, glide, then move to the side.","Formidable! Lève la barre au panneau. Lève-toi quand tes skis touchent la rampe. Glisse, puis va sur le côté.",太棒了！到了牌子就抬杆，滑雪板碰到坡道就站起来，滑下去，再移到旁边。,needs ski-instructor review
 lift_off.coach.finale.alt1,"You did it! Bar up at the sign, stand when your skis touch the ramp, glide, then move to the side.","Bravo! Lève la barre au panneau. Lève-toi quand tes skis touchent la rampe. Glisse, puis va sur le côté.",你做到了！到了牌子就抬杆，滑雪板碰到坡道就站起来，滑下去，再移到旁边。,random alternate of lift_off.coach.finale
 lift_off.coach.finale.alt2,"Great job! Bar up at the sign, stand when your skis touch the ramp, glide, then move to the side.","Super! Lève la barre au panneau. Lève-toi quand tes skis touchent la rampe. Glisse, puis va sur le côté.",做得好！到了牌子就抬杆，滑雪板碰到坡道就站起来，滑下去，再移到旁边。,random alternate of lift_off.coach.finale
 lift_off.result.3,SAFE AT THE TOP!,"EN HAUT, EN SÉCURITÉ!",安全到山顶啦！,
 lift_off.result.2,ALMOST THERE!,PRESQUE!,差一点点！,
 lift_off.result.1,KEEP PRACTISING!,CONTINUE DE PRATIQUER!,继续练习！,
-lift_off.remember.all_good,"Bar up at the sign, stand when your skis touch the ramp, glide, then move away to the side.","Lève la barre au panneau, lève-toi quand tes skis touchent la rampe, glisse, puis éloigne-toi sur le côté.",到了牌子再抬杆，滑雪板碰到坡道就站起来，滑下去，再移到旁边。,
+lift_off.remember.all_good,"Bar up at the sign, stand when your skis touch the ramp, glide, then move away to the side.","Lève la barre au panneau, lève-toi quand tes skis touchent la rampe, glisse, puis va sur le côté.",到了牌子再抬杆，滑雪板碰到坡道就站起来，滑下去，再移到旁边。,
 lift_off.sign.raise_bar,RAISE THE BAR,LEVEZ LA BARRE,抬起安全杆,3D sign on the climb
 lift_off.sign.unload,UNLOAD HERE,DÉBARQUEMENT,在此下缆车,3D sign at the unload deck
 
 # ── shared: strong hint after 2 wrong answers (all lessons) ──
-hint.strong,"Here's a big clue: it's this one, the glowing one!","Un gros indice : c'est ça, ce qui brille!",给你一个大提示：就是这个，发光的那个！,strong hint after 2 wrong answers (all lessons)
+hint.strong,"Here's a big clue: it's this one, the glowing one!","Un gros indice : regarde ce qui brille!",给你一个大提示：就是这个，发光的那个！,strong hint after 2 wrong answers (all lessons)
