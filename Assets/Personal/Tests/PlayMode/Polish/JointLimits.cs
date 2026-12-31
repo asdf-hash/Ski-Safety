@@ -67,8 +67,8 @@ namespace SkiSafe.Tests
         /// <summary>Pip (penguin, 33-bone quadruped rig, posed by PipRig). Angles are mirror-normalised (right-hand side): roll + = flipper up, yaw + = tip back.</summary>
         public static readonly List<JointSpec> Pip = new List<JointSpec>
         {
-            // flipper at the shoulder: hangs 100° down to 70° above the T-pose it binds in; swings 45° either way; rolls about its own axis ±40°
-            JointSpec.Euler("flipper.{0}", "{0}Shoulder", null, new Vector3(-40f, -45f, -100f), new Vector3(40f, 45f, 70f), mirror: true),
+            // flipper at the shoulder: 58° down to 112° up from the bind pose, where it hangs about 42° below a T-pose; swings 45° either way; rolls about its own axis ±40°
+            JointSpec.Euler("flipper.{0}", "{0}Shoulder", null, new Vector3(-40f, -45f, -58f), new Vector3(40f, 45f, 112f), mirror: true),
             // forearm part of the flipper: bends up to 100° (waving), almost no other motion
             JointSpec.Euler("fore.{0}", "{0}ForeArm", null, new Vector3(-30f, -30f, -20f), new Vector3(30f, 30f, 100f), mirror: true),
             // head on the neck: nods ±45°, turns 60° each way, tilts 35°

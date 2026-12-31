@@ -108,7 +108,7 @@ namespace SkiSafe.Tests
             var m = new Mesh();
             smr.BakeMesh(m, false);
             var tex = new Texture2D(2, 2);
-            tex.LoadImage(System.IO.File.ReadAllBytes("Assets/Imported/Models/Penguin/pip_diffuse.png"));
+            tex.LoadImage(System.IO.File.ReadAllBytes("Assets/Imported/Models/Penguin/biscuit_diffuse.png"));
             var l2w = Matrix4x4.TRS(smr.transform.position, smr.transform.rotation, Vector3.one);
             var v = m.vertices; var uv = m.uv;
             float sum = 0; int n = 0;

@@ -15,8 +15,8 @@ namespace SkiSafe
         public const float ModelHeight = 2.16f;
         public const float RootScale = 1.15f;
         public const string PrefabResource = "SkiSafe/Pip";
-        /// <summary>The model's bind flippers stick out sideways: this lowers them to a relaxed stance.</summary>
-        const float ModelRelaxedFlipper = -42f;
+        /// <summary>Added to the model's bind flippers (they already hang, 45° out from the body).</summary>
+        const float ModelRelaxedFlipper = 0f;
 
         /// <summary>Plain URP Lit material (fallback when the caller has no material factory).</summary>
         public static Material Flat(Color c, float smooth = 0.3f)
