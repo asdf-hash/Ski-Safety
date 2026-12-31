@@ -181,7 +181,7 @@ half4 ToonFrag(ToonVaryings i) : SV_Target
     return half4(col, 1);
 }
 
-// inverted hull: back faces pushed out along the (smoothed) normal; width as for SkiSafe/Pip Outline
+// inverted hull: back faces pushed out along the (smoothed) normal
 struct OutlineVaryings { float4 positionCS : SV_POSITION; half fog : TEXCOORD0; };
 
 OutlineVaryings OutlineVert(ToonAttributes v)

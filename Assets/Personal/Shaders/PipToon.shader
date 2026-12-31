@@ -1,6 +1,6 @@
 // Pip's cartoon look (URP): lit like a normal matte model (ambient + sun + lamps, casts and receives shadows), with the
 // light on each side snapped into soft cel steps instead of a smooth falloff. No highlight or rim (nothing shiny).
-// Marks the stencil so the outline material (SkiSafe/Pip Outline) draws only outside Pip. WebGL 2 / GLES 3 safe.
+// WebGL 2 / GLES 3 safe.
 Shader "SkiSafe/Pip Toon"
 {
     Properties
