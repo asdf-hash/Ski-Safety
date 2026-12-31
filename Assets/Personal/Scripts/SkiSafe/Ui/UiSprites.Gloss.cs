@@ -50,6 +50,9 @@ namespace SkiSafe
             return cache[k] = Bake(px, w, h, new Vector4(b, b + lip, b, b));
         }
 
+        /// <summary>How far above a disc's middle its face's middle is (the lip is below), as a share of the disc's size.</summary>
+        public static float DiscFaceRise => UiTheme.Lip * 1.2f * 0.5f / 160f;
+
         /// <summary>Round glossy button (Simple sprite, preserve aspect).</summary>
         public static Sprite Disc(Color c)
         {
@@ -80,7 +83,7 @@ namespace SkiSafe
                     col.a = 1 - Cover(outer);
                     px[y * n + x] = col;
                 }
-            return cache[k] = Bake(px, n, n, Vector4.zero);
+            return cache[k] = Bake(px, n, n, Vector4.zero, true);   // mips: drawn much smaller than baked
         }
 
         /// <summary>9-sliced card: coloured frame (with a darker rim) round a light fill.</summary>

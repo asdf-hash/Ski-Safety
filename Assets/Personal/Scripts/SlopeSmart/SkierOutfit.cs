@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using SkiSafe;
 using UnityEngine;
 
@@ -364,6 +365,8 @@ namespace SlopeSmart
             {
                 goggleColour = new GearPaint(makeMat(Color.white), gogglesPaint);
                 var m = Dress(gogglesModel, g, "Goggles Model", goggleColour.Mat);
+                var glass = m.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r => r.name == "Lens");
+                if (glass != null) glass.sharedMaterial = ToonMaterials.Lens(goggleColour.Mat.mainTexture);
                 if (!WearAsBuilt(m, 1)) KidGear.FitGoggles(m, hatB, faceB, transform);
                 strapHelmet = m.Find("Strap Helmet")?.gameObject;
                 strapBare = m.Find("Strap Bare")?.gameObject;

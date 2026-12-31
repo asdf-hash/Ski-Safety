@@ -3,7 +3,7 @@ Own work, no licences.
 
   blender -b --factory-startup -P Tools/gear/make_gear.py -- Assets/Personal/Models/Gear
 
-goggles.fbx  "Goggles" (frame, lens, foam) + "Strap Helmet" / "Strap Bare" (over the helmet / straight on the head).
+goggles.fbx  "Goggles" (frame, foam) with child "Lens" (see-through) + "Strap Helmet" / "Strap Bare" (over the helmet / straight on the head).
              Metres in the skier's space (skier_1, x right, y up, z forward), origin = ORIGIN: made to measure for
              skier_1's face and Assets/Imported/Models/helmet.obj, whose radii are the two tables below.
 skis.fbx     "Skis" = the pair base to base, tips +z, 1.2 m long, centred; bindings and two ski straps included.
@@ -110,7 +110,8 @@ def goggles():
             c = col
             if col in (FRAME, FRAME_LIT) and outward.y < -.3: c = FRAME_DARK if col == FRAME else FRAME   # underside in shade
             p.poly([a[i], a[j], b[j], b[i]], [sw(c)] * 4, look)
-    # lens: faceted like the icon, bulging a little
+    # lens: faceted like the icon, bulging a little; its own mesh, drawn see-through
+    lens = Part()
     inner = [Vector(q) for q in i1]
     extra = [Vector(q) for q in [(-.082, .006), (-.045, .030), (-.052, -.022), (0, .012), (.045, .030), (.052, -.022), (.082, .006)]]
     vs, _, fs, *_ = delaunay_2d_cdt(inner + extra, [], [list(range(len(inner)))], 1, 1e-6)
@@ -120,8 +121,8 @@ def goggles():
         pts = [bulge(vs[i]) for i in f]
         c = sum((Vector(q) for q in pts), Vector()) / 3
         glare = 2 if (c.x + c.y * .6) % .09 < .03 else 0
-        p.poly(pts, [sw(LENS + min(7, max(0, shades[k % 8] // 2 + 1 + glare + int(c.y * 25))))] * 3, (0, 0, 1))
-    return p
+        lens.poly(pts, [sw(LENS + min(7, max(0, shades[k % 8] // 2 + 1 + glare + int(c.y * 25))))] * 3, (0, 0, 1))
+    return p, lens
 
 
 def strap_line(table):
@@ -314,5 +315,8 @@ os.makedirs(OUT, exist_ok=True)
 mat = bpy.data.materials.new("gear")
 save_png("goggles_paint", goggles_paint())
 save_png("skis_paint", skis_paint())
-export("goggles", [goggles().build("Goggles", mat), strap(HELMET).build("Strap Helmet", mat), strap(BARE).build("Strap Bare", mat)])
+frame, lens = goggles()
+frame, lens = frame.build("Goggles", mat), lens.build("Lens", mat)
+lens.parent = frame
+export("goggles", [frame, lens, strap(HELMET).build("Strap Helmet", mat), strap(BARE).build("Strap Bare", mat)])
 export("skis", [skis().build("Skis", mat)])

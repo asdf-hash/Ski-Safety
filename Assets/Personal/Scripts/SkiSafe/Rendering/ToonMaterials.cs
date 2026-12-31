@@ -18,6 +18,11 @@ namespace SkiSafe
             return sh != null ? sh : Shader.Find(outlined ? OutlinedShaderName : ShaderName);
         }
 
+        public const string LensShaderName = "SkiSafe/Goggle Lens";
+
+        /// <summary>See-through goggle lens showing the painted <paramref name="paint"/>. The kid prefabs keep the shader in builds.</summary>
+        public static Material Lens(Texture paint) => new Material(Shader.Find(LensShaderName)) { mainTexture = paint };
+
         public static bool IsToon(Material m) => m != null && m.shader != null && m.shader.name.StartsWith("SkiSafe/World Toon");
 
         /// <summary>Outline groups (stencil): a line is never drawn over its own group. Same values as ToonConvert's.</summary>

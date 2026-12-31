@@ -159,7 +159,8 @@ namespace SkiSafe
             var badge = UiKit.Box(rt, "Number", new Vector2(0, 1), new Vector2(14, -14), new Vector2(56, 56));
             UiKit.Image(badge, Color.white, UiSprites.Disc(open ? UiTheme.Yellow : UiKit.Grey));
             var num = UiKit.Text(badge, number.ToString(), 32, open ? UiTheme.Ink : Color.white);
-            num.rectTransform.offsetMin = new Vector2(4, 7);
+            num.alignment = TMPro.TextAlignmentOptions.Capline;   // centres the digit itself, not the font's line
+            num.rectTransform.anchoredPosition = new Vector2(0, 56 * UiSprites.DiscFaceRise);
             if (!open)
             {
                 var lk = UiKit.Box(rt, "Lock", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(64, 64));

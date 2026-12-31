@@ -238,6 +238,7 @@ namespace SkiSafe.EditorTools
         public Mesh Save(string path)
         {
             var normals = shading ?? Normals();
+            var outward = Normals();                     // the real surface, for the ink outline (SkiSafe/Pip Outline)
             var map = new Dictionary<(int, Vector2, bool), int>();
             var from = new List<Corner>();
             var index = new int[tris.Count];
@@ -246,7 +247,7 @@ namespace SkiSafe.EditorTools
                 var key = (tris[i].i, tris[i].uv, tris[i].beak);
                 if (!map.TryGetValue(key, out index[i])) { index[i] = map[key] = from.Count; from.Add(tris[i]); }
             }
-            var pos = new Vector3[from.Count]; var nor = new Vector3[from.Count];
+            var pos = new Vector3[from.Count]; var nor = new Vector3[from.Count]; var tan = new Vector4[from.Count];
             var per = new byte[from.Count]; var all = new List<BoneWeight1>();
             for (int i = 0; i < from.Count; i++)
             {
@@ -258,10 +259,13 @@ namespace SkiSafe.EditorTools
                 var inv = Blend(q.w).inverse;
                 pos[i] = inv.MultiplyPoint3x4(q.p);
                 nor[i] = inv.MultiplyVector((from[i].beak || skinShading == null ? normals : skinShading)[from[i].i]).normalized;       // uniform scale + rotation: no transpose needed
+                var o = inv.MultiplyVector(outward[from[i].i]).normalized;
+                tan[i] = new Vector4(o.x, o.y, o.z, 1);
             }
             var mesh = new Mesh { name = "Pip Clean" };
             mesh.SetVertices(pos);
             mesh.SetNormals(nor);
+            mesh.SetTangents(tan);
             mesh.SetUVs(0, from.Select(c => c.uv).ToList());
             mesh.SetTriangles(index, 0);
             using (var a = new NativeArray<byte>(per, Allocator.Temp))

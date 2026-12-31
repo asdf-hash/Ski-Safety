@@ -63,7 +63,6 @@ namespace SkiSafe
                 OnNext = NextScene != null ? GoToNextLesson : (System.Action)null,
             };
             BuildAudio();
-            BuildDevPanel();
             BeginLesson();
         }
 
@@ -115,8 +114,6 @@ namespace SkiSafe
         {
             StopAllCoroutines();
             if (to != LessonPhase.Play) StopGlideSound();
-            devIndex = -1;
-            if (devLabel != null) devLabel.text = "dev poses";
             if (to != LessonPhase.Play && FreezeAndChoose.Active != null) FreezeAndChoose.Active.Close(false);
             switch (to)
             {
@@ -219,7 +216,7 @@ namespace SkiSafe
         {
             if (ui == null) return;
             // title screen: no kid, the slope view tilted up to show what the level looks like
-            bool title = Flow.Is(LessonPhase.Title) && devIndex < 0;
+            bool title = Flow.Is(LessonPhase.Title);
             HideKid(title);
             if (title && cameraSpot != null)
             {
@@ -227,7 +224,7 @@ namespace SkiSafe
                 EaseFov(Mathf.Clamp(VerticalFov(lessonHFov, Cam.aspect), 35f, 100f), dt);
                 return;
             }
-            bool lesson = Flow.Is(LessonPhase.Play) || Flow.Is(LessonPhase.Finale) || devIndex >= 0;
+            bool lesson = Flow.Is(LessonPhase.Play) || Flow.Is(LessonPhase.Finale);
             if (lesson && cameraSpot != null)
             {
                 // fixed slope view that drifts a little with the kid sideways (move-aside stays in frame)

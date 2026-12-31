@@ -36,7 +36,7 @@ namespace SkiSafe
             if (name.EndsWith("Boots") || name.EndsWith("Boots Dark")) return KidColors.Boots;
             if (name.EndsWith("Gloves")) return KidColors.Gloves;
             if (name.EndsWith("Worn Helmet")) return KidColors.Helmet;
-            if (name.EndsWith("Worn Goggles")) return KidColors.Goggles;
+            if (name.EndsWith("Worn Goggles") || name.EndsWith("Worn Goggles Lens")) return KidColors.Goggles;
             if (name.EndsWith(" Ski")) return KidColors.Skis;
             return null;
         }

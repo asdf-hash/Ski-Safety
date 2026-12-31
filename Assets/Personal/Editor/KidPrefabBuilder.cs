@@ -18,7 +18,7 @@ namespace SkiSafe.EditorTools
     [InitializeOnLoad]
     public static class KidPrefabBuilder
     {
-        public const string Version = "kids-game-21";
+        public const string Version = "kids-game-22";
         const string VersionKey = "SkiSafe.KidPrefabBuilder.Version";
         const string Out = "Assets/Personal/Resources/SkiSafe/Kids/";
         const string Gen = "Assets/Personal/Generated/Kids/";
@@ -135,6 +135,8 @@ namespace SkiSafe.EditorTools
             }
             goggleMat.SetColor("_BaseColor", Color.white);
             foreach (var r in goggles.GetComponentsInChildren<Renderer>(true)) r.sharedMaterial = goggleMat;
+            var glass = goggles.GetComponentsInChildren<Renderer>(true).First(r => r.name == "Lens");
+            glass.sharedMaterial = LensMaterial(who + " Worn Goggles Lens", goggleMat.GetTexture("_BaseMap"));
             var bare = goggles.Find("Strap Bare");
             if (bare != null) bare.gameObject.SetActive(false);
             goggles.SetParent(head, true);
@@ -166,6 +168,17 @@ namespace SkiSafe.EditorTools
                 AssetDatabase.CreateAsset(mesh, path);
                 mf.sharedMesh = mesh;
             }
+        }
+
+        static Material LensMaterial(string name, Texture paint)
+        {
+            string path = Gen + name + ".mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null) { mat = ToonMaterials.Lens(paint); AssetDatabase.CreateAsset(mat, path); }
+            mat.shader = Shader.Find(ToonMaterials.LensShaderName);
+            mat.SetTexture("_BaseMap", paint);
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         static Material GearMaterial(string name)
