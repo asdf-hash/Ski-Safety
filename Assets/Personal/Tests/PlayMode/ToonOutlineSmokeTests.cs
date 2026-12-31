@@ -65,6 +65,10 @@ namespace SkiSafe.Tests
                 bool gearUpKid = g.name == "Dress Skier";   // its gear is built from meshes too: all of it must mark the stencil
                 var bad = Bad(g.transform, !gearUpKid);
                 Assert.IsEmpty(bad, scene + ": " + g.name + " has toon parts that don't write the outline stencil: " + string.Join(", ", bad));
+                if (!gearUpKid) continue;
+                var stray = g.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials)
+                    .Where(m => m != null && m.HasProperty("_StencilRef") && m.GetFloat("_StencilRef") != ToonMaterials.CharacterGroup).Select(m => m.name).Distinct().ToArray();
+                Assert.IsEmpty(stray, "worn gear outside the characters' outline group (broken lines on the kid): " + string.Join(", ", stray));
             }
         }
 

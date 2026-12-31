@@ -20,6 +20,26 @@ namespace SkiSafe
 
         public static bool IsToon(Material m) => m != null && m.shader != null && m.shader.name.StartsWith("SkiSafe/World Toon");
 
+        /// <summary>Outline groups (stencil): a line is never drawn over its own group. Same values as ToonConvert's.</summary>
+        public const float CharacterGroup = 6f;
+
+        /// <summary>
+        /// Makes <paramref name="m"/> part of a character: outlined, in the characters' outline group (gear in another group
+        /// gets broken lines where it meets the kid), with the characters' light gradient.
+        /// </summary>
+        public static Material OnCharacter(Material m)
+        {
+            var sh = Toon(true);
+            if (sh == null || !IsToon(m)) return m;
+            m.shader = sh;
+            m.SetFloat("_StencilRef", CharacterGroup);
+            m.SetFloat("_Gradient", 0f);   // it runs from the object's own pivot: a dark rim on a helmet
+            return m;
+        }
+
+        /// <summary>The mesh carries welded normals in its tangents (ToonMeshPostprocessor): its outline has no gaps at hard edges.</summary>
+        public static void WeldedOutline(Material m) { if (m.HasProperty("_SmoothTangent")) m.SetFloat("_SmoothTangent", 1f); }
+
         /// <summary>A plain coloured toon material. <paramref name="gradient"/>: 0 = flat colour, 1 = darker base to lighter top.</summary>
         public static Material Flat(Color c, bool outlined = false, float gradient = 0f)
         {

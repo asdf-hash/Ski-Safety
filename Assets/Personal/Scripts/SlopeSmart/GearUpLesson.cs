@@ -99,12 +99,7 @@ namespace SlopeSmart
         }
 
         /// <summary>Gear that sits on the skier (helmet, goggles, neck warmer, poles...) writes the character stencil too.</summary>
-        static Material Inked(Material m)
-        {
-            var sh = ToonMaterials.Toon(true);
-            if (sh != null && ToonMaterials.IsToon(m)) m.shader = sh;
-            return m;
-        }
+        static Material Inked(Material m) => ToonMaterials.OnCharacter(m);
 
         static void CheckItemIds()
         {

@@ -278,6 +278,7 @@ namespace SlopeSmart
                 foreach (var c in model.GetComponentsInChildren<Collider>()) Destroy(c);
                 if (helmetShading != null) helmetMat.SetTexture("_BaseMap", helmetShading);
                 helmetMat.mainTexture = helmetShading;
+                ToonMaterials.WeldedOutline(helmetMat);
                 foreach (var r in model.GetComponentsInChildren<Renderer>())
                 {
                     var arr = r.sharedMaterials;
@@ -407,6 +408,7 @@ namespace SlopeSmart
             m.localPosition = Vector3.zero;
             m.localRotation = Quaternion.identity;
             foreach (var r in m.GetComponentsInChildren<Renderer>()) r.sharedMaterial = mat;
+            ToonMaterials.WeldedOutline(mat);
             return m;
         }
 

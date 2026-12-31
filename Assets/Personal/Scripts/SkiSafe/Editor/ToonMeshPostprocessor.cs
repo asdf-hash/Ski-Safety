@@ -16,18 +16,19 @@ namespace SkiSafe.EditorTools
         {
             string p = path.Replace('\\', '/');
             if (p.StartsWith(KidModelImport.Folder) && !p.Contains("@")) return true;
+            if (p.EndsWith("/Models/Gear/goggles.fbx") || p.EndsWith("/Models/Gear/skis.fbx") || p.EndsWith("Imported/Models/helmet.obj")) return true;   // worn in Gear Up
             return p.Contains("Ski - Props for Winter Runner/models/") && (p.EndsWith("/skier_1.fbx") || p.EndsWith("/skier_2.fbx") || p.EndsWith("/ski.fbx"));
         }
 
-        public override uint GetVersion() => 2;
+        public override uint GetVersion() => 3;
 
         const string StampPath = "Library/SkiSafeToonImport.txt";
-        const string Stamp = "import-4";
+        const string Stamp = "import-5";
         /// <summary>Re-imports the models this postprocessor handles once per <see cref="Stamp"/> (a postprocessor change alone may not).</summary>
         public static void ReimportOnce()
         {
             if (System.IO.File.Exists(StampPath) && System.IO.File.ReadAllText(StampPath) == Stamp) return;
-            var paths = AssetDatabase.GetAllAssetPaths().Where(p => p.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase) && Wants(p)).ToArray();
+            var paths = AssetDatabase.GetAllAssetPaths().Where(p => (p.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase) || p.EndsWith(".obj")) && Wants(p)).ToArray();
             try
             {
                 AssetDatabase.StartAssetEditing();
