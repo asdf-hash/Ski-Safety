@@ -5,9 +5,17 @@ from make_icons import DEFS, INK, o, head, beak, CHEEKS, goggles, rnd
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","app-icon")
 DEFS2=DEFS.replace("</defs>",'''<radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>''')
 def svg(b,w=1024,h=1024,vb=None): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb or f"0 0 {w} {h}"}">{DEFS2}{b}</svg>'
-def pine(x,y,s): return f'''<g transform="translate({x} {y}) scale({s})"><rect x="-14" y="-30" width="28" height="50" fill="#8a5a3c"/>
-<path d="M0 -300 L70 -190 H45 L95 -105 H60 L115 -15 Q0 20 -115 -15 L-60 -105 H-95 L-45 -190 H-70Z" fill="#1f9a6c"/><path d="M0 -300 L70 -190 H45 L95 -105 H60 L115 -15 Q60 4 20 5 L0 -100Z" fill="#157a58"/>
-<path d="M0 -300 L70 -190 Q40 -205 25 -185 Q0 -215 -25 -185 Q-45 -205 -70 -190Z" fill="#fff"/></g>'''
+# after the menu picture's pines: rounded skirts, pale tip, a snow collar in the middle
+def pine(x,y,s): return f'''<g transform="translate({x} {y}) scale({s})"><path d="M-22 -40 H22 L25 22 Q0 28 -25 22Z" fill="#8a5232"/><path d="M0 -40 H22 L25 22 Q12 26 4 25Z" fill="#6e3f28"/>
+<path d="M-55 -150 Q-70 -105 -122 -40 Q-134 -16 -103 -14 Q-78 2 -52 -12 Q-25 8 5 -8 Q35 8 62 -12 Q90 4 108 -15 Q136 -18 122 -42 Q70 -105 55 -150Z" fill="#14805f"/>
+<path d="M5 -150 H55 Q70 -105 122 -42 Q136 -18 108 -15 Q90 4 62 -12 Q35 8 5 -8Z" fill="#2a9358"/>
+<path d="M-48 -190 Q-60 -150 -94 -108 Q-96 -86 -66 -90 Q-40 -70 -10 -86 Q20 -70 48 -90 Q96 -84 92 -108 Q60 -150 48 -190Z" fill="#177a55"/>
+<path d="M5 -190 H48 Q60 -150 92 -108 Q96 -84 48 -90 Q25 -74 5 -83Z" fill="#2f9255"/>
+<path d="M-28 -268 Q-45 -225 -66 -196 Q-68 -176 -40 -180 Q-15 -162 8 -176 Q32 -164 68 -186 Q70 -198 48 -222 L28 -268Z" fill="#26834f"/>
+<path d="M5 -268 H28 L48 -222 Q70 -198 68 -186 Q32 -164 8 -176Z" fill="#43985a"/>
+<path d="M-62 -165 Q-96 -134 -74 -120 Q-55 -108 -30 -120 Q-20 -92 10 -96 Q34 -100 40 -116 Q62 -106 80 -120 Q96 -132 62 -165 Q30 -148 6 -150 Q-30 -148 -62 -165Z" fill="#fff"/>
+<path d="M-62 -165 Q-96 -134 -74 -120 Q-55 -108 -30 -120 Q-28 -140 -10 -150 Q-35 -150 -62 -165Z" fill="#d3e6fb"/>
+<path d="M0 -322 Q10 -318 38 -250 Q24 -238 10 -246 Q-8 -234 -38 -248 Q-10 -318 0 -322Z" fill="#7cc4a0"/><path d="M0 -322 Q10 -318 38 -250 Q24 -238 10 -246Z" fill="#a9d9bc"/></g>'''
 def peak(x,y,s,c,d): return f'''<g transform="translate({x} {y}) scale({s})"><path d="M-330 480 L0 0 L330 480Z" fill="{c}"/><path d="M0 0 L330 480 H60 L-20 240Z" fill="{d}"/>
 <path d="M0 0 L-117 170 L-60 145 L-15 205 L40 150 L75 185 L124 180Z" fill="#fff"/><path d="M0 0 L124 180 L75 185 L40 150 L12 180Z" fill="#d3e6fb"/></g>'''
 def scene(w=1024,cx=512):

@@ -76,7 +76,7 @@ Paste this into the new session. Project rules and the system map are in `CLAUDE
    - the Lift Off end shot and the removed labels;
    - the hands on the bar.
 4. Commit when asked (see the Git rules above).
-5. Plan: lesson 6 **Help!**, then the **itch.io demo** (final build, device check `Docs/device-test-1c.md`, store page).
+5. Plan: lesson 6 **Help!**, then the **itch.io demo** (final build, device check `docs/device-test-1c.md`, store page).
 6. On hold: the girl/boy player models; the user said "dont add back the models yet". The backup is in `~/.config/Claude/side-session-notes/local_6cc3592c-.../kid-models-backup/`.
 
 ## Standing user rules (also in CLAUDE.md / memory)
