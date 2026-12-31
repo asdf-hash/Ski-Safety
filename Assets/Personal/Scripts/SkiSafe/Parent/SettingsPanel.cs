@@ -13,6 +13,8 @@ namespace SkiSafe
     {
         const string Area = "settings";
         const float RowH = 120;
+        /// <summary>"If your child gets lost" is hidden for now (user: "we'll reenable later"): true shows it again. Players keep the default rule.</summary>
+        static readonly bool ShowLostRule = false;
 
         /// <summary>The running lesson listens to this to skip ahead; the button is disabled when nobody listens.</summary>
         public static event Action SkipLevelRequested;
@@ -99,9 +101,12 @@ namespace SkiSafe
                     Rebuild();
                 });
 
-                Header("settings.lost_rule");
-                Buttons(new[] { Loc.Get(LostRules.Key(p.lostRule) + ".name") }, -1,
-                    _ => Change("lostRule", () => p.lostRule = LostRules.Next(p.lostRule)));
+                if (ShowLostRule)
+                {
+                    Header("settings.lost_rule");
+                    Buttons(new[] { Loc.Get(LostRules.Key(p.lostRule) + ".name") }, -1,
+                        _ => Change("lostRule", () => p.lostRule = LostRules.Next(p.lostRule)));
+                }
             }
 
             Header("settings.more");
