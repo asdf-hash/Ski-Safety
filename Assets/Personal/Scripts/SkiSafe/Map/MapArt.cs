@@ -4,7 +4,7 @@ namespace SkiSafe
 {
     /// <summary>
     /// The level selector's art (pure, no Unity objects): the painted mountain (<c>Resources/SkiSafe/Menu/map_bg</c>,
-    /// 1672 × 941, cut by <c>Tools/menu/slice_map.py</c>) and one round icon per lesson (<c>map_icon_&lt;id&gt;</c>).
+    /// 3840 × 2160, upscaled from the 1672 × 941 cut by <c>Tools/menu/slice_map.py</c>) and one round icon per lesson (<c>map_icon_&lt;id&gt;</c>).
     /// Spots sit on the painted trail: <see cref="TrailPoints"/> are picture coordinates (0..1, origin bottom left),
     /// from the bottom of the trail up to the lodge, one per <see cref="LessonCatalog.Spots"/> entry.
     /// </summary>
@@ -19,7 +19,7 @@ namespace SkiSafe
         /// <summary>The point of the picture that stays put when it is cropped to fill the screen (kept: the trail).</summary>
         public static readonly Vector2 Focus = new Vector2(0.55f, 0.45f);
 
-        /// <summary>Trail spots in the painted picture (pixels from its top left / 1672 × 941), bottom of the trail first.</summary>
+        /// <summary>Trail spots in the painted picture (pixels from its top left, in the 1672 × 941 original), bottom of the trail first.</summary>
         static readonly Vector2[] TrailPixels =
         {
             new Vector2(1045, 836),   // the bottom of the trail

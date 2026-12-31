@@ -7,7 +7,7 @@ namespace SkiSafe.EditorTools
     {
         public const string Folder = "Assets/Personal/Resources/SkiSafe/Menu/";
 
-        public override uint GetVersion() => 1;
+        public override uint GetVersion() => 2;
 
         void OnPreprocessTexture()
         {
@@ -20,8 +20,8 @@ namespace SkiSafe.EditorTools
             ti.npotScale = TextureImporterNPOTScale.None;
             ti.wrapMode = UnityEngine.TextureWrapMode.Clamp;
             ti.filterMode = UnityEngine.FilterMode.Bilinear;
-            // the map picture is 1672 × 941, not a multiple of 4, so it stayed uncompressed; 1536 × 864 compresses
-            ti.maxTextureSize = assetPath.EndsWith("map_bg.png") ? 1536 : 2048;
+            // only sizes that are a multiple of 4 compress: the 3840 × 2160 map picture comes in as 2048 × 1152
+            ti.maxTextureSize = 2048;
             ti.textureCompression = TextureImporterCompression.CompressedHQ;
         }
     }
